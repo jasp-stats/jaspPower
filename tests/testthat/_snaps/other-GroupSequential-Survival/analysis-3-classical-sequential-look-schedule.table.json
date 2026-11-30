@@ -1,0 +1,96 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "analysisTime": 12.766293923515887,
+      "expectedEvents": 28.704678241870717,
+      "expectedSubjects": 74.85819970671919,
+      "information": 28.704678953159966,
+      "look": 1,
+      "timing": 0.25
+    },
+    {
+      "analysisTime": 19.578979493686344,
+      "expectedEvents": 57.40924398315942,
+      "expectedSubjects": 114.80600131666773,
+      "information": 57.40935790631993,
+      "look": 2,
+      "timing": 0.5
+    },
+    {
+      "analysisTime": 25.68999756826384,
+      "expectedEvents": 86.11403668405848,
+      "expectedSubjects": 140.7297061876256,
+      "information": 86.1140368594799,
+      "look": 3,
+      "timing": 0.75
+    },
+    {
+      "analysisTime": 36,
+      "expectedEvents": 114.8187158126399,
+      "expectedSubjects": 140.72970618762557,
+      "information": 114.81871581263987,
+      "look": 4,
+      "timing": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Expected enrolled subjects and expected accrued events are accrual-model quantities at each analysis time. The events column is the planned event information used for boundary construction."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For group sequential accrual survival mode, values labeled events are event information; expected analysis time is measured from trial start in the same time unit as the survival inputs."
+    }
+  ],
+  "name": "classicalSequentialLookSchedule",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "timing",
+        "title": "Information Fraction",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "information",
+        "title": "Events",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "analysisTime",
+        "title": "Expected Analysis Time",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedSubjects",
+        "title": "Expected Enrolled Subjects",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedEvents",
+        "title": "Expected Accrued Events",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Look Schedule"
+}

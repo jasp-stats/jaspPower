@@ -1,0 +1,39 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "description": "Derived from the fixed-design total sample size computed from the mean difference, common SD, and allocation ratio.",
+      "quantity": "Canonical δ under H₁",
+      "value": "0.2"
+    },
+    {
+      "description": "Mean difference divided by the common outcome SD.",
+      "quantity": "Standardized mean difference",
+      "value": "0.4"
+    }
+  ],
+  "footnotes": [],
+  "name": "classicalSequentialEffectScaleConversions",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "quantity",
+        "title": "Quantity",
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "title": "Description",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Effect Scale Conversions"
+}

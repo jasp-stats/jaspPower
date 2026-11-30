@@ -1,0 +1,105 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "h0LowerCumulative": 0.5895374383924017,
+      "h0NoCrossing": 0.4096610965255962,
+      "h0UpperCumulative": 0.0008014650820021233,
+      "h1LowerCumulative": 0.05000000000000002,
+      "h1NoCrossing": 0.8504577364504747,
+      "h1UpperCumulative": 0.0995422635495252,
+      "look": 1
+    },
+    {
+      "h0LowerCumulative": 0.8365785235225212,
+      "h0NoCrossing": 0.1604492647124766,
+      "h0UpperCumulative": 0.002972211765002244,
+      "h1LowerCumulative": 0.07071067917681295,
+      "h1NoCrossing": 0.4904738311099951,
+      "h1UpperCumulative": 0.43881548971319195,
+      "look": 2
+    },
+    {
+      "h0LowerCumulative": 0.9444642646159452,
+      "h0NoCrossing": 0.047054988726590086,
+      "h0UpperCumulative": 0.00848074665746468,
+      "h1LowerCumulative": 0.08660544520741648,
+      "h1NoCrossing": 0.13576974235063388,
+      "h1UpperCumulative": 0.7776248124419496,
+      "look": 3
+    },
+    {
+      "h0LowerCumulative": 0.9813171075479024,
+      "h0NoCrossing": 1.8019932854912435e-08,
+      "h0UpperCumulative": 0.01868287443216479,
+      "h1LowerCumulative": 0.10000186610438151,
+      "h1NoCrossing": 5.62844193474632e-09,
+      "h1UpperCumulative": 0.8999981282671765,
+      "look": 4
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Cumulative probabilities show the probability that a boundary has been crossed by each look."
+    }
+  ],
+  "name": "classicalSequentialCumulativeCrossingProbabilities",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0LowerCumulative",
+        "overTitle": "Under H₀",
+        "title": "Cross Futility Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0UpperCumulative",
+        "overTitle": "Under H₀",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0NoCrossing",
+        "overTitle": "Under H₀",
+        "title": "No Boundary Crossing Yet",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1LowerCumulative",
+        "overTitle": "Under H₁",
+        "title": "Cross Futility Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1UpperCumulative",
+        "overTitle": "Under H₁",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1NoCrossing",
+        "overTitle": "Under H₁",
+        "title": "No Boundary Crossing Yet",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Cumulative Boundary Crossing Probabilities by Look"
+}

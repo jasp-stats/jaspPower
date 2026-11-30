@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "h0Lower": 0.0005716339685859564,
+      "h0Upper": 0.0005716339685859564,
+      "h1Lower": 1.18381432502879e-06,
+      "h1Upper": 0.03703931181245363,
+      "look": 1
+    },
+    {
+      "h0Lower": 0.0012721947933254352,
+      "h0Upper": 0.0012721947933254352,
+      "h1Lower": 1.928306640232654e-07,
+      "h1Upper": 0.15122927680044485,
+      "look": 2
+    },
+    {
+      "h0Lower": 0.0028313217967355507,
+      "h0Upper": 0.0028313217967355473,
+      "h1Lower": 7.119928722768306e-08,
+      "h1Upper": 0.264744598779536,
+      "look": 3
+    },
+    {
+      "h0Lower": 0.006301238912887356,
+      "h0Upper": 0.006301238912887354,
+      "h1Lower": 4.471992514226609e-08,
+      "h1Upper": 0.2699211751962028,
+      "look": 4
+    },
+    {
+      "h0Lower": 0.014023627599727332,
+      "h0Upper": 0.01402362759972733,
+      "h1Lower": 4.388560916812785e-08,
+      "h1Upper": 0.17706563738600728,
+      "look": 5
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "New crossing probabilities isolate boundary crossings that first occur at the given look."
+    }
+  ],
+  "name": "classicalSequentialStagewiseCrossingProbabilities",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0Lower",
+        "overTitle": "Under H₀",
+        "title": "Cross Lower Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0Upper",
+        "overTitle": "Under H₀",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1Lower",
+        "overTitle": "Under H₁",
+        "title": "Cross Lower Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1Upper",
+        "overTitle": "Under H₁",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "New Boundary Crossings by Look"
+}

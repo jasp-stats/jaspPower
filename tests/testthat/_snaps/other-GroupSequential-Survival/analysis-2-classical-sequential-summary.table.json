@@ -1,0 +1,100 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alpha": 0.025,
+      "design": "Two-sided symmetric",
+      "expectedH0": 91.5442409619379,
+      "expectedH1": 66.36839812521505,
+      "fixedN": 90.09874886138992,
+      "inflation": 1.0234396148840672,
+      "looks": 5,
+      "maximumN": 92.21062883623719,
+      "planningMetric": "Survival hazard ratio",
+      "power": 0.9
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the subjects + events survival mode, values labeled events are event counts. Enrolled-subject rows are planned or expected participant counts under the accrual assumptions, not event counts."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "α is the one-sided Type I error rate. For symmetric two-sided designs, the total Type I error rate is 2α."
+    }
+  ],
+  "name": "classicalSequentialSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "design",
+        "title": "Design",
+        "type": "string"
+      },
+      {
+        "name": "looks",
+        "title": "Looks",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alpha",
+        "title": "α",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "power",
+        "title": "Power (1 - β)",
+        "type": "number"
+      },
+      {
+        "name": "planningMetric",
+        "title": "Planning Metric",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fixedN",
+        "title": "Fixed Design Events",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "maximumN",
+        "title": "Maximum Events",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedH0",
+        "overTitle": "Expected Events",
+        "title": "Under H₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedH1",
+        "overTitle": "Expected Events",
+        "title": "Under H₁",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "inflation",
+        "title": "Inflation Ratio",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Group Sequential Design"
+}

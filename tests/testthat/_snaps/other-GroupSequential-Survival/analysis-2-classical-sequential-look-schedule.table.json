@@ -1,0 +1,64 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "information": 18.44212576724744,
+      "look": 1,
+      "timing": 0.2
+    },
+    {
+      "information": 36.88425153449488,
+      "look": 2,
+      "timing": 0.4
+    },
+    {
+      "information": 55.32637730174231,
+      "look": 3,
+      "timing": 0.6
+    },
+    {
+      "information": 73.76850306898976,
+      "look": 4,
+      "timing": 0.8
+    },
+    {
+      "information": 92.21062883623719,
+      "look": 5,
+      "timing": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the subjects + events survival mode, values labeled events are event counts. Enrolled-subject rows are planned or expected participant counts under the accrual assumptions, not event counts."
+    }
+  ],
+  "name": "classicalSequentialLookSchedule",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "timing",
+        "title": "Information Fraction",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "information",
+        "title": "Events",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Look Schedule"
+}

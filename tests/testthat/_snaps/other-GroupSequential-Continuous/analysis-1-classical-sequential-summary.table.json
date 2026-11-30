@@ -1,0 +1,100 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alpha": 0.1,
+      "design": "Two-sided asymmetric β-spending (non-binding futility)",
+      "expectedH0": 98.66968335554427,
+      "expectedH1": 107.68824862920681,
+      "fixedN": 124.96074233442225,
+      "inflation": 1.0707997803126137,
+      "looks": 2,
+      "maximumN": 133.80793543940047,
+      "planningMetric": "Mean difference (independent samples)",
+      "power": 0.83
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For independent-samples normal designs, values labeled total sample size are total observations across both groups; the allocation ratio determines the group split."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "α is the one-sided Type I error rate. For symmetric two-sided designs, the total Type I error rate is 2α."
+    }
+  ],
+  "name": "classicalSequentialSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "design",
+        "title": "Design",
+        "type": "string"
+      },
+      {
+        "name": "looks",
+        "title": "Looks",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alpha",
+        "title": "α",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "power",
+        "title": "Power (1 - β)",
+        "type": "number"
+      },
+      {
+        "name": "planningMetric",
+        "title": "Planning Metric",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fixedN",
+        "title": "Fixed Design Total Sample Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "maximumN",
+        "title": "Maximum Total Sample Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedH0",
+        "overTitle": "Expected Total Sample Size",
+        "title": "Under H₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedH1",
+        "overTitle": "Expected Total Sample Size",
+        "title": "Under H₁",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "inflation",
+        "title": "Inflation Ratio",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Group Sequential Design"
+}
