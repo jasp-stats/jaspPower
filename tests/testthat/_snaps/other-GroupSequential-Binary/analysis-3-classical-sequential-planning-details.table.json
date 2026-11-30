@@ -1,0 +1,67 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "expectedH0": 110.84599049925069,
+      "expectedH1": 135.28505305235433,
+      "fixedDesign": 158.97870199450378,
+      "maximum": 165.79903669066337,
+      "quantity": "Group 1 sample size"
+    },
+    {
+      "expectedH0": 110.84599049925069,
+      "expectedH1": 135.28505305235433,
+      "fixedDesign": 158.97870199450378,
+      "maximum": 165.79903669066337,
+      "quantity": "Group 2 sample size"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group sample sizes are split from the total sample size using the allocation ratio N₂/N₁. Expected values are probability-weighted expected total sample sizes split by the same ratio."
+    }
+  ],
+  "name": "classicalSequentialPlanningDetails",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "quantity",
+        "title": "Quantity",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fixedDesign",
+        "title": "Fixed Design",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "maximum",
+        "title": "Maximum / Final",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedH0",
+        "overTitle": "Expected",
+        "title": "Under H₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expectedH1",
+        "overTitle": "Expected",
+        "title": "Under H₁",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sample Size / Event Details"
+}

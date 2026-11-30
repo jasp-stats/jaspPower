@@ -1,0 +1,60 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alternative": 0.8296326853818157,
+      "null": 0.034530304942859906,
+      "undecided": 0.13583700967532442,
+      "under": "Under H₁"
+    },
+    {
+      "alternative": 0.01702164438070695,
+      "null": 0.8082451773991797,
+      "undecided": 0.17473317822011336,
+      "under": "Under H₀"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Probabilities are cumulative through the final look required for each design prior: under H₁, N = 130; under H₀, N = 120."
+    }
+  ],
+  "name": "sequentialEvidenceDesignOutcome",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "under",
+        "title": "Design Prior",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "null",
+        "overTitle": "Bayes Factor Decision",
+        "title": "Evidence for H₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "undecided",
+        "overTitle": "Bayes Factor Decision",
+        "title": "Inconclusive",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alternative",
+        "overTitle": "Bayes Factor Decision",
+        "title": "Evidence for H₁",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayes Factor Decision Probabilities"
+}
