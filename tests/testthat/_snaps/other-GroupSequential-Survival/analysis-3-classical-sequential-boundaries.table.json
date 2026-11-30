@@ -1,0 +1,107 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "look": 1,
+      "lowerP": 0.5895374383924017,
+      "lowerZ": 0.22635525871542717,
+      "timing": 0.25,
+      "upperP": 0.0008014650820021233,
+      "upperZ": 3.1553730326596163
+    },
+    {
+      "look": 2,
+      "lowerP": 0.8056290992523812,
+      "lowerZ": 0.8619013582942273,
+      "timing": 0.5,
+      "upperP": 0.0024136088653669225,
+      "upperZ": 2.8183432310495893
+    },
+    {
+      "look": 3,
+      "lowerP": 0.9277095231210828,
+      "lowerZ": 1.4589424294461861,
+      "timing": 0.75,
+      "upperP": 0.007363441335892613,
+      "upperZ": 2.439026637060309
+    },
+    {
+      "look": 4,
+      "lowerP": 0.9779754325641312,
+      "lowerZ": 2.0136229515547366,
+      "timing": 1,
+      "upperP": 0.022024567435868815,
+      "upperZ": 2.0136229515547366
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Boundaries are based on the selected information fractions, α and β targets, and boundary families: upper = Hwang-Shih-DeCani (parameter = -4); lower = Kim-DeMets power (parameter = 0.5)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For asymmetric designs, the lower bound is a futility boundary."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Nominal p values are one-sided tail areas for crossing the displayed Z-boundary."
+    }
+  ],
+  "name": "classicalSequentialBoundaries",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "timing",
+        "title": "Information Fraction",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperZ",
+        "overTitle": "Upper Efficacy Bound",
+        "title": "Z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "upperP",
+        "overTitle": "Upper Efficacy Bound",
+        "title": "Upper-tail p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerZ",
+        "overTitle": "Futility Bound",
+        "title": "Z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "lowerP",
+        "overTitle": "Futility Bound",
+        "title": "Lower-tail p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Stopping Boundaries"
+}

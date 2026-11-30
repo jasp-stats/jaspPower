@@ -1,0 +1,76 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "h0Lower": 0.40565979988650225,
+      "h0Upper": 0.0013030617161952477,
+      "h1Lower": 0.014833709805949277,
+      "h1Upper": 0.14119609114338247,
+      "look": 1
+    },
+    {
+      "h0Lower": 0.4290044896559199,
+      "h0Upper": 0.004938309181308081,
+      "h1Lower": 0.028892122676272475,
+      "h1Upper": 0.4402736513284501,
+      "look": 2
+    },
+    {
+      "h0Lower": 0.14203118488317173,
+      "h0Upper": 0.017063144455952427,
+      "h1Lower": 0.056274168262060754,
+      "h1Upper": 0.31853025752844155,
+      "look": 3
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "New crossing probabilities isolate boundary crossings that first occur at the given look."
+    }
+  ],
+  "name": "classicalSequentialStagewiseCrossingProbabilities",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0Lower",
+        "overTitle": "Under H₀",
+        "title": "Cross Futility Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h0Upper",
+        "overTitle": "Under H₀",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1Lower",
+        "overTitle": "Under H₁",
+        "title": "Cross Futility Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "h1Upper",
+        "overTitle": "Under H₁",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "New Boundary Crossings by Look"
+}

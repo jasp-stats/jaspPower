@@ -1,0 +1,34 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "description": "Derived from the event information implied by the hazard-ratio alternative, null hazard ratio, allocation ratio, and selected survival information method.",
+      "quantity": "Canonical δ under H₁",
+      "value": "0.3414984"
+    }
+  ],
+  "footnotes": [],
+  "name": "classicalSequentialEffectScaleConversions",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "quantity",
+        "title": "Quantity",
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "title": "Description",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Effect Scale Conversions"
+}

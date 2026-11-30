@@ -1,0 +1,64 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "information": 163.7503382814507,
+      "look": 1,
+      "timing": 0.2
+    },
+    {
+      "information": 327.5006765629014,
+      "look": 2,
+      "timing": 0.4
+    },
+    {
+      "information": 491.2510148443521,
+      "look": 3,
+      "timing": 0.6
+    },
+    {
+      "information": 655.0013531258028,
+      "look": 4,
+      "timing": 0.8
+    },
+    {
+      "information": 818.7516914072535,
+      "look": 5,
+      "timing": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "In fixed design value mode, the entered value defines the scale for the maximum and expected values. It may represent information units, total sample size, or events depending on the endpoint."
+    }
+  ],
+  "name": "classicalSequentialLookSchedule",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "timing",
+        "title": "Information Fraction",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "information",
+        "title": "Planned Value",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Look Schedule"
+}
