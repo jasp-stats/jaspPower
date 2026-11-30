@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "desc": "Likely miss",
+      "es": "0 &lt; |δ| ≤  0.763",
+      "power": "≤50%"
+    },
+    {
+      "desc": "Good chance of missing",
+      "es": "0.763 &lt; |δ| ≤ 1.039",
+      "power": "50% – 80%"
+    },
+    {
+      "desc": "Probably detect",
+      "es": "1.039 &lt; |δ| ≤ 1.303",
+      "power": "80% – 95%"
+    },
+    {
+      "desc": "Almost surely detect",
+      "es": "|δ| ≥ 1.303",
+      "power": "≥95%"
+    }
+  ],
+  "footnotes": [],
+  "name": "powerEStab",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "es",
+        "title": "True effect size",
+        "type": "string"
+      },
+      {
+        "name": "power",
+        "title": "Power to detect",
+        "type": "string"
+      },
+      {
+        "name": "desc",
+        "title": "Description",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Power by Effect Size"
+}
