@@ -153,7 +153,7 @@ test_that("both prior justifications can be filled in after copying either repor
       report <- .bfdReportHtml(priors, settings)
       placeholders <- regmatches(report, gregexpr("\\[[^]]+\\]", report))[[1]]
       expect_identical(placeholders, c("[analysis prior justification]", "[design prior justification]"))
-      expect_match(report, "[analysis prior justification]. The design prior", fixed = TRUE)
+      expect_match(report, "[analysis prior justification] The design prior", fixed = TRUE)
     }
   }
 })

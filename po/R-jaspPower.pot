@@ -397,10 +397,10 @@ msgstr ""
 msgid "%1$s on the raw scale (with known $σ = %2$s$)"
 msgstr ""
 
-msgid "The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ assumed %2$s. [analysis prior justification]."
+msgid "The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ assumed %2$s. [analysis prior justification]"
 msgstr ""
 
-msgid "The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed %2$s [design prior justification]."
+msgid "The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed %2$s. [design prior justification]"
 msgstr ""
 
 msgid "%1$s truncated to $%2$s$"

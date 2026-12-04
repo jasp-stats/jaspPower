@@ -2007,12 +2007,12 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdReportPriorSentence <- function(settings) {
   paste(
     gettextf(
-      "The analysis prior for H\u2080 assumed %1$s, and the analysis prior for H\u2081 assumed %2$s. [analysis prior justification].",
+      "The analysis prior for H\u2080 assumed %1$s, and the analysis prior for H\u2081 assumed %2$s. [analysis prior justification]",
       .bfdReportAnalysisPriorPhrase(settings, "h0"),
       .bfdReportAnalysisPriorPhrase(settings, "h1")
     ),
     gettextf(
-      "The design prior for H\u2080 assumed %1$s, and the design prior for H\u2081 assumed %2$s [design prior justification].",
+      "The design prior for H\u2080 assumed %1$s, and the design prior for H\u2081 assumed %2$s. [design prior justification]",
       .bfdReportDesignPriorPhrase(settings, "h0"),
       .bfdReportDesignPriorPhrase(settings, "h1")
     )
