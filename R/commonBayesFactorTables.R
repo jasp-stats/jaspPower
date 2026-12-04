@@ -1,10 +1,8 @@
-.bfdAddDesignOutcomeColumns <- function(table, underTitle = gettext("Under"), overtitle = gettext("Bayes Factor Evidence"),
-                                       nullTitle = gettext("Null"), undecidedTitle = gettext("Inconclusive"),
-                                       alternativeTitle = gettext("Alternative")) {
-  table$addColumnInfo(name = "under",       title = underTitle,              type = "string")
-  table$addColumnInfo(name = "null",        title = nullTitle,               type = "number", overtitle = overtitle)
-  table$addColumnInfo(name = "undecided",   title = undecidedTitle,          type = "number", overtitle = overtitle)
-  table$addColumnInfo(name = "alternative", title = alternativeTitle,        type = "number", overtitle = overtitle)
+.bfdAddDesignOutcomeColumns <- function(table) {
+  table$addColumnInfo(name = "under",       title = gettext("Design Prior"),          type = "string")
+  table$addColumnInfo(name = "null",        title = gettext("Evidence for H\u2080"), type = "number")
+  table$addColumnInfo(name = "undecided",   title = gettext("Inconclusive"),         type = "number")
+  table$addColumnInfo(name = "alternative", title = gettext("Evidence for H\u2081"), type = "number")
 }
 
 .bfdDesignOutcomeRowsFromOutcomes <- function(h1Outcome, h0Outcome, underLabels = c(gettext("H\u2081"), gettext("H\u2080"))) {

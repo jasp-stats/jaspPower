@@ -123,14 +123,14 @@ Group
 
 		DropDown
 		{
-			name: "designSampleSizeBasis"
-			label: root.isSequentialDesign ? qsTr("Maximum sample size based on:") : qsTr("Design sample size based on:")
+			name: "sampleSizeBasis"
+			label: root.isSequentialDesign ? qsTr("Maximum sample size based on:") : qsTr("Sample size based on:")
 			indexDefaultValue: 0
-			info: qsTr("Controls whether output is evaluated at the sample size required for each design hypothesis, for both design hypotheses, or for one selected design hypothesis.")
+			info: qsTr("Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.")
 			values:
 			[
-				{ label: qsTr("Each design hypothesis"), value: "eachDesignHypothesis" },
-				{ label: qsTr("Both design hypotheses"), value: "bothDesignHypotheses" },
+				{ label: qsTr("Each hypothesis"), value: "eachHypothesis" },
+				{ label: qsTr("Both hypotheses"), value: "bothHypotheses" },
 				{ label: qsTr("Alternative hypothesis"), value: "alternativeHypothesis" },
 				{ label: qsTr("Null hypothesis"),        value: "nullHypothesis" }
 			]

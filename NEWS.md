@@ -14,9 +14,14 @@
 
 ---
 
+# jaspPower 0.98.1
+## Changed
+* The fixed and sequential Bayes factor options now use the evidence, stopping, and sample-size terminology shown in their forms and R syntax. Saved JASP analyses carry their selections forward.
+* The analysis prior under H₀ is selected by distribution family. Directional tests show the restriction separately and use the same normal or beta parameters under both hypotheses.
+
 # jaspPower 0.98.0
 ## Added
-* One-sided analysis priors with a point null for z-test Bayes factor designs (normal, point, and normal-moment priors), in fixed and sequential designs and in the observed-data analysis.
+* One-sided analysis priors with a point null for z-test Bayes factor designs (normal, and normal-moment priors), in fixed and sequential designs and in the observed-data analysis.
 * Sequential z-test designs with a one-sided normal prior can use either a point null or the directional null (θ ≤ θ₀ vs. θ > θ₀).
 
 ## Changed

@@ -71,7 +71,7 @@
   format(signif(x, 4), trim = TRUE)
 }
 
-.bfdDecisionRuleLabel <- function(settings, target) {
+.bfdEvidenceThresholdLabel <- function(settings, target) {
   if (target == "h1")
     return(gettextf("BF\u2081\u2080 \u2265 %1$s", .bfdFormatNumber(settings[["conclusiveEvidenceThresholdH1"]])))
 

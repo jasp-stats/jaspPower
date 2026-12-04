@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: jaspPower 0.98.0\n"
+"Project-Id-Version: jaspPower 0.98.2\n"
 "POT-Creation-Date: 2026-11-14 03:35\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -13,10 +13,16 @@ msgstr ""
 msgid "Bayes Factor Design"
 msgstr ""
 
-msgid "Bayes Factor Decision Probabilities"
+msgid "Bayes Factor Evidence Probabilities"
 msgstr ""
 
 msgid "Design Specification"
+msgstr ""
+
+msgid "Cumulative Evidence Probabilities by Look"
+msgstr ""
+
+msgid "Incremental Stopping Probabilities by Look"
 msgstr ""
 
 msgid "Target conclusive evidence probability is not reached within the selected sample-size range."
@@ -43,7 +49,7 @@ msgstr ""
 msgid "Design Prior"
 msgstr ""
 
-msgid "Decision Rule"
+msgid "Evidence Threshold"
 msgstr ""
 
 msgid "Target Probability"
@@ -52,16 +58,13 @@ msgstr ""
 msgid "Achieved Probability"
 msgstr ""
 
-msgid "Bayes Factor Decision"
+msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
 msgstr ""
 
 msgid "Evidence for H₀"
 msgstr ""
 
 msgid "Evidence for H₁"
-msgstr ""
-
-msgid "Unable to compute Bayes factor decision probabilities: %1$s"
 msgstr ""
 
 msgid "To satisfy both design priors in a single fixed design, use N₁ = %1$s and N₂ = %2$s (total N = %3$s)."
@@ -103,7 +106,7 @@ msgstr ""
 msgid "Error:"
 msgstr ""
 
-msgid "This table reports the smallest fixed-design sample size that reaches the target probability of conclusive evidence for each design prior."
+msgid "This table reports the selected sample size and the target and achieved probabilities of conclusive evidence under each design prior."
 msgstr ""
 
 msgid "This table evaluates the selected fixed sample size. Achieved probabilities are the probabilities that the planned study produces conclusive evidence in the requested direction when data are generated from the corresponding design prior."
@@ -118,10 +121,10 @@ msgstr ""
 msgid "Summary statistics are the data summaries used to compute the observed Bayes factor."
 msgstr ""
 
-msgid "The observed-data analysis applies the planned sequential decision rule to the current data. It is an interim or final decision for the observed study, not an operating characteristic of the design."
+msgid "The observed Bayes factor is compared with the planned evidence thresholds to determine whether to stop for either hypothesis or continue sampling."
 msgstr ""
 
-msgid "The observed-data analysis applies the planned fixed-design Bayes factor rule to the current data. It is the decision for this observed study, not an operating characteristic of the design."
+msgid "The observed Bayes factor is compared with the planned evidence thresholds to determine whether the data provide evidence for either hypothesis or remain inconclusive."
 msgstr ""
 
 msgid "Observed Data Analysis"
@@ -142,13 +145,22 @@ msgstr ""
 msgid "For t-tests, the estimate is the standardized mean difference on the analysis scale."
 msgstr ""
 
-msgid "Sequential decisions use the configured BF thresholds for the current observed data."
+msgid "The stopping action is based on the observed Bayes factor and the specified evidence thresholds."
 msgstr ""
 
 msgid "Statistical Test"
 msgstr ""
 
-msgid "Decision"
+msgid "Stopping Action"
+msgstr ""
+
+msgid "Evidence"
+msgstr ""
+
+msgid "Evidence Probabilities by Proportion"
+msgstr ""
+
+msgid "Evidence Probabilities by Effect Size"
 msgstr ""
 
 msgid "Independent Samples T-Test"
@@ -310,6 +322,9 @@ msgstr ""
 msgid "Inconclusive"
 msgstr ""
 
+msgid "The conclusive and misleading curves show the probabilities of having reached the corresponding evidence threshold by each look. The inconclusive curve shows the probability of reaching neither threshold by that look."
+msgstr ""
+
 msgid "%1$s must be selected."
 msgstr ""
 
@@ -346,10 +361,10 @@ msgstr ""
 msgid "The z-test treats the standard deviation as known; the estimate is the standardized mean difference (Cohen's d)."
 msgstr ""
 
-msgid "N₁ = %1$s and N₂ = %2$s"
+msgid "$n₁ = %1$s$ in group 1 and $n₂ = %2$s$ in group 2 (%3$s observations in total)"
 msgstr ""
 
-msgid "N = %1$s"
+msgid "$n = %1$s$"
 msgstr ""
 
 msgid "Report"
@@ -361,28 +376,34 @@ msgstr ""
 msgid "The report could not be generated because the Bayes factor design could not be completed for all design priors."
 msgstr ""
 
-msgid "fixed-sample"
-msgstr ""
-
 msgid "Unable to generate report: %1$s"
 msgstr ""
 
-msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
+msgid "We performed a fixed Bayes factor design calculation to determine the required sample size for %1$s."
 msgstr ""
 
-msgid "general z-test (with UISD = %1$s)"
+msgid "We performed a fixed Bayes factor design calculation for %1$s."
 msgstr ""
 
-msgid "%1$s on the standardized mean difference (Cohen's d) scale, treating the standard deviation as known"
+msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
 msgstr ""
 
-msgid "%1$s on the raw scale (with known σ = %2$s)"
+msgid "%1$s of the standardized mean difference $δ$"
 msgstr ""
 
-msgid "specified"
+msgid "%1$s on the standardized mean difference scale (Cohen's $d$, with the standard deviation treated as known)"
 msgstr ""
 
-msgid "evaluated"
+msgid "%1$s on the raw scale (with known $σ = %2$s$)"
+msgstr ""
+
+msgid "The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ assumed %2$s. [analysis prior justification]."
+msgstr ""
+
+msgid "The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed %2$s [design prior justification]."
+msgstr ""
+
+msgid "%1$s truncated to $%2$s$"
 msgstr ""
 
 msgid "one-sided"
@@ -391,82 +412,108 @@ msgstr ""
 msgid "two-sided"
 msgstr ""
 
-msgid "(H₁: %1$s %2$s %3$s)"
+msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
 msgstr ""
 
-msgid "The analysis prior for H₀ %1$s, and the analysis prior for H₁ %2$s."
+msgid "general $z$-test (with $UISD = %1$s$)"
 msgstr ""
 
-msgid "The design prior for H₀ %1$s, and the design prior for H₁ %2$s."
+msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
 msgstr ""
 
-msgid "used %1$s, truncated to %2$s"
+msgid "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$"
 msgstr ""
 
-msgid "%1$s ~ Cauchy(location = %2$s, scale = %3$s)"
+msgid "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$"
 msgstr ""
 
-msgid "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)"
+msgid "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$"
 msgstr ""
 
-msgid "%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)"
+msgid "%1$s truncated to $%2$s ≤ p ≤ %3$s$"
 msgstr ""
 
-msgid "used %1$s"
+msgid "$%1$s = %2$s$"
 msgstr ""
 
-msgid "%1$s ~ Normal(mean = %2$s, SD = %3$s)"
+msgid "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
 msgstr ""
 
-msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
+msgid "The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
 msgstr ""
 
-msgid "used %1$s, truncated to %2$s ≤ p ≤ %3$s"
+msgid "%1$s trial"
+msgid_plural "%1$s trials"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%1$s information unit"
+msgid_plural "%1$s information units"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%1$s observation in total"
+msgid_plural "%1$s observations in total"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%1$s participant (providing two paired observations)"
+msgid_plural "%1$s participants (each participant providing two paired observations)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The prespecified sample size was %1$s."
 msgstr ""
 
-msgid "placed all mass at %1$s = %2$s"
+msgid "The smallest sample size that met both targets was %1$s."
 msgstr ""
 
-msgid "%1$s ~ Beta(a = %2$s, b = %3$s)"
+msgid "The selected sample size of %1$s did not meet both targets."
 msgstr ""
 
-msgid "%1$s > %2$s"
+msgid "The selected sample size was %1$s."
 msgstr ""
 
-msgid "%1$s ≤ %2$s"
+msgid "Both targets were met at the selected sample size of %1$s."
 msgstr ""
 
-msgid "%1$s < %2$s"
+msgid "The required sample size was %1$s. We evaluated both design priors at this sample size."
 msgstr ""
 
-msgid "%1$s ≥ %2$s"
+msgid "The required sample size was %1$s under each hypothesis."
 msgstr ""
 
-msgid "The design used evidence thresholds of BF₁₀ ≥ %1$s for H₁ and BF₀₁ ≥ %2$s for H₀ (equivalently, BF₁₀ ≤ %3$s)."
+msgid "The required sample size was %1$s under H₁ and %2$s under H₀."
 msgstr ""
 
-msgid "The design evaluated %1$s."
+msgid "The target probability of conclusive evidence was %1$s."
 msgstr ""
 
-msgid "The design selected %1$s, the smallest sample size that reaches target conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
+msgid "The target probabilities of conclusive evidence were %1$s and %2$s."
 msgstr ""
 
-msgid "The design selected %1$s to target a conclusive evidence probability of %2$s under %3$s; both design priors were evaluated at this sample size."
+msgid "BF₁₀ ≤ %1$s"
 msgstr ""
 
-msgid "The design selected %1$s to target conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
+msgid "BF₀₁ ≤ %1$s"
 msgstr ""
 
-msgid "The design selected %1$s for the H₁ planning target and %2$s for the H₀ planning target, with target conclusive evidence probabilities of %3$s and %4$s, respectively."
+msgid "$Pr(%1$s | %2$s) %3$s$"
 msgstr ""
 
-msgid "The achieved probability of conclusive evidence was %1$s under H₁ and %2$s under H₀; the probability of misleading evidence was %3$s under H₁ and %4$s under H₀."
-msgstr ""
-
-msgid "The design analysis used JASP with the jaspPower module version %1$s and the bfpwr R package version %2$s."
+msgid "n.d."
 msgstr ""
 
 msgid "unknown"
+msgstr ""
+
+msgid "(JASP Team, %1$s)"
+msgstr ""
+
+msgid "(%1$s, %2$s)"
+msgstr ""
+
+msgid "The design calculation used JASP version %1$s %2$s with the jaspPower module version %3$s and the bfpwr R package version %4$s %5$s."
 msgstr ""
 
 msgid "not available"
@@ -481,7 +528,7 @@ msgstr ""
 msgid "Unable to generate R code: %1$s"
 msgstr ""
 
-msgid "Decision Probabilities by Sample Size"
+msgid "Evidence Probabilities by Sample Size"
 msgstr ""
 
 msgid "Unable to compute conclusive evidence and misleading evidence curves: %1$s"
@@ -494,15 +541,6 @@ msgid "Sample size"
 msgstr ""
 
 msgid "Probability"
-msgstr ""
-
-msgid "Outcome"
-msgstr ""
-
-msgid "Decision Probabilities by Proportion"
-msgstr ""
-
-msgid "Decision Probabilities by Effect Size"
 msgstr ""
 
 msgid "This plot shows how the probabilities of conclusive and misleading evidence change with sample size while priors and thresholds are held fixed. Use it to see how quickly the planned design becomes informative."
@@ -547,6 +585,9 @@ msgstr ""
 msgid "H₀"
 msgstr ""
 
+msgid "The achieved probabilities of conclusive evidence were %1$s and %2$s. The probabilities of misleading evidence were %3$s and %4$s."
+msgstr ""
+
 msgid "No sample size is available for this design prior because a required planning target was not reached."
 msgstr ""
 
@@ -568,25 +609,25 @@ msgstr ""
 msgid "The sample-size ratio leads to a second-group sample size smaller than 2."
 msgstr ""
 
-msgid "independent samples t-test"
+msgid "independent-samples $t$-test"
 msgstr ""
 
-msgid "paired samples t-test"
+msgid "paired-samples $t$-test"
 msgstr ""
 
-msgid "one sample t-test"
+msgid "one-sample $t$-test"
 msgstr ""
 
-msgid "independent samples z-test"
+msgid "independent-samples $z$-test"
 msgstr ""
 
-msgid "paired samples z-test"
+msgid "paired-samples $z$-test"
 msgstr ""
 
-msgid "one sample z-test"
+msgid "one-sample $z$-test"
 msgstr ""
 
-msgid "one sample proportion test"
+msgid "one-sample proportion test"
 msgstr ""
 
 msgid "general z-approximation"
@@ -610,25 +651,13 @@ msgstr ""
 msgid "Design Prior Under H₀"
 msgstr ""
 
-msgid "Directional"
+msgid "θ ≥ %1$s"
 msgstr ""
 
-msgid "Point null"
+msgid "θ ≤ %1$s"
 msgstr ""
 
-msgid "θ ≥ θ₀, θ₀ = %1$s"
-msgstr ""
-
-msgid "θ ≤ θ₀, θ₀ = %1$s"
-msgstr ""
-
-msgid "θ₀ = %1$s"
-msgstr ""
-
-msgid "p ≤ p₀, p₀ = %1$s"
-msgstr ""
-
-msgid "p₀ = %1$s"
+msgid "p ≤ %1$s"
 msgstr ""
 
 msgid "Beta"
@@ -670,7 +699,7 @@ msgstr ""
 msgid "mode = %1$s"
 msgstr ""
 
-msgid "modes = %1$s and %2$s"
+msgid "modes = (%1$s, %2$s)"
 msgstr ""
 
 msgid "p = %1$s"
@@ -686,12 +715,6 @@ msgid "Bayes Factor Sequential Design"
 msgstr ""
 
 msgid "Sample Size Operating Characteristics"
-msgstr ""
-
-msgid "Cumulative Decision Probabilities by Look"
-msgstr ""
-
-msgid "New Stop Probabilities by Look"
 msgstr ""
 
 msgid "Stopping Boundaries"
@@ -829,7 +852,7 @@ msgstr ""
 msgid "Cumulative probabilities show the probability that the study has stopped by each look. The inconclusive column is the probability that no stopping rule has been crossed yet."
 msgstr ""
 
-msgid "New stop probabilities isolate decisions first made at a given look. Summing them over looks gives the cumulative stopping probability for the corresponding decision."
+msgid "Each row gives the probability of first reaching an evidence threshold at that look. Summing these probabilities over looks gives the cumulative probability of stopping at that threshold."
 msgstr ""
 
 msgid "Stopping boundaries are the test-statistic values that correspond to the selected Bayes factor thresholds at each look. Crossing a boundary triggers stopping for H₁ or H₀."
@@ -880,7 +903,7 @@ msgstr ""
 msgid "Probabilities are cumulative through the selected final look: N = %1$s. Rows use the corresponding design prior under H₁ or H₀."
 msgstr ""
 
-msgid "Unable to compute cumulative decision probabilities: %1$s"
+msgid "Unable to compute cumulative evidence probabilities: %1$s"
 msgstr ""
 
 msgid "Unable to compute incremental stagewise stops: %1$s"
@@ -898,7 +921,7 @@ msgstr ""
 msgid "Unable to compute stopping boundaries: %1$s"
 msgstr ""
 
-msgid "Boundaries are shown on the test-statistic scale. Empty cells mean no finite statistic reaches the decision rule at that look."
+msgid "Boundaries are shown on the test-statistic scale. Empty cells mean no finite statistic reaches that evidence threshold at that look."
 msgstr ""
 
 msgid "The design priors use separate look schedules; the boundaries are shown for the schedule ending at N = %1$s."
@@ -922,49 +945,76 @@ msgstr ""
 msgid "The report could not be generated because the Bayes factor sequential design could not be completed with the current settings."
 msgstr ""
 
-msgid "sequential"
+msgid "We performed a sequential Bayes factor design calculation for %1$s."
 msgstr ""
 
-msgid "The design targeted conclusive evidence probabilities of %1$s under H₁ and %2$s under H₀."
+msgid "Sample sizes and batch sizes count participants (each participant providing two paired observations)."
 msgstr ""
 
-msgid "The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+msgid "We performed a sequential Bayes factor design calculation to determine the required maximum sample size for %1$s."
 msgstr ""
 
-msgid "The design started at n_min = %1$s, used %2$s, and stopped at n_max = %3$s."
+msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
 msgstr ""
 
-msgid "The requested BF target was not reached within the upper search bound for %1$s; the corresponding results are evaluated at that bound."
+msgid "Sample sizes and batch sizes are expressed in the units used to define the unit information SD."
 msgstr ""
 
-msgid "Under the %1$s design prior, the design started at n_min,1 = %2$s and n_min,2 = %3$s, used %4$s, and stopped at n_max,1 = %5$s and n_max,2 = %6$s."
+msgid "Sample sizes and batch sizes count observations in the single sample."
 msgstr ""
 
-msgid "Under the %1$s design prior, the design started at n_min = %2$s, used %3$s, and stopped at n_max = %4$s."
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)"
+msgstr ""
+
+msgid "The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, using %4$s."
+msgstr ""
+
+msgid "The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s."
+msgstr ""
+
+msgid "The search did not reach the target probability of conclusive evidence for %1$s within the specified sample-size range."
+msgstr ""
+
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
+msgstr ""
+
+msgid "$n_max = %1$s$"
+msgstr ""
+
+msgid "The selected maximum sample size of %1$s did not meet both targets."
+msgstr ""
+
+msgid "The smallest planned maximum sample size that met both targets was %1$s."
+msgstr ""
+
+msgid "Both targets were met at the selected maximum sample size of %1$s."
+msgstr ""
+
+msgid "Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ and $n_min,2 = %3$s$ to %4$s, using %5$s."
+msgstr ""
+
+msgid "Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to $n_max = %4$s$, using %3$s."
 msgstr ""
 
 msgid "a single planned look"
 msgstr ""
 
-msgid "batches of %1$s for n₁ and %2$s for n₂"
+msgid "batches of %1$s in group 1 and %2$s in group 2"
 msgstr ""
 
-msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
+msgid "group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive looks"
 msgstr ""
 
 msgid "batches of %1$s"
 msgstr ""
 
-msgid "batch-size increments of %1$s"
+msgid "sample sizes of %1$s at successive looks"
 msgstr ""
 
-msgid "Under the H₁ design prior, the expected sample sizes were n₁ = %1$s (SD = %2$s) and n₂ = %3$s (SD = %4$s); under the H₀ design prior, the expected sample sizes were n₁ = %5$s (SD = %6$s) and n₂ = %7$s (SD = %8$s)."
+msgid "Under the H₁ design prior, the expected sample sizes were $E(n₁) = %1$s$ ($SD(n₁) = %2$s$) and $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under the H₀ design prior, they were $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) and $E(n₂) = %7$s$ ($SD(n₂) = %8$s$)."
 msgstr ""
 
-msgid "Under the H₁ design prior, the expected sample size was %1$s (SD = %2$s); under the H₀ design prior, the expected sample size was %3$s (SD = %4$s)."
-msgstr ""
-
-msgid "%1$s to %2$s"
+msgid "Under the H₁ design prior, the expected sample size was $E(n) = %1$s$ ($SD(n) = %2$s$). Under the H₀ design prior, it was $E(n) = %3$s$ ($SD(n) = %4$s$)."
 msgstr ""
 
 msgid "R code could not be generated because the sequential design could not be computed."
@@ -974,9 +1024,6 @@ msgid "Unable to compute stopping probabilities: %1$s"
 msgstr ""
 
 msgid "Cumulative probability"
-msgstr ""
-
-msgid "The curves accumulate over planned looks: conclusive and misleading curves increase as studies stop for those outcomes, while the inconclusive curve decreases as decisions are made."
 msgstr ""
 
 msgid "No finite stopping boundaries are available for the current settings."
@@ -1582,22 +1629,10 @@ msgstr ""
 msgid "The analysis prior '%1$s' is not available for z-tests."
 msgstr ""
 
-msgid "A one-sided point analysis prior must lie strictly on the H₁ side of the null value."
-msgstr ""
-
 msgid "Point proportion"
 msgstr ""
 
 msgid "a = %1$s, b = %2$s, lower = %3$s, upper = %4$s"
-msgstr ""
-
-msgid "Bayes Factor Evidence"
-msgstr ""
-
-msgid "Null"
-msgstr ""
-
-msgid "Alternative"
 msgstr ""
 
 msgid "Explanation:"

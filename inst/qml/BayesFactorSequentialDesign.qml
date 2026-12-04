@@ -137,8 +137,8 @@ Form
 
 			CheckBox
 			{
-				name: "decisionProbabilities"
-				label: qsTr("Decision probabilities")
+				name: "evidenceProbabilities"
+				label: qsTr("Evidence probabilities")
 				info:  qsTr("Show final probabilities of evidence for H\u2081, evidence for H\u2080, and inconclusive evidence under each design prior.")
 				checked: true
 			}
@@ -158,17 +158,17 @@ Form
 
 			CheckBox
 			{
-				name: "cumulativeDecisionProbabilities"
-				label: qsTr("Cumulative decision probabilities")
-				info:  qsTr("Show the probability that the study has stopped for each decision by each planned look.")
+				name: "cumulativeEvidenceProbabilities"
+				label: qsTr("Cumulative evidence probabilities")
+				info:  qsTr("Show the probability of having reached each evidence threshold by a planned look or of still having inconclusive evidence.")
 				checked: false
 			}
 
 			CheckBox
 			{
-				name: "incrementalDecisionProbabilities"
-				label: qsTr("Incremental decision probabilities")
-				info:  qsTr("Show the probability that each decision is first reached at a given look.")
+				name: "incrementalStoppingProbabilities"
+				label: qsTr("Incremental stopping probabilities")
+				info:  qsTr("Show the probability that the study first reaches each evidence threshold at a given look.")
 				checked: false
 			}
 
@@ -189,13 +189,13 @@ Form
 
 		Group
 		{
-			title: qsTr("Decision Probability")
+			title: qsTr("Evidence Probabilities")
 
 			CheckBox
 			{
-				label: qsTr("Cumulative decision probabilities")
-				info:  qsTr("Plot how stopping probabilities for conclusive, misleading, and inconclusive evidence accumulate across looks.")
-				name:  "cumulativeDecisionProbabilitiesPlot"
+				label: qsTr("Cumulative evidence probabilities")
+				info:  qsTr("Plot the cumulative probabilities of conclusive and misleading evidence and the probability that evidence is still inconclusive at each look.")
+				name:  "cumulativeEvidenceProbabilitiesPlot"
 				checked: false
 			}
 
@@ -293,7 +293,7 @@ Form
 				name: "exactIntegrationOverAllRegions"
 				id:   strictIntegration
 				label: ""
-				info:  qsTr("Use exact integration over all decision regions when computing sequential design characteristics. Only two-sided analysis priors with a spread have more than one decision region per look; for other priors the option has no effect.")
+				info:  qsTr("Integrate over all stopping and continuation regions when computing sequential design characteristics. This option affects only two-sided analysis priors with a spread.")
 				checked: false
 				enabled: analysisPriorSection.hasTwoCriticalValues
 			}
