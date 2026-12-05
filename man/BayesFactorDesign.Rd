@@ -100,7 +100,8 @@ BayesFactorDesign(
   tSearchRangeMode = "adaptive",
   tSearchRangeUpper = 5,
   unitInformationSd = 1,
-  zTestScale = "standardized"
+  zTestScale = "standardized",
+  ...
 )
 }
 \arguments{
@@ -312,6 +313,9 @@ Defaults to \code{TRUE}.}
 \item{unitInformationSd, }{Standard deviation of the estimator at one unit of information for the general z-test approximation.}
 
 \item{zTestScale, }{Scale of the effect, the analysis priors and the design priors. Standardized: the standardized mean difference (Cohen's d), like the t-tests, with the standard deviation treated as known. Raw: the mean (difference) in the units of the outcome, with the known standard deviation specified below.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Bayes Factor design allows you to design fixed sample size experiments for conclusive evidence.

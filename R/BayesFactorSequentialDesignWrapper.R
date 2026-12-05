@@ -160,6 +160,8 @@
 #' @param unitInformationSd, Standard deviation of the estimator at one unit of information for the general z-test approximation.
 #' @param upperSearchBoundForMaximumSampleSize, Largest maximum sample size considered when searching for the target probability of conclusive evidence.
 #' @param zTestScale, Scale of the effect, the analysis priors and the design priors. Standardized: the standardized mean difference (Cohen's d), like the t-tests, with the standard deviation treated as known. Raw: the mean (difference) in the units of the outcome, with the known standard deviation specified below.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 BayesFactorSequentialDesign <- function(
           data = NULL,
           version = "1",
@@ -274,9 +276,15 @@ BayesFactorSequentialDesign <- function(
           tSearchRangeUpper = 5,
           unitInformationSd = 1,
           upperSearchBoundForMaximumSampleSize = 10000,
-          zTestScale = "standardized") {
+          zTestScale = "standardized",
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to BayesFactorSequentialDesign must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("BayesFactorSequentialDesign has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

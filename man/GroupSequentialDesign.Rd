@@ -56,7 +56,8 @@ GroupSequentialDesign(
   timing = "0.33, 0.67, 1",
   timingMode = "even",
   upperBoundary = "obrienFleming",
-  upperBoundaryParameter = 0.25
+  upperBoundaryParameter = 0.25,
+  ...
 )
 }
 \arguments{
@@ -163,6 +164,9 @@ Defaults to \code{TRUE}.}
 \item{upperBoundary, }{Efficacy boundary family. For one-sided and symmetric designs, O'Brien-Fleming and Pocock are boundary types; for asymmetric designs they are Lan-DeMets spending functions.}
 
 \item{upperBoundaryParameter, }{Parameter for the selected upper boundary.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Group Sequential Design
