@@ -43,12 +43,6 @@
 #' @param conclusiveEvidenceThresholdH0, Bayes factor threshold that defines conclusive evidence for H₀.
 #' @param conclusiveEvidenceThresholdH1, Bayes factor threshold that defines conclusive evidence for H₁.
 #' @param curvePoints, Number of points used to draw probability and prior curves.
-#' @param evidenceProbabilities, Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
-#'    Defaults to \code{TRUE}.
-#' @param evidenceProbabilitiesByEffectSize, Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.
-#'    Defaults to \code{FALSE}.
-#' @param evidenceProbabilitiesBySampleSize, Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.
-#'    Defaults to \code{FALSE}.
 #' @param designNullPriorDistribution, Design prior under H₀ used to evaluate study outcomes when the null hypothesis is true.
 #' @param designNullPriorFailures, Failure parameter of the beta H₀ design prior.
 #' @param designNullPriorLowerTruncation, Lower truncation point for the beta H₀ design prior.
@@ -67,11 +61,16 @@
 #' @param designPriorSuccesses, Success parameter of the beta H₁ design prior.
 #' @param designPriorUpperTruncation, Upper truncation point for the beta H₁ design prior.
 #' @param designProportion, Point proportion assumed under the H₁ design prior.
-#' @param sampleSizeBasis, Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.
 #' @param designSpecification, Show the analysis and design priors used for computing and evaluating the Bayes factor design.
 #'    Defaults to \code{TRUE}.
 #' @param designSummary, Show the main fixed-design result: the required sample size or the achieved probability of conclusive evidence.
 #'    Defaults to \code{TRUE}.
+#' @param evidenceProbabilities, Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
+#'    Defaults to \code{TRUE}.
+#' @param evidenceProbabilitiesByEffectSize, Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.
+#'    Defaults to \code{FALSE}.
+#' @param evidenceProbabilitiesBySampleSize, Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.
+#'    Defaults to \code{FALSE}.
 #' @param explanatoryText, Append brief interpretation notes to each displayed Bayesian result.
 #'    Defaults to \code{TRUE}.
 #' @param generateRCode, Generate R code that reproduces the Bayes factor design calculation.
@@ -129,6 +128,7 @@
 #' @param probabilityOfConclusiveEvidenceUnderH1, Target probability of obtaining conclusive evidence for H₁ when data are generated under the H₁ design prior.
 #' @param sampleSize, Fixed sample size at which the probability of conclusive, misleading, and inconclusive evidence is evaluated.
 #' @param sampleSizeAllocationRatio, Ratio of the sample size in group 2 to the sample size in group 1.
+#' @param sampleSizeBasis, Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.
 #' @param statisticalTest, Select the statistical test for which the Bayes factor design is planned.
 #' @param tPriorDegreesOfFreedom, Degrees of freedom of the Student-t analysis prior under H₁.
 #' @param tPriorLocation, Location of the Cauchy or Student-t analysis prior under H₁.
@@ -162,9 +162,6 @@ BayesFactorDesign <- function(
           conclusiveEvidenceThresholdH0 = 10,
           conclusiveEvidenceThresholdH1 = 10,
           curvePoints = 100,
-          evidenceProbabilities = TRUE,
-          evidenceProbabilitiesByEffectSize = FALSE,
-          evidenceProbabilitiesBySampleSize = FALSE,
           designNullPriorDistribution = "point",
           designNullPriorFailures = 1,
           designNullPriorLowerTruncation = 0,
@@ -182,9 +179,11 @@ BayesFactorDesign <- function(
           designPriorSuccesses = 1,
           designPriorUpperTruncation = 1,
           designProportion = 0.6,
-          sampleSizeBasis = "eachHypothesis",
           designSpecification = TRUE,
           designSummary = TRUE,
+          evidenceProbabilities = TRUE,
+          evidenceProbabilitiesByEffectSize = FALSE,
+          evidenceProbabilitiesBySampleSize = FALSE,
           explanatoryText = TRUE,
           generateRCode = FALSE,
           generateReport = FALSE,
@@ -228,6 +227,7 @@ BayesFactorDesign <- function(
           probabilityOfConclusiveEvidenceUnderH1 = 0.8,
           sampleSize = 100,
           sampleSizeAllocationRatio = 1,
+          sampleSizeBasis = "eachHypothesis",
           statisticalTest = "independentSamplesTTest",
           tPriorDegreesOfFreedom = 1,
           tPriorLocation = 0,
@@ -253,7 +253,7 @@ BayesFactorDesign <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("analysisPriorDirection", "analysisPriorDistribution", "binomialDesignNullPriorDistribution", "binomialDesignPriorDistribution", "calculationTarget", "colorPalette", "designNullPriorDistribution", "designPriorDistribution", "sampleSizeBasis", "legendPosition", "nullPriorDistribution", "observedDependentVariable", "observedGroupingVariable", "observedProportionVariable", "observedVariable", "observedVariablePairs", "statisticalTest", "tSearchRangeMode", "zTestScale")
+   optionsWithFormula <- c("analysisPriorDirection", "analysisPriorDistribution", "binomialDesignNullPriorDistribution", "binomialDesignPriorDistribution", "calculationTarget", "colorPalette", "designNullPriorDistribution", "designPriorDistribution", "legendPosition", "nullPriorDistribution", "observedDependentVariable", "observedGroupingVariable", "observedProportionVariable", "observedVariable", "observedVariablePairs", "sampleSizeBasis", "statisticalTest", "tSearchRangeMode", "zTestScale")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

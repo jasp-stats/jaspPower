@@ -47,8 +47,6 @@
 #' @param cumulativeEvidenceProbabilitiesPlot, Plot the cumulative probabilities of conclusive and misleading evidence and the probability that evidence is still inconclusive at each look.
 #'    Defaults to \code{FALSE}.
 #' @param curvePoints, Number of points used to draw probability and prior curves.
-#' @param evidenceProbabilities, Show final probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
-#'    Defaults to \code{TRUE}.
 #' @param designNullPriorDistribution, Design prior under H₀ used to evaluate study outcomes when the null hypothesis is true.
 #' @param designNullPriorFailures, Failure parameter of the beta H₀ design prior.
 #' @param designNullPriorLowerTruncation, Lower truncation point for the beta H₀ design prior.
@@ -67,10 +65,11 @@
 #' @param designPriorSuccesses, Success parameter of the beta H₁ design prior.
 #' @param designPriorUpperTruncation, Upper truncation point for the beta H₁ design prior.
 #' @param designProportion, Point proportion assumed under the H₁ design prior.
-#' @param sampleSizeBasis, Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.
 #' @param designSpecification, Show the analysis and design priors used for computing and evaluating the Bayes factor sequential design.
 #'    Defaults to \code{TRUE}.
 #' @param designSummary, Show the main sequential-design result: the maximum sample size or the achieved probability of conclusive evidence.
+#'    Defaults to \code{TRUE}.
+#' @param evidenceProbabilities, Show final probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
 #'    Defaults to \code{TRUE}.
 #' @param exactIntegrationOverAllRegions, Integrate over all stopping and continuation regions when computing sequential design characteristics. This option affects only two-sided analysis priors with a spread.
 #'    Defaults to \code{FALSE}.
@@ -140,6 +139,7 @@
 #' @param probabilityOfConclusiveEvidenceUnderH0, Target probability of obtaining conclusive evidence for H₀ when data are generated under the H₀ design prior.
 #' @param probabilityOfConclusiveEvidenceUnderH1, Target probability of obtaining conclusive evidence for H₁ when data are generated under the H₁ design prior.
 #' @param sampleSizeAllocationRatio, Ratio of the sample size in group 2 to the sample size in group 1.
+#' @param sampleSizeBasis, Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.
 #' @param sampleSizeIncreasePerLook, Number of observations added between successive looks.
 #' @param sampleSizeSchedule, Comma-separated sample sizes for the planned looks.
 #' @param sampleSizeScheduleGroup2, Comma-separated group 2 sample sizes for the planned looks.
@@ -186,7 +186,6 @@ BayesFactorSequentialDesign <- function(
           cumulativeEvidenceProbabilities = FALSE,
           cumulativeEvidenceProbabilitiesPlot = FALSE,
           curvePoints = 100,
-          evidenceProbabilities = TRUE,
           designNullPriorDistribution = "point",
           designNullPriorFailures = 1,
           designNullPriorLowerTruncation = 0,
@@ -204,9 +203,9 @@ BayesFactorSequentialDesign <- function(
           designPriorSuccesses = 1,
           designPriorUpperTruncation = 1,
           designProportion = 0.6,
-          sampleSizeBasis = "eachHypothesis",
           designSpecification = TRUE,
           designSummary = TRUE,
+          evidenceProbabilities = TRUE,
           exactIntegrationOverAllRegions = FALSE,
           explanatoryText = TRUE,
           firstInformationFraction = 0.2,
@@ -260,6 +259,7 @@ BayesFactorSequentialDesign <- function(
           probabilityOfConclusiveEvidenceUnderH0 = 0.8,
           probabilityOfConclusiveEvidenceUnderH1 = 0.8,
           sampleSizeAllocationRatio = 1,
+          sampleSizeBasis = "eachHypothesis",
           sampleSizeIncreasePerLook = 20,
           sampleSizeSchedule = "20, 40, 60, 80, 100",
           sampleSizeScheduleGroup2 = "20, 40, 60, 80, 100",
@@ -293,7 +293,7 @@ BayesFactorSequentialDesign <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("analysisPriorDirection", "analysisPriorDistribution", "binomialDesignNullPriorDistribution", "binomialDesignPriorDistribution", "calculationTarget", "colorPalette", "designNullPriorDistribution", "designPriorDistribution", "sampleSizeBasis", "integrationMethod", "legendPosition", "lookScheduleType", "nullPriorDistribution", "observedDependentVariable", "observedGroupingVariable", "observedProportionVariable", "observedVariable", "observedVariablePairs", "sampleSizeSearchStrategy", "statisticalTest", "tSearchRangeMode", "zTestScale")
+   optionsWithFormula <- c("analysisPriorDirection", "analysisPriorDistribution", "binomialDesignNullPriorDistribution", "binomialDesignPriorDistribution", "calculationTarget", "colorPalette", "designNullPriorDistribution", "designPriorDistribution", "integrationMethod", "legendPosition", "lookScheduleType", "nullPriorDistribution", "observedDependentVariable", "observedGroupingVariable", "observedProportionVariable", "observedVariable", "observedVariablePairs", "sampleSizeBasis", "sampleSizeSearchStrategy", "statisticalTest", "tSearchRangeMode", "zTestScale")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

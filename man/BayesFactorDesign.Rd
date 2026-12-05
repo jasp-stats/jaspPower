@@ -26,9 +26,6 @@ BayesFactorDesign(
   conclusiveEvidenceThresholdH0 = 10,
   conclusiveEvidenceThresholdH1 = 10,
   curvePoints = 100,
-  evidenceProbabilities = TRUE,
-  evidenceProbabilitiesByEffectSize = FALSE,
-  evidenceProbabilitiesBySampleSize = FALSE,
   designNullPriorDistribution = "point",
   designNullPriorFailures = 1,
   designNullPriorLowerTruncation = 0,
@@ -46,9 +43,11 @@ BayesFactorDesign(
   designPriorSuccesses = 1,
   designPriorUpperTruncation = 1,
   designProportion = 0.6,
-  sampleSizeBasis = "eachHypothesis",
   designSpecification = TRUE,
   designSummary = TRUE,
+  evidenceProbabilities = TRUE,
+  evidenceProbabilitiesByEffectSize = FALSE,
+  evidenceProbabilitiesBySampleSize = FALSE,
   explanatoryText = TRUE,
   generateRCode = FALSE,
   generateReport = FALSE,
@@ -92,6 +91,7 @@ BayesFactorDesign(
   probabilityOfConclusiveEvidenceUnderH1 = 0.8,
   sampleSize = 100,
   sampleSizeAllocationRatio = 1,
+  sampleSizeBasis = "eachHypothesis",
   statisticalTest = "independentSamplesTTest",
   tPriorDegreesOfFreedom = 1,
   tPriorLocation = 0,
@@ -146,15 +146,6 @@ Defaults to \code{FALSE}.}
 
 \item{curvePoints, }{Number of points used to draw probability and prior curves.}
 
-\item{evidenceProbabilities, }{Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
-Defaults to \code{TRUE}.}
-
-\item{evidenceProbabilitiesByEffectSize, }{Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.
-Defaults to \code{FALSE}.}
-
-\item{evidenceProbabilitiesBySampleSize, }{Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.
-Defaults to \code{FALSE}.}
-
 \item{designNullPriorDistribution, }{Design prior under H₀ used to evaluate study outcomes when the null hypothesis is true.}
 
 \item{designNullPriorFailures, }{Failure parameter of the beta H₀ design prior.}
@@ -190,13 +181,20 @@ Defaults to \code{TRUE}.}
 
 \item{designProportion, }{Point proportion assumed under the H₁ design prior.}
 
-\item{sampleSizeBasis, }{Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.}
-
 \item{designSpecification, }{Show the analysis and design priors used for computing and evaluating the Bayes factor design.
 Defaults to \code{TRUE}.}
 
 \item{designSummary, }{Show the main fixed-design result: the required sample size or the achieved probability of conclusive evidence.
 Defaults to \code{TRUE}.}
+
+\item{evidenceProbabilities, }{Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
+Defaults to \code{TRUE}.}
+
+\item{evidenceProbabilitiesByEffectSize, }{Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.
+Defaults to \code{FALSE}.}
+
+\item{evidenceProbabilitiesBySampleSize, }{Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.
+Defaults to \code{FALSE}.}
 
 \item{explanatoryText, }{Append brief interpretation notes to each displayed Bayesian result.
 Defaults to \code{TRUE}.}
@@ -295,6 +293,8 @@ Defaults to \code{TRUE}.}
 \item{sampleSize, }{Fixed sample size at which the probability of conclusive, misleading, and inconclusive evidence is evaluated.}
 
 \item{sampleSizeAllocationRatio, }{Ratio of the sample size in group 2 to the sample size in group 1.}
+
+\item{sampleSizeBasis, }{Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.}
 
 \item{statisticalTest, }{Select the statistical test for which the Bayes factor design is planned.}
 

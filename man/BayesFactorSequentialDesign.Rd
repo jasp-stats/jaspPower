@@ -28,7 +28,6 @@ BayesFactorSequentialDesign(
   cumulativeEvidenceProbabilities = FALSE,
   cumulativeEvidenceProbabilitiesPlot = FALSE,
   curvePoints = 100,
-  evidenceProbabilities = TRUE,
   designNullPriorDistribution = "point",
   designNullPriorFailures = 1,
   designNullPriorLowerTruncation = 0,
@@ -46,9 +45,9 @@ BayesFactorSequentialDesign(
   designPriorSuccesses = 1,
   designPriorUpperTruncation = 1,
   designProportion = 0.6,
-  sampleSizeBasis = "eachHypothesis",
   designSpecification = TRUE,
   designSummary = TRUE,
+  evidenceProbabilities = TRUE,
   exactIntegrationOverAllRegions = FALSE,
   explanatoryText = TRUE,
   firstInformationFraction = 0.2,
@@ -102,6 +101,7 @@ BayesFactorSequentialDesign(
   probabilityOfConclusiveEvidenceUnderH0 = 0.8,
   probabilityOfConclusiveEvidenceUnderH1 = 0.8,
   sampleSizeAllocationRatio = 1,
+  sampleSizeBasis = "eachHypothesis",
   sampleSizeIncreasePerLook = 20,
   sampleSizeSchedule = "20, 40, 60, 80, 100",
   sampleSizeScheduleGroup2 = "20, 40, 60, 80, 100",
@@ -170,9 +170,6 @@ Defaults to \code{FALSE}.}
 
 \item{curvePoints, }{Number of points used to draw probability and prior curves.}
 
-\item{evidenceProbabilities, }{Show final probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
-Defaults to \code{TRUE}.}
-
 \item{designNullPriorDistribution, }{Design prior under H₀ used to evaluate study outcomes when the null hypothesis is true.}
 
 \item{designNullPriorFailures, }{Failure parameter of the beta H₀ design prior.}
@@ -208,12 +205,13 @@ Defaults to \code{TRUE}.}
 
 \item{designProportion, }{Point proportion assumed under the H₁ design prior.}
 
-\item{sampleSizeBasis, }{Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.}
-
 \item{designSpecification, }{Show the analysis and design priors used for computing and evaluating the Bayes factor sequential design.
 Defaults to \code{TRUE}.}
 
 \item{designSummary, }{Show the main sequential-design result: the maximum sample size or the achieved probability of conclusive evidence.
+Defaults to \code{TRUE}.}
+
+\item{evidenceProbabilities, }{Show final probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
 Defaults to \code{TRUE}.}
 
 \item{exactIntegrationOverAllRegions, }{Integrate over all stopping and continuation regions when computing sequential design characteristics. This option affects only two-sided analysis priors with a spread.
@@ -334,6 +332,8 @@ Defaults to \code{FALSE}.}
 \item{probabilityOfConclusiveEvidenceUnderH1, }{Target probability of obtaining conclusive evidence for H₁ when data are generated under the H₁ design prior.}
 
 \item{sampleSizeAllocationRatio, }{Ratio of the sample size in group 2 to the sample size in group 1.}
+
+\item{sampleSizeBasis, }{Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.}
 
 \item{sampleSizeIncreasePerLook, }{Number of observations added between successive looks.}
 
