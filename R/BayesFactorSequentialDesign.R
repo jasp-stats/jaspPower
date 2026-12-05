@@ -29,7 +29,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   if (options[["generateRCode"]])
     .bfsdRCode(jaspResults, settings, result)
 
-  if (options[["cumulativeDecisionProbabilitiesPlot"]])
+  if (options[["cumulativeEvidenceProbabilitiesPlot"]])
     .bfsdStoppingProbabilitiesPlot(jaspResults, settings, result)
 
   if (options[["stoppingBoundariesPlot"]])
@@ -57,21 +57,21 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   "tSearchRangeUpper"
 )
 
-# designSampleSizeBasis only selects which computed design is displayed, so it does not invalidate the search
-.bfsdOutputDependencies <- c(.bfsdComputationDependencies, "designSampleSizeBasis")
+# sampleSizeBasis only selects which computed design is displayed, so it does not invalidate the search
+.bfsdOutputDependencies <- c(.bfsdComputationDependencies, "sampleSizeBasis")
 
 .bfsdReportDependencies <- c(.bfsdOutputDependencies, "generateReport", "generateReportLatexFormattedOutput")
 .bfsdRCodeDependencies  <- c(.bfsdComputationDependencies, "generateRCode")
 .bfsdSummaryDesignDependencies                 <- c(.bfsdOutputDependencies, "designSummary", "explanatoryText")
 .bfsdSummarySampleSizeDependencies             <- c(.bfsdOutputDependencies, "sampleSizeSummary", "explanatoryText")
-.bfsdSummaryEvidenceDependencies               <- c(.bfsdOutputDependencies, "decisionProbabilities", "explanatoryText")
+.bfsdSummaryEvidenceDependencies               <- c(.bfsdOutputDependencies, "evidenceProbabilities", "explanatoryText")
 .bfsdSummarySpecificationDependencies          <- c(.bfsdComputationDependencies, "designSpecification", "explanatoryText")
-.bfsdStagewiseEvidenceDependencies             <- c(.bfsdOutputDependencies, "cumulativeDecisionProbabilities", "explanatoryText")
-.bfsdStagewiseIncrementalEvidenceDependencies  <- c(.bfsdOutputDependencies, "incrementalDecisionProbabilities", "explanatoryText")
+.bfsdStagewiseEvidenceDependencies             <- c(.bfsdOutputDependencies, "cumulativeEvidenceProbabilities", "explanatoryText")
+.bfsdStagewiseIncrementalEvidenceDependencies  <- c(.bfsdOutputDependencies, "incrementalStoppingProbabilities", "explanatoryText")
 .bfsdStagewiseStoppingBoundariesDependencies   <- c(.bfsdOutputDependencies, "stoppingBoundariesTable", "explanatoryText")
 
 .bfsdStoppingProbabilitiesPlotDependencies <- c(
-  .bfsdOutputDependencies, "cumulativeDecisionProbabilitiesPlot",
+  .bfsdOutputDependencies, "cumulativeEvidenceProbabilitiesPlot",
   "combineH1H0Figures", "legendPosition", "colorPalette", "explanatoryText"
 )
 .bfsdStoppingBoundariesPlotDependencies <- c(
@@ -86,7 +86,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   "curvePoints", "combineH1H0Figures",
   "designPriorDistributionFigure", "analysisPriorDistributionFigure", "combineDesignAnalysisPriorFigures",
   "generateReportLatexFormattedOutput", "legendPosition", "colorPalette", "explanatoryText",
-  "designSampleSizeBasis"
+  "sampleSizeBasis"
 )
 
 .bfsdInitializeOutputTables <- function(jaspResults, options, settings) {
@@ -105,8 +105,8 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
       jaspResults[["sequentialEvidenceSampleSizeSummary"]] <- table
       table
     },
-    designOutcome = if (options[["decisionProbabilities"]] && is.null(jaspResults[["sequentialEvidenceDesignOutcome"]])) {
-      table <- createJaspTable(title = gettext("Bayes Factor Decision Probabilities"))
+    designOutcome = if (options[["evidenceProbabilities"]] && is.null(jaspResults[["sequentialEvidenceDesignOutcome"]])) {
+      table <- createJaspTable(title = gettext("Bayes Factor Evidence Probabilities"))
       table$dependOn(.bfsdSummaryEvidenceDependencies)
       table$position <- 3
       jaspResults[["sequentialEvidenceDesignOutcome"]] <- table
@@ -119,15 +119,15 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
       jaspResults[["sequentialEvidencePriors"]] <- table
       table
     },
-    stagewiseTotal = if (options[["cumulativeDecisionProbabilities"]] && is.null(jaspResults[["sequentialEvidenceStagewiseTotal"]])) {
-      table <- createJaspTable(title = gettext("Cumulative Decision Probabilities by Look"))
+    stagewiseTotal = if (options[["cumulativeEvidenceProbabilities"]] && is.null(jaspResults[["sequentialEvidenceStagewiseTotal"]])) {
+      table <- createJaspTable(title = gettext("Cumulative Evidence Probabilities by Look"))
       table$dependOn(.bfsdStagewiseEvidenceDependencies)
       table$position <- 5
       jaspResults[["sequentialEvidenceStagewiseTotal"]] <- table
       table
     },
-    stagewiseIncremental = if (options[["incrementalDecisionProbabilities"]] && is.null(jaspResults[["sequentialEvidenceStagewiseIncremental"]])) {
-      table <- createJaspTable(title = gettext("New Stop Probabilities by Look"))
+    stagewiseIncremental = if (options[["incrementalStoppingProbabilities"]] && is.null(jaspResults[["sequentialEvidenceStagewiseIncremental"]])) {
+      table <- createJaspTable(title = gettext("Incremental Stopping Probabilities by Look"))
       table$dependOn(.bfsdStagewiseIncrementalEvidenceDependencies)
       table$position <- 6
       jaspResults[["sequentialEvidenceStagewiseIncremental"]] <- table
@@ -182,7 +182,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfsdInitializeDesignOutcomeTable <- function(table) {
-  .bfsdAddDesignOutcomeColumns(table)
+  .bfdAddDesignOutcomeColumns(table)
   table$setData(.bfdEmptyDesignOutcomeRow())
 
   return(invisible(TRUE))
@@ -326,7 +326,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   settings[names(derivedSettings)] <- derivedSettings
   settings <- .bfdApplyZTestScale(settings)
 
-  settings[["alternative"]] <- .bfdAnalysisPriorAlternative(settings[["analysisPriorDirection"]])
+  settings[["alternative"]] <- .bfdAnalysisPriorAlternative(settings)
   settings[["isDirectionalZTest"]] <- .bfdDirectionalZAnalysis(settings)
 
   return(settings)
@@ -878,7 +878,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   if (!.bfsdUsesSampleSizeSearch(settings))
     return(NULL)
 
-  return(.bfdSampleSizeBasisTarget(settings[["designSampleSizeBasis"]], under))
+  return(.bfdSampleSizeBasisTarget(settings[["sampleSizeBasis"]], under))
 }
 
 .bfsdBasisContext <- function(settings, result, under) {
@@ -890,7 +890,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfsdCommonBasisContext <- function(settings, result) {
-  target <- if (.bfsdUsesSampleSizeSearch(settings)) .bfdCommonSampleSizeBasisTarget(settings[["designSampleSizeBasis"]]) else NULL
+  target <- if (.bfsdUsesSampleSizeSearch(settings)) .bfdCommonSampleSizeBasisTarget(settings[["sampleSizeBasis"]]) else NULL
   if (is.null(target))
     return(.bfsdDesignContext(settings, result))
 
@@ -935,7 +935,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfsdDisplayMaximumFootnote <- function(settings, result) {
   # only the common design of the "both design hypotheses" basis uses the largest maximum sample size
-  if (!identical(settings[["designSampleSizeBasis"]], "bothDesignHypotheses"))
+  if (!identical(settings[["sampleSizeBasis"]], "bothHypotheses"))
     return(NULL)
 
   targetRows <- result[["solver"]][["targetResults"]]
@@ -1138,7 +1138,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   userDefined <- gettext("User Defined")
 
   table$addColumnInfo(name = "designPrior", title = gettext("Design Prior"), type = "string")
-  table$addColumnInfo(name = "decisionRule", title = gettext("Decision Rule"), type = "string", overtitle = userDefined)
+  table$addColumnInfo(name = "evidenceThreshold", title = gettext("Evidence Threshold"), type = "string", overtitle = userDefined)
 
   if (.bfsdUsesSampleSizeSearch(settings)) {
     table$addColumnInfo(name = "targetProbability", title = gettext("Target Probability"), type = "number", overtitle = userDefined)
@@ -1158,7 +1158,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 .bfsdEmptyResultsRow <- function(settings) {
   columns <- c(
     "designPrior",
-    "decisionRule",
+    "evidenceThreshold",
     if (.bfsdUsesSampleSizeSearch(settings)) "targetProbability",
     "actualProbability",
     if (settings[["isIndependentSamples"]]) c("maximumN1", "maximumN2"),
@@ -1167,7 +1167,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
   return(.bfdEmptyTableRow(
     columns        = columns,
-    stringColumns  = c("designPrior", "decisionRule"),
+    stringColumns  = c("designPrior", "evidenceThreshold"),
     integerColumns = if (settings[["isIndependentSamples"]]) c("maximumN1", "maximumN2") else "maximumN"
   ))
 }
@@ -1176,7 +1176,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   targetRows <- .bfsdMainTargetRows(settings, result)
   row <- data.frame(
     designPrior       = vapply(targetRows[["target"]], .bfdUnderLabel, character(1)),
-    decisionRule      = vapply(targetRows[["target"]], function(target) .bfdDecisionRuleLabel(settings, target), character(1)),
+    evidenceThreshold = vapply(targetRows[["target"]], function(target) .bfdEvidenceThresholdLabel(settings, target), character(1)),
     actualProbability = targetRows[["actualProbability"]],
     stringsAsFactors = FALSE
   )
@@ -1198,7 +1198,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
     row <- .bfsdBlankUnreachedRows(row, targetRows)
 
   columnOrder <- c(
-    "designPrior", "decisionRule",
+    "designPrior", "evidenceThreshold",
     if (.bfsdUsesSampleSizeSearch(settings)) "targetProbability",
     "actualProbability",
     if (settings[["isIndependentSamples"]]) c("maximumN1", "maximumN2"),
@@ -1256,7 +1256,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfsdStagewiseIncrementalExplanation <- function() {
   gettext(
-    "New stop probabilities isolate decisions first made at a given look. Summing them over looks gives the cumulative stopping probability for the corresponding decision."
+    "Each row gives the probability of first reaching an evidence threshold at that look. Summing these probabilities over looks gives the cumulative probability of stopping at that threshold."
   )
 }
 
@@ -1289,7 +1289,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 .bfsdAddSampleSizeSummaryColumns <- function(table, settings) {
   table$addColumnInfo(name = "designPrior", title = gettext("Design Prior"), type = "string")
   if (.bfsdUsesSampleSizeSearch(settings))
-    table$addColumnInfo(name = "decisionRule", title = gettext("Decision Rule"), type = "string", overtitle = gettext("User Defined"))
+    table$addColumnInfo(name = "evidenceThreshold", title = gettext("Evidence Threshold"), type = "string", overtitle = gettext("User Defined"))
   table$addColumnInfo(name = "looks", title = gettext("Looks"), type = "integer")
 
   if (settings[["isIndependentSamples"]]) {
@@ -1312,7 +1312,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 .bfsdEmptySampleSizeSummaryRow <- function(settings) {
   columns <- c(
     "designPrior",
-    if (.bfsdUsesSampleSizeSearch(settings)) "decisionRule",
+    if (.bfsdUsesSampleSizeSearch(settings)) "evidenceThreshold",
     "looks",
     if (settings[["isIndependentSamples"]]) {
       c("firstN1", "firstN2", "maximumN1", "maximumN2", "meanN1", "meanN2", "sdN1", "sdN2")
@@ -1327,7 +1327,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
   return(.bfdEmptyTableRow(
     columns        = columns,
-    stringColumns  = c("designPrior", "decisionRule"),
+    stringColumns  = c("designPrior", "evidenceThreshold"),
     integerColumns = integerColumns
   ))
 }
@@ -1336,9 +1336,9 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   targetRows <- .bfsdMainTargetRows(settings, result)
   if (.bfsdUsesSampleSizeSearch(settings)) {
     rows <- data.frame(
-      designPrior  = vapply(targetRows[["target"]], .bfdUnderLabel, character(1)),
-      decisionRule = vapply(targetRows[["target"]], function(target) .bfdDecisionRuleLabel(settings, target), character(1)),
-      looks        = NA_integer_,
+      designPrior       = vapply(targetRows[["target"]], .bfdUnderLabel, character(1)),
+      evidenceThreshold = vapply(targetRows[["target"]], function(target) .bfdEvidenceThresholdLabel(settings, target), character(1)),
+      looks             = NA_integer_,
       stringsAsFactors = FALSE
     )
   } else {
@@ -1407,7 +1407,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
     return(TRUE)
 
   # the common design of the "both design hypotheses" basis exists only when both targets are reached
-  if (identical(settings[["designSampleSizeBasis"]], "bothDesignHypotheses"))
+  if (identical(settings[["sampleSizeBasis"]], "bothHypotheses"))
     return(.bfsdBasisTargetReached(settings, result, "h1") && .bfsdBasisTargetReached(settings, result, "h0"))
 
   basisTarget <- .bfsdSampleSizeBasisTarget(settings, under)
@@ -1436,13 +1436,13 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   ))
 }
 
-.bfsdUnreachedTargetLabels <- function(result) {
+.bfsdUnreachedTargetLabels <- function(result, targets = c("h1", "h0")) {
   targetRows <- result[["solver"]][["targetResults"]]
   if (is.null(targetRows) || is.null(targetRows[["reached"]]))
     return(character(0))
 
   unreached <- targetRows[["target"]][!targetRows[["reached"]]]
-  return(vapply(unreached, .bfdTargetLabel, character(1)))
+  return(vapply(intersect(unreached, targets), .bfdTargetLabel, character(1)))
 }
 
 .bfsdUnreachedTargetsFootnote <- function(result) {
@@ -1531,16 +1531,16 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfsdPopulateDesignOutcomeTable <- function(table, settings, result, columnsReady = FALSE) {
   if (!isTRUE(columnsReady))
-    .bfsdAddDesignOutcomeColumns(table)
+    .bfdAddDesignOutcomeColumns(table)
 
   if (jaspBase::isTryError(result)) {
-    table$setError(gettextf("Unable to compute Bayes factor decision probabilities: %1$s", .bfdCleanError(result)))
+    table$setError(gettextf("Unable to compute Bayes factor evidence probabilities: %1$s", .bfdCleanError(result)))
     return()
   }
 
   rows <- try(.bfsdDesignOutcomeRows(settings, result), silent = TRUE)
   if (jaspBase::isTryError(rows)) {
-    table$setError(gettextf("Unable to compute Bayes factor decision probabilities: %1$s", .bfdCleanError(rows)))
+    table$setError(gettextf("Unable to compute Bayes factor evidence probabilities: %1$s", .bfdCleanError(rows)))
     return()
   }
 
@@ -1552,16 +1552,6 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
     table$addFootnote(unreachedTargetsFootnote)
 
   .bfdAddExplanationFootnotes(table, settings, .bfsdDesignOutcomeTableExplanation())
-}
-
-.bfsdAddDesignOutcomeColumns <- function(table) {
-  .bfdAddDesignOutcomeColumns(
-    table,
-    underTitle       = gettext("Design Prior"),
-    overtitle        = gettext("Bayes Factor Decision"),
-    nullTitle        = gettext("Evidence for H\u2080"),
-    alternativeTitle = gettext("Evidence for H\u2081")
-  )
 }
 
 .bfsdDesignOutcomeRows <- function(settings, result) {
@@ -1592,7 +1582,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfsdDesignOutcomeSampleSizeFootnote <- function(settings, result) {
-  if (.bfsdUsesSampleSizeSearch(settings) && identical(settings[["designSampleSizeBasis"]], "eachDesignHypothesis")) {
+  if (.bfsdUsesSampleSizeSearch(settings) && identical(settings[["sampleSizeBasis"]], "eachHypothesis")) {
     h1Context <- .bfsdBasisContext(settings, result, "h1")
     h0Context <- .bfsdBasisContext(settings, result, "h0")
     h1N1      <- max(h1Context[["n1Seq"]], na.rm = TRUE)
@@ -1645,7 +1635,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   if (jaspBase::isTryError(result)) {
     if (!isTRUE(columnsReady))
       .bfsdAddStagewiseTotalColumns(table, settings)
-    table$setError(gettextf("Unable to compute cumulative decision probabilities: %1$s", .bfdCleanError(result)))
+    table$setError(gettextf("Unable to compute cumulative evidence probabilities: %1$s", .bfdCleanError(result)))
     return()
   }
 
@@ -1779,7 +1769,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfsdUsesSeparateLookSchedules <- function(settings, result = NULL) {
-  if (!.bfsdUsesSampleSizeSearch(settings) || !identical(settings[["designSampleSizeBasis"]], "eachDesignHypothesis"))
+  if (!.bfsdUsesSampleSizeSearch(settings) || !identical(settings[["sampleSizeBasis"]], "eachHypothesis"))
     return(FALSE)
 
   if (is.null(result) || jaspBase::isTryError(result))
@@ -1975,7 +1965,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   rows    <- .bfsdBoundaryRows(context[["settings"]], context[["designResult"]][["design"]])
   table$setData(rows)
 
-  table$addFootnote(gettext("Boundaries are shown on the test-statistic scale. Empty cells mean no finite statistic reaches the decision rule at that look."))
+  table$addFootnote(gettext("Boundaries are shown on the test-statistic scale. Empty cells mean no finite statistic reaches that evidence threshold at that look."))
 
   if (.bfsdUsesSeparateLookSchedules(settings, result))
     table$addFootnote(gettextf("The design priors use separate look schedules; the boundaries are shown for the schedule ending at N = %1$s.", max(context[["n1Seq"]], na.rm = TRUE)))
@@ -1986,8 +1976,8 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 .bfsdAddBoundariesColumns <- function(table, settings) {
   .bfsdAddLookColumns(table, settings, separate = FALSE)
 
-  h1Overtitle <- .bfsdBoundaryDecisionRuleOvertitle(settings, "h1")
-  h0Overtitle <- .bfsdBoundaryDecisionRuleOvertitle(settings, "h0")
+  h1Overtitle <- .bfsdBoundaryEvidenceThresholdOvertitle(settings, "h1")
+  h0Overtitle <- .bfsdBoundaryEvidenceThresholdOvertitle(settings, "h0")
   table$addColumnInfo(name = "h1Lower", title = gettext("Lower Statistic"), type = "number", overtitle = h1Overtitle)
   table$addColumnInfo(name = "h1Upper", title = gettext("Upper Statistic"), type = "number", overtitle = h1Overtitle)
   table$addColumnInfo(name = "h0Lower", title = gettext("Lower Statistic"), type = "number", overtitle = h0Overtitle)
@@ -2007,11 +1997,11 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   ))
 }
 
-.bfsdBoundaryDecisionRuleOvertitle <- function(settings, target) {
+.bfsdBoundaryEvidenceThresholdOvertitle <- function(settings, target) {
   if (target == "h1")
-    return(gettextf("Stop for H\u2081: %1$s", .bfdDecisionRuleLabel(settings, target)))
+    return(gettextf("Stop for H\u2081: %1$s", .bfdEvidenceThresholdLabel(settings, target)))
 
-  return(gettextf("Stop for H\u2080: %1$s", .bfdDecisionRuleLabel(settings, target)))
+  return(gettextf("Stop for H\u2080: %1$s", .bfdEvidenceThresholdLabel(settings, target)))
 }
 
 .bfsdBoundaryRows <- function(settings, design) {
@@ -2097,49 +2087,59 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
     return()
   }
 
-  paragraph <- try(
+  report <- try(
     {
       h1Context <- .bfsdBasisContext(settings, result, "h1")
       h0Context <- .bfsdBasisContext(settings, result, "h0")
 
-      paste(
-        .bfdReportOpeningSentence(settings, designType = gettext("sequential")),
-        .bfdReportThresholdSentence(settings),
-        .bfsdReportSampleSizeSentence(settings, result),
+      paragraph <- paste(c(
+        .bfsdReportOpening(settings),
         .bfdReportPriorSentence(settings),
+        .bfdReportThresholdSentence(settings),
+        if (.bfsdUsesSampleSizeSearch(settings)) .bfdReportTargetSentence(settings, .bfdRequiredTargets(settings)),
+        if (!.bfsdUsesSampleSizeSearch(settings)) .bfsdReportSampleSizeUnits(settings),
+        .bfsdReportScheduleSentence(settings, result),
+        .bfsdReportExpectedSampleSizeText(settings, result),
         .bfdReportProbabilitySentence(
+          settings,
           h1Outcome = .bfsdFinalOutcome(h1Context[["designResult"]][["design"]]),
           h0Outcome = .bfsdFinalOutcome(h0Context[["designResult"]][["null"]])
-        ),
-        .bfdReportSoftwareSentence()
-      )
+        )
+      ), collapse = " ")
+      .bfdReportHtml(paragraph, settings)
     },
     silent = TRUE
   )
-  if (jaspBase::isTryError(paragraph)) {
-    html[["text"]] <- gettextf("Unable to generate report: %1$s", .bfdCleanError(paragraph))
+  if (jaspBase::isTryError(report)) {
+    html[["text"]] <- gettextf("Unable to generate report: %1$s", .bfdCleanError(report))
     return()
   }
 
-  html[["text"]] <- .bfdReportHtml(paragraph, settings)
+  html[["text"]] <- report
 }
 
-.bfsdReportSampleSizeSentence <- function(settings, result) {
-  pieces <- c(
-    if (.bfsdUsesSampleSizeSearch(settings)) .bfsdReportTargetSentence(settings),
-    .bfsdReportScheduleSentence(settings, result),
-    .bfsdReportExpectedSampleSizeText(settings, result)
-  )
+.bfsdReportOpening <- function(settings) {
+  test <- .bfdReportTestComparison(settings)
+  if (.bfsdUsesSampleSizeSearch(settings))
+    return(gettextf("We performed a sequential Bayes factor design calculation to determine the required maximum sample size for %1$s.", test))
 
-  paste(pieces, collapse = " ")
+  gettextf("We performed a sequential Bayes factor design calculation for %1$s.", test)
 }
 
-.bfsdReportTargetSentence <- function(settings) {
-  gettextf(
-    "The design targeted conclusive evidence probabilities of %1$s under H\u2081 and %2$s under H\u2080.",
-    .bfdReportPercent(.bfdTargetPower(settings, "h1")),
-    .bfdReportPercent(.bfdTargetPower(settings, "h0"))
+.bfsdReportSampleSizeUnits <- function(settings) {
+  switch(settings[["testType"]],
+    paired = gettext("Sample sizes and batch sizes count participants (each participant providing two paired observations)."),
+    two.sample = gettext("Sample sizes and batch sizes are given separately for groups 1 and 2."),
+    general = gettext("Sample sizes and batch sizes are expressed in the units used to define the unit information SD."),
+    gettext("Sample sizes and batch sizes count observations in the single sample.")
   )
+}
+
+.bfsdReportGroupMaxima <- function(settings) {
+  n1 <- max(settings[["n1Seq"]])
+  n2 <- max(settings[["n2Seq"]])
+  gettextf("$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)",
+           .bfsdReportSampleSizes(n1), .bfsdReportSampleSizes(n2), .bfsdReportSampleSizes(sum(n1, n2)))
 }
 
 .bfsdReportScheduleSentence <- function(settings, result = NULL) {
@@ -2148,20 +2148,19 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
   if (settings[["isIndependentSamples"]]) {
     return(gettextf(
-      "The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and stopped at n_max,1 = %4$s and n_max,2 = %5$s.",
-      .bfdReportNumber(settings[["n1Seq"]][1]),
-      .bfdReportNumber(settings[["n2Seq"]][1]),
-      .bfsdReportBatchText(settings),
-      .bfdReportNumber(max(settings[["n1Seq"]], na.rm = TRUE)),
-      .bfdReportNumber(max(settings[["n2Seq"]], na.rm = TRUE))
+      "The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, using %4$s.",
+      .bfsdReportSampleSizes(settings[["n1Seq"]][1]),
+      .bfsdReportSampleSizes(settings[["n2Seq"]][1]),
+      .bfsdReportGroupMaxima(settings),
+      .bfsdReportBatchText(settings)
     ))
   }
 
   return(gettextf(
-    "The design started at n_min = %1$s, used %2$s, and stopped at n_max = %3$s.",
-    .bfdReportNumber(settings[["n1Seq"]][1]),
+    "The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s.",
+    .bfsdReportSampleSizes(settings[["n1Seq"]][1]),
     .bfsdReportBatchText(settings),
-    .bfdReportNumber(max(settings[["n1Seq"]], na.rm = TRUE))
+    .bfsdReportSampleSizes(max(settings[["n1Seq"]], na.rm = TRUE))
   ))
 }
 
@@ -2178,15 +2177,41 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
     )
   }
 
-  unreachedTargets <- .bfsdUnreachedTargetLabels(result)
+  units <- .bfsdReportSampleSizeUnits(settings)
+  unreachedTargets <- .bfsdUnreachedTargetLabels(result, .bfdRequiredTargets(settings))
   if (length(unreachedTargets) > 0) {
     sentences <- c(sentences, gettextf(
-      "The requested BF target was not reached within the upper search bound for %1$s; the corresponding results are evaluated at that bound.",
+      "The search did not reach the target probability of conclusive evidence for %1$s within the specified sample-size range.",
       paste(unreachedTargets, collapse = ", ")
     ))
+  } else if (identical(settings[["sampleSizeBasis"]], "bothHypotheses")) {
+    sentences <- c(.bfsdReportCommonMaximumSentence(settings, result), sentences)
+    if (identical(settings[["testType"]], "paired"))
+      units <- NULL  # The common maximum already describes the paired observations.
   }
 
-  return(paste(sentences, collapse = " "))
+  return(paste(c(units, sentences), collapse = " "))
+}
+
+.bfsdReportCommonMaximumSentence <- function(settings, result) {
+  n1 <- .bfsdReportSampleSizes(max(settings[["n1Seq"]]))
+  size <- if (settings[["isIndependentSamples"]]) {
+    gettextf("$n_max,1 = %1$s$ and $n_max,2 = %2$s$", n1, .bfsdReportSampleSizes(max(settings[["n2Seq"]])))
+  } else {
+    gettextf("$n_max = %1$s$", n1)
+  }
+  if (identical(settings[["testType"]], "paired"))
+    size <- .bfdReportPairedSampleSize(size, max(settings[["n1Seq"]]))
+
+  # The two searches can reach their targets at different schedules. Check both
+  # achieved probabilities at the common schedule before claiming joint success.
+  if (!all(.bfsdTargetResults(settings, result)[["reached"]]))
+    return(gettextf("The selected maximum sample size of %1$s did not meet both targets.", size))
+
+  if (identical(settings[["lookScheduleType"]], "increase") || identical(settings[["sampleSizeSearchStrategy"]], "exhaustive"))
+    return(gettextf("The smallest planned maximum sample size that met both targets was %1$s.", size))
+
+  gettextf("Both targets were met at the selected maximum sample size of %1$s.", size)
 }
 
 .bfsdReportDesignPriorScheduleSentence <- function(contextSettings, under) {
@@ -2194,22 +2219,21 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
   if (contextSettings[["isIndependentSamples"]]) {
     return(gettextf(
-      "Under the %1$s design prior, the design started at n_min,1 = %2$s and n_min,2 = %3$s, used %4$s, and stopped at n_max,1 = %5$s and n_max,2 = %6$s.",
+      "Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ and $n_min,2 = %3$s$ to %4$s, using %5$s.",
       label,
-      .bfdReportNumber(contextSettings[["n1Seq"]][1]),
-      .bfdReportNumber(contextSettings[["n2Seq"]][1]),
-      .bfsdReportBatchText(contextSettings),
-      .bfdReportNumber(max(contextSettings[["n1Seq"]], na.rm = TRUE)),
-      .bfdReportNumber(max(contextSettings[["n2Seq"]], na.rm = TRUE))
+      .bfsdReportSampleSizes(contextSettings[["n1Seq"]][1]),
+      .bfsdReportSampleSizes(contextSettings[["n2Seq"]][1]),
+      .bfsdReportGroupMaxima(contextSettings),
+      .bfsdReportBatchText(contextSettings)
     ))
   }
 
   return(gettextf(
-    "Under the %1$s design prior, the design started at n_min = %2$s, used %3$s, and stopped at n_max = %4$s.",
+    "Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to $n_max = %4$s$, using %3$s.",
     label,
-    .bfdReportNumber(contextSettings[["n1Seq"]][1]),
+    .bfsdReportSampleSizes(contextSettings[["n1Seq"]][1]),
     .bfsdReportBatchText(contextSettings),
-    .bfdReportNumber(max(contextSettings[["n1Seq"]], na.rm = TRUE))
+    .bfsdReportSampleSizes(max(contextSettings[["n1Seq"]], na.rm = TRUE))
   ))
 }
 
@@ -2223,23 +2247,23 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
     n2Increments <- diff(settings[["n2Seq"]])
     if (.bfsdReportConstantIncrements(n1Increments) && .bfsdReportConstantIncrements(n2Increments)) {
       return(gettextf(
-        "batches of %1$s for n\u2081 and %2$s for n\u2082",
-        .bfdReportNumber(n1Increments[1]),
-        .bfdReportNumber(n2Increments[1])
+        "batches of %1$s in group 1 and %2$s in group 2",
+        .bfsdReportSampleSizes(n1Increments[1]),
+        .bfsdReportSampleSizes(n2Increments[1])
       ))
     }
 
     return(gettextf(
-      "batch-size increments of %1$s for n\u2081 and %2$s for n\u2082",
-      .bfsdReportVectorText(n1Increments),
-      .bfsdReportVectorText(n2Increments)
+      "group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive looks",
+      .bfsdReportSampleSizes(settings[["n1Seq"]]),
+      .bfsdReportSampleSizes(settings[["n2Seq"]])
     ))
   }
 
   if (.bfsdReportConstantIncrements(n1Increments))
-    return(gettextf("batches of %1$s", .bfdReportNumber(n1Increments[1])))
+    return(gettextf("batches of %1$s", .bfsdReportSampleSizes(n1Increments[1])))
 
-  return(gettextf("batch-size increments of %1$s", .bfsdReportVectorText(n1Increments)))
+  return(gettextf("sample sizes of %1$s at successive looks", .bfsdReportSampleSizes(settings[["n1Seq"]])))
 }
 
 .bfsdReportExpectedSampleSizeText <- function(settings, result) {
@@ -2248,7 +2272,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
   if (settings[["isIndependentSamples"]]) {
     return(gettextf(
-      "Under the H\u2081 design prior, the expected sample sizes were n\u2081 = %1$s (SD = %2$s) and n\u2082 = %3$s (SD = %4$s); under the H\u2080 design prior, the expected sample sizes were n\u2081 = %5$s (SD = %6$s) and n\u2082 = %7$s (SD = %8$s).",
+      "Under the H\u2081 design prior, the expected sample sizes were $E(n\u2081) = %1$s$ ($SD(n\u2081) = %2$s$) and $E(n\u2082) = %3$s$ ($SD(n\u2082) = %4$s$). Under the H\u2080 design prior, they were $E(n\u2081) = %5$s$ ($SD(n\u2081) = %6$s$) and $E(n\u2082) = %7$s$ ($SD(n\u2082) = %8$s$).",
       .bfdReportMomentNumber(h1[["n1"]][["mean"]]),
       .bfdReportMomentNumber(h1[["n1"]][["sd"]]),
       .bfdReportMomentNumber(h1[["n2"]][["mean"]]),
@@ -2261,7 +2285,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   }
 
   return(gettextf(
-    "Under the H\u2081 design prior, the expected sample size was %1$s (SD = %2$s); under the H\u2080 design prior, the expected sample size was %3$s (SD = %4$s).",
+    "Under the H\u2081 design prior, the expected sample size was $E(n) = %1$s$ ($SD(n) = %2$s$). Under the H\u2080 design prior, it was $E(n) = %3$s$ ($SD(n) = %4$s$).",
     .bfdReportMomentNumber(h1[["n1"]][["mean"]]),
     .bfdReportMomentNumber(h1[["n1"]][["sd"]]),
     .bfdReportMomentNumber(h0[["n1"]][["mean"]]),
@@ -2273,15 +2297,8 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   length(unique(increments)) == 1
 }
 
-.bfsdReportVectorText <- function(x) {
-  if (length(x) <= 6)
-    return(paste(vapply(x, .bfdReportNumber, character(1)), collapse = ", "))
-
-  return(gettextf(
-    "%1$s to %2$s",
-    .bfdReportNumber(min(x, na.rm = TRUE)),
-    .bfdReportNumber(max(x, na.rm = TRUE))
-  ))
+.bfsdReportSampleSizes <- function(x) {
+  paste(format(x, scientific = FALSE, trim = TRUE), collapse = ", ")
 }
 
 .bfsdRCode <- function(jaspResults, settings, result) {
@@ -2355,7 +2372,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfsdStoppingProbabilitiesPlot <- function(jaspResults, settings, result) {
-  specs <- .bfdUnderPlotSpecs(settings, "sequentialEvidenceStoppingProbabilities", gettext("Cumulative Decision Probabilities by Look"), 10)
+  specs <- .bfdUnderPlotSpecs(settings, "sequentialEvidenceStoppingProbabilities", gettext("Cumulative Evidence Probabilities by Look"), 10)
   if (!any(vapply(specs, function(spec) is.null(jaspResults[[spec[["key"]]]]), logical(1))))
     return()
 
@@ -2425,14 +2442,14 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
       ggplot2::geom_point(size = 2) +
       .pwrPrettyIntegerXAxisScale(data[["n"]]) +
       .bfdProbabilityYScale() +
-      ggplot2::labs(x = xLabel, y = gettext("Cumulative probability"), color = gettext("Outcome"), linetype = gettext("Design Prior"))
+      ggplot2::labs(x = xLabel, y = gettext("Cumulative probability"), color = gettext("Evidence"), linetype = gettext("Design Prior"))
   } else {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x = n, y = probability, color = outcome)) +
       ggplot2::geom_line(linewidth = 1.1) +
       ggplot2::geom_point(size = 2) +
       .pwrPrettyIntegerXAxisScale(data[["n"]]) +
       .bfdProbabilityYScale() +
-      ggplot2::labs(x = xLabel, y = gettext("Cumulative probability"), color = gettext("Outcome"))
+      ggplot2::labs(x = xLabel, y = gettext("Cumulative probability"), color = gettext("Evidence"))
   }
 
   if (.bfsdUsesSampleSizeSearch(settings)) {
@@ -2475,7 +2492,7 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfsdStoppingProbabilitiesPlotExplanation <- function() {
   gettext(
-    "The curves accumulate over planned looks: conclusive and misleading curves increase as studies stop for those outcomes, while the inconclusive curve decreases as decisions are made."
+    "The conclusive and misleading curves show the probabilities of having reached the corresponding evidence threshold by each look. The inconclusive curve shows the probability of reaching neither threshold by that look."
   )
 }
 
@@ -2553,8 +2570,12 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   xLabel <- .bfsdLookAxisLabel(settings)
   yLabel <- .bfsdCriticalValueLabel(settings)
 
+  # The interactive legend follows the layer order when it combines target and boundary.
+  lines <- lapply(split(data, data[["boundary"]], drop = TRUE), function(rows) {
+    ggplot2::geom_line(data = rows, linewidth = 1.1)
+  })
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = n, y = criticalValue, color = target, linetype = boundary)) +
-    ggplot2::geom_line(linewidth = 1.1) +
+    unname(lines) +
     ggplot2::geom_point(size = 2) +
     .pwrPrettyIntegerXAxisScale(data[["n"]]) +
     .pwrPrettyYAxisScale(c(0, data[["criticalValue"]])) +
@@ -2589,14 +2610,15 @@ BayesFactorSequentialDesignInternal <- function(jaspResults, dataset, options) {
   n    <- .bfsdLookAxisValues(settings)
 
   data <- rbind(
-    data.frame(n = n, criticalValue = rows[["h1Lower"]], target = gettext("H\u2081 (BF\u2081\u2080)"), boundary = gettext("Lower"), stringsAsFactors = FALSE),
-    data.frame(n = n, criticalValue = rows[["h1Upper"]], target = gettext("H\u2081 (BF\u2081\u2080)"), boundary = gettext("Upper"), stringsAsFactors = FALSE),
-    data.frame(n = n, criticalValue = rows[["h0Lower"]], target = gettext("H\u2080 (BF\u2080\u2081)"), boundary = gettext("Lower"), stringsAsFactors = FALSE),
-    data.frame(n = n, criticalValue = rows[["h0Upper"]], target = gettext("H\u2080 (BF\u2080\u2081)"), boundary = gettext("Upper"), stringsAsFactors = FALSE)
+    data.frame(n = n, criticalValue = rows[["h1Lower"]], target = gettext("H\u2081"), boundary = gettext("Lower"), stringsAsFactors = FALSE),
+    data.frame(n = n, criticalValue = rows[["h1Upper"]], target = gettext("H\u2081"), boundary = gettext("Upper"), stringsAsFactors = FALSE),
+    data.frame(n = n, criticalValue = rows[["h0Lower"]], target = gettext("H\u2080"), boundary = gettext("Lower"), stringsAsFactors = FALSE),
+    data.frame(n = n, criticalValue = rows[["h0Upper"]], target = gettext("H\u2080"), boundary = gettext("Upper"), stringsAsFactors = FALSE)
   )
 
   data <- data[is.finite(data[["criticalValue"]]), , drop = FALSE]
 
+  data[["boundary"]] <- factor(data[["boundary"]], levels = c(gettext("Upper"), gettext("Lower")))
   return(data)
 }
 

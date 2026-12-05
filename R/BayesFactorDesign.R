@@ -19,10 +19,10 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (options[["generateRCode"]])
     .bfdRCode(jaspResults, settings)
 
-  if (options[["decisionProbabilitiesByEffectSize"]])
+  if (options[["evidenceProbabilitiesByEffectSize"]])
     .bfdEffectSizePlot(jaspResults, settings, result)
 
-  if (options[["decisionProbabilitiesBySampleSize"]])
+  if (options[["evidenceProbabilitiesBySampleSize"]])
     .bfdSampleSizePlot(jaspResults, settings, result)
 
   return()
@@ -46,21 +46,21 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   "maximumSampleSize", "tSearchRangeMode", "tSearchRangeLower", "tSearchRangeUpper"
 )
 
-# designSampleSizeBasis only selects which computed sample size is displayed, so it does not invalidate the computation
-.bfdDesignOutputDependencies <- c(.bfdDesignDependencies, "designSampleSizeBasis")
+# sampleSizeBasis only selects which computed sample size is displayed, so it does not invalidate the computation
+.bfdDesignOutputDependencies <- c(.bfdDesignDependencies, "sampleSizeBasis")
 
 .bfdReportDependencies <- c(.bfdDesignOutputDependencies, "generateReport", "generateReportLatexFormattedOutput")
 .bfdRCodeDependencies  <- c(.bfdDesignDependencies, "generateRCode")
 .bfdSummaryDesignDependencies        <- c(.bfdDesignOutputDependencies, "designSummary", "explanatoryText")
-.bfdSummaryEvidenceDependencies      <- c(.bfdDesignOutputDependencies, "decisionProbabilities", "explanatoryText")
+.bfdSummaryEvidenceDependencies      <- c(.bfdDesignOutputDependencies, "evidenceProbabilities", "explanatoryText")
 .bfdSummarySpecificationDependencies <- c(.bfdDesignDependencies, "designSpecification", "explanatoryText")
 
 .bfdSampleSizePlotDependencies <- c(
-  .bfdDesignOutputDependencies, "decisionProbabilitiesBySampleSize", "combineH1H0Figures",
+  .bfdDesignOutputDependencies, "evidenceProbabilitiesBySampleSize", "combineH1H0Figures",
   "curvePoints", "logSampleSizeAxis", "legendPosition", "colorPalette", "explanatoryText"
 )
 .bfdEffectSizePlotDependencies <- c(
-  .bfdDesignOutputDependencies, "decisionProbabilitiesByEffectSize", "combineH1H0Figures",
+  .bfdDesignOutputDependencies, "evidenceProbabilitiesByEffectSize", "combineH1H0Figures",
   "curvePoints", "legendPosition", "colorPalette", "explanatoryText"
 )
 .bfdPriorPlotDependencies <- c(
@@ -103,7 +103,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   "curvePoints", "logSampleSizeAxis", "legendPosition", "colorPalette",
   "combineH1H0Figures", "designPriorDistributionFigure", "analysisPriorDistributionFigure",
   "combineDesignAnalysisPriorFigures", "generateReportLatexFormattedOutput", "explanatoryText",
-  "designSampleSizeBasis"
+  "sampleSizeBasis"
 )
 
 .bfdInitializeOutputTables <- function(jaspResults, options, settings) {
@@ -115,8 +115,8 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
       jaspResults[["evidenceResults"]] <- table
       table
     },
-    designOutcome = if (options[["decisionProbabilities"]] && is.null(jaspResults[["evidenceDesignOutcome"]])) {
-      table <- createJaspTable(title = gettext("Bayes Factor Decision Probabilities"))
+    designOutcome = if (options[["evidenceProbabilities"]] && is.null(jaspResults[["evidenceDesignOutcome"]])) {
+      table <- createJaspTable(title = gettext("Bayes Factor Evidence Probabilities"))
       table$dependOn(.bfdSummaryEvidenceDependencies)
       table$position <- 2
       jaspResults[["evidenceDesignOutcome"]] <- table
@@ -167,8 +167,10 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   settings[names(derivedSettings)] <- derivedSettings
   settings <- .bfdApplyZTestScale(settings)
 
-  if (!settings[["isBinomial"]])
-    settings[["alternative"]] <- .bfdAnalysisPriorAlternative(settings[["analysisPriorDirection"]])
+  if (settings[["isBinomial"]])
+    settings[["binomialTestType"]] <- switch(settings[["nullPriorDistribution"]], point = "point", beta = "direction")
+  else
+    settings[["alternative"]] <- .bfdAnalysisPriorAlternative(settings)
 
   settings[["n1"]] <- settings[["sampleSize"]]
 
@@ -338,7 +340,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
         k          = k,
         n          = n,
         p0         = settings[["nullProportion"]],
-        type       = settings[["nullPriorDistribution"]],
+        type       = settings[["binomialTestType"]],
         a          = settings[["analysisPriorSuccesses"]],
         b          = settings[["analysisPriorFailures"]],
         lower.tail = lowerTail
@@ -400,7 +402,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
           k          = k,
           power      = .bfdTargetPower(settings, target),
           p0         = settings[["nullProportion"]],
-          type       = settings[["nullPriorDistribution"]],
+          type       = settings[["binomialTestType"]],
           a          = settings[["analysisPriorSuccesses"]],
           b          = settings[["analysisPriorFailures"]],
           lower.tail = lowerTail,
@@ -507,7 +509,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   userDefined <- gettext("User Defined")
 
   table$addColumnInfo(name = "under", title = gettext("Design Prior"), type = "string")
-  table$addColumnInfo(name = "decisionRule", title = gettext("Decision Rule"), type = "string", overtitle = userDefined)
+  table$addColumnInfo(name = "evidenceThreshold", title = gettext("Evidence Threshold"), type = "string", overtitle = userDefined)
 
   if (settings[["calculationTarget"]] == "sampleSize") {
     table$addColumnInfo(name = "targetProbability", title = gettext("Target Probability"), type = "number", overtitle = userDefined)
@@ -533,7 +535,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdEmptyResultsRow <- function(settings) {
   columns <- c(
     "under",
-    "decisionRule",
+    "evidenceThreshold",
     if (settings[["calculationTarget"]] == "sampleSize") "targetProbability",
     if (settings[["isIndependentSamples"]]) c("n1", "n2") else "n",
     "probability"
@@ -541,7 +543,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
   return(.bfdEmptyTableRow(
     columns        = columns,
-    stringColumns  = c("under", "decisionRule"),
+    stringColumns  = c("under", "evidenceThreshold"),
     integerColumns = if (settings[["isIndependentSamples"]]) c("n1", "n2") else "n"
   ))
 }
@@ -556,7 +558,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
   out <- data.frame(
     under             = vapply(rows[["under"]], .bfdUnderLabel, character(1)),
-    decisionRule      = vapply(rows[["target"]], function(target) .bfdDecisionRuleLabel(settings, target), character(1)),
+    evidenceThreshold = vapply(rows[["target"]], function(target) .bfdEvidenceThresholdLabel(settings, target), character(1)),
     probability       = mapply(
       function(target, under, n) .bfdResultProbabilityAtN(settings, target, under, n),
       rows[["target"]],
@@ -579,7 +581,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
   columnOrder <- c(
     "under",
-    "decisionRule",
+    "evidenceThreshold",
     if (settings[["calculationTarget"]] == "sampleSize") "targetProbability",
     if (settings[["isIndependentSamples"]]) c("n1", "n2") else "n",
     "probability"
@@ -602,13 +604,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfdInitializeDesignOutcomeTable <- function(table) {
-  .bfdAddDesignOutcomeColumns(
-    table,
-    underTitle       = gettext("Design Prior"),
-    overtitle        = gettext("Bayes Factor Decision"),
-    nullTitle        = gettext("Evidence for H\u2080"),
-    alternativeTitle = gettext("Evidence for H\u2081")
-  )
+  .bfdAddDesignOutcomeColumns(table)
   table$setData(.bfdEmptyDesignOutcomeRow())
 
   return(invisible(TRUE))
@@ -616,23 +612,17 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdPopulateDesignOutcomeTable <- function(table, settings, result, columnsReady = FALSE) {
   if (!isTRUE(columnsReady)) {
-    .bfdAddDesignOutcomeColumns(
-      table,
-      underTitle       = gettext("Design Prior"),
-      overtitle        = gettext("Bayes Factor Decision"),
-      nullTitle        = gettext("Evidence for H\u2080"),
-      alternativeTitle = gettext("Evidence for H\u2081")
-    )
+    .bfdAddDesignOutcomeColumns(table)
   }
 
   if (jaspBase::isTryError(result)) {
-    table$setError(gettextf("Unable to compute Bayes factor decision probabilities: %1$s", .bfdCleanError(result)))
+    table$setError(gettextf("Unable to compute Bayes factor evidence probabilities: %1$s", .bfdCleanError(result)))
     return()
   }
 
   rows <- try(.bfdDesignOutcomeRows(settings, result), silent = TRUE)
   if (jaspBase::isTryError(rows)) {
-    table$setError(gettextf("Unable to compute Bayes factor decision probabilities: %1$s", .bfdCleanError(rows)))
+    table$setError(gettextf("Unable to compute Bayes factor evidence probabilities: %1$s", .bfdCleanError(rows)))
     return()
   }
 
@@ -685,7 +675,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (!identical(settings[["calculationTarget"]], "sampleSize"))
     return(.bfdDesignOutcomeSampleSizeFootnoteForN(settings, result[["n1"]]))
 
-  if (identical(settings[["designSampleSizeBasis"]], "eachDesignHypothesis")) {
+  if (identical(settings[["sampleSizeBasis"]], "eachHypothesis")) {
     h1N <- .bfdResultN1ForUnder(result, "h1")
     h0N <- .bfdResultN1ForUnder(result, "h0")
     if (!is.finite(h1N) || !is.finite(h0N))
@@ -801,8 +791,8 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (!identical(settings[["calculationTarget"]], "sampleSize"))
     return(if (is.null(under)) c("h1", "h0") else under)
 
-  basis <- settings[["designSampleSizeBasis"]]
-  if (identical(basis, "bothDesignHypotheses"))
+  basis <- settings[["sampleSizeBasis"]]
+  if (identical(basis, "bothHypotheses"))
     return(c("h1", "h0"))
 
   if (identical(basis, "alternativeHypothesis"))
@@ -835,18 +825,11 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   return(rows[["n1"]][index[1]])
 }
 
-.bfdDesignSampleSizeBasisTarget <- function(settings, under) {
-  if (!identical(settings[["calculationTarget"]], "sampleSize"))
-    return(NULL)
-
-  return(.bfdSampleSizeBasisTarget(settings[["designSampleSizeBasis"]], under))
-}
-
 .bfdResultN1ForBasis <- function(settings, result, under) {
   if (!identical(settings[["calculationTarget"]], "sampleSize"))
     return(result[["n1"]])
 
-  basisTarget <- .bfdDesignSampleSizeBasisTarget(settings, under)
+  basisTarget <- .bfdSampleSizeBasisTarget(settings[["sampleSizeBasis"]], under)
   if (is.null(basisTarget))
     return(result[["n1"]])
 
@@ -875,7 +858,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdResultsTableExplanation <- function(settings) {
   if (settings[["calculationTarget"]] == "sampleSize") {
     return(gettext(
-      "This table reports the smallest fixed-design sample size that reaches the target probability of conclusive evidence for each design prior."
+      "This table reports the selected sample size and the target and achieved probabilities of conclusive evidence under each design prior."
     ))
   }
 
@@ -903,12 +886,12 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdObservedAnalysisExplanation <- function(sequential = FALSE) {
   if (isTRUE(sequential)) {
     return(gettext(
-      "The observed-data analysis applies the planned sequential decision rule to the current data. It is an interim or final decision for the observed study, not an operating characteristic of the design."
+      "The observed Bayes factor is compared with the planned evidence thresholds to determine whether to stop for either hypothesis or continue sampling."
     ))
   }
 
   return(gettext(
-    "The observed-data analysis applies the planned fixed-design Bayes factor rule to the current data. It is the decision for this observed study, not an operating characteristic of the design."
+    "The observed Bayes factor is compared with the planned evidence thresholds to determine whether the data provide evidence for either hypothesis or remain inconclusive."
   ))
 }
 
@@ -928,7 +911,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   resultTable$position <- 1
   resultTable$showSpecifiedColumnsOnly <- TRUE
   container[["result"]] <- resultTable
-  .bfdObservedAddResultColumns(resultTable, settings)
+  .bfdObservedAddResultColumns(resultTable, settings, sequential)
 
   if (showSummaryTable) {
     summaryTable <- createJaspTable(title = gettext("Summary Statistics"))
@@ -967,12 +950,12 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     resultTable$addFootnote(.bfdObservedStandardizedZFootnote(summary))
 
   if (isTRUE(sequential))
-    resultTable$addFootnote(gettext("Sequential decisions use the configured BF thresholds for the current observed data."))
+    resultTable$addFootnote(gettext("The stopping action is based on the observed Bayes factor and the specified evidence thresholds."))
 
   .bfdAddExplanationFootnotes(resultTable, settings, .bfdObservedAnalysisExplanation(sequential))
 }
 
-.bfdObservedAddResultColumns <- function(table, settings) {
+.bfdObservedAddResultColumns <- function(table, settings, sequential) {
   table$addColumnInfo(name = "test", title = gettext("Statistical Test"), type = "string")
   table$addColumnInfo(
     name  = "statistic",
@@ -981,18 +964,22 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   )
   table$addColumnInfo(name = "bf10", title = "BF\u2081\u2080", type = "number")
   table$addColumnInfo(name = "bf01", title = "BF\u2080\u2081", type = "number")
-  table$addColumnInfo(name = "decision", title = gettext("Decision"), type = "string")
+  if (sequential)
+    table$addColumnInfo(name = "stoppingAction", title = gettext("Stopping Action"), type = "string")
+  else
+    table$addColumnInfo(name = "evidence", title = gettext("Evidence"), type = "string")
 }
 
 .bfdObservedResultRow <- function(settings, summary, bayesFactor, sequential) {
-  return(data.frame(
+  row <- data.frame(
     test      = .bfdObservedTestLabel(settings),
     statistic = .bfdObservedStatisticValue(settings, summary),
     bf10      = bayesFactor[["bf10"]],
     bf01      = bayesFactor[["bf01"]],
-    decision  = .bfdObservedDecision(settings, bayesFactor, sequential),
     stringsAsFactors = FALSE
-  ))
+  )
+  row[[if (sequential) "stoppingAction" else "evidence"]] <- .bfdObservedInterpretation(settings, bayesFactor, sequential)
+  return(row)
 }
 
 .bfdObservedTestLabel <- function(settings) {
@@ -1657,7 +1644,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdObservedBayesFactor <- function(settings, summary) {
   .bfdValidateAnalysisPrior(settings)
 
-  # log scale, so that very strong evidence still yields a decision
+  # Compare on the log scale so very strong evidence can still be classified.
   logBf01 <- if (settings[["isBinomial"]]) {
     .bfdObservedBinomialBayesFactor(settings, summary)
   } else if (settings[["isTTest"]]) {
@@ -1744,14 +1731,14 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     x    = summary[["successes"]],
     n    = summary[["trials"]],
     p0   = settings[["nullProportion"]],
-    type = settings[["nullPriorDistribution"]],
+    type = settings[["binomialTestType"]],
     a    = settings[["analysisPriorSuccesses"]],
     b    = settings[["analysisPriorFailures"]],
     log  = TRUE
   ))
 }
 
-.bfdObservedDecision <- function(settings, bayesFactor, sequential) {
+.bfdObservedInterpretation <- function(settings, bayesFactor, sequential) {
   if (-bayesFactor[["logBf01"]] >= log(settings[["conclusiveEvidenceThresholdH1"]]))
     return(if (isTRUE(sequential)) gettext("Stop for H\u2081") else gettext("BF supports H\u2081"))
 
@@ -1877,14 +1864,28 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdSampleSizeText <- function(settings, n1) {
   if (settings[["isIndependentSamples"]]) {
+    n2 <- .bfdSampleSizeSecondGroup(settings, n1)
     return(gettextf(
-      "N\u2081 = %1$s and N\u2082 = %2$s",
-      n1,
-      .bfdSampleSizeSecondGroup(settings, n1)
+      "$n\u2081 = %1$s$ in group 1 and $n\u2082 = %2$s$ in group 2 (%3$s observations in total)",
+      n1, n2, sum(n1, n2)
     ))
   }
 
-  return(gettextf("N = %1$s", n1))
+  size <- gettextf("$n = %1$s$", n1)
+  if (identical(settings[["testType"]], "paired"))
+    return(.bfdReportPairedSampleSize(size, n1))
+
+  unit <- switch(settings[["testType"]],
+    binomial = ngettext(n1, "%1$s trial", "%1$s trials"),
+    general  = ngettext(n1, "%1$s information unit", "%1$s information units"),
+    ngettext(n1, "%1$s observation in total", "%1$s observations in total")
+  )
+  sprintf(unit, size)
+}
+
+.bfdReportPairedSampleSize <- function(size, n) {
+  sprintf(ngettext(n, "%1$s participant (providing two paired observations)",
+                      "%1$s participants (each participant providing two paired observations)"), size)
 }
 
 .bfdReport <- function(jaspResults, settings, result) {
@@ -1906,57 +1907,67 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     return()
   }
 
-  paragraph <- try(
-    paste(
-      .bfdReportOpeningSentence(settings, designType = gettext("fixed-sample")),
-      .bfdReportFixedPlanningSentence(settings, result),
-      .bfdReportThresholdSentence(settings),
+  report <- try({
+    h1Outcome <- .bfdDesignOutcomeProbabilities(settings, .bfdResultN1ForBasis(settings, result, "h1"), under = "h1")
+    h0Outcome <- .bfdDesignOutcomeProbabilities(settings, .bfdResultN1ForBasis(settings, result, "h0"), under = "h0")
+    paragraph <- paste(
+      .bfdReportFixedOpening(settings),
       .bfdReportPriorSentence(settings),
-      .bfdReportProbabilitySentence(
-        h1Outcome = .bfdDesignOutcomeProbabilities(settings, .bfdResultN1ForBasis(settings, result, "h1"), under = "h1"),
-        h0Outcome = .bfdDesignOutcomeProbabilities(settings, .bfdResultN1ForBasis(settings, result, "h0"), under = "h0")
-      ),
-      .bfdReportSoftwareSentence()
-    ),
-    silent = TRUE
-  )
-  if (jaspBase::isTryError(paragraph)) {
-    html[["text"]] <- gettextf("Unable to generate report: %1$s", .bfdCleanError(paragraph))
+      .bfdReportThresholdSentence(settings),
+      .bfdReportFixedPlanningSentence(settings, result, h1Outcome, h0Outcome),
+      .bfdReportProbabilitySentence(settings, h1Outcome, h0Outcome)
+    )
+    .bfdReportHtml(paragraph, settings)
+  }, silent = TRUE)
+  if (jaspBase::isTryError(report)) {
+    html[["text"]] <- gettextf("Unable to generate report: %1$s", .bfdCleanError(report))
     return()
   }
 
-  html[["text"]] <- .bfdReportHtml(paragraph, settings)
+  html[["text"]] <- report
 }
 
-.bfdReportOpeningSentence <- function(settings, designType) {
-  gettextf(
-    "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s.",
-    designType,
-    .bfdReportDesignAction(settings),
-    .bfdReportAlternativeLabel(settings),
-    .bfdReportTestLabel(settings),
-    .bfdReportHypothesisClause(settings)
-  )
+.bfdReportFixedOpening <- function(settings) {
+  test <- .bfdReportTestComparison(settings)
+  if (identical(settings[["calculationTarget"]], "sampleSize"))
+    return(gettextf("We performed a fixed Bayes factor design calculation to determine the required sample size for %1$s.", test))
+
+  gettextf("We performed a fixed Bayes factor design calculation for %1$s.", test)
+}
+
+.bfdReportTestComparison <- function(settings) {
+  label <- .bfdReportTestLabel(settings)
+  if (isTRUE(settings[["isZTest"]]) && identical(settings[["analysisPriorDistribution"]], "point")) {
+    return(gettextf("a test contrasting $H\u2080: %1$s$ vs. $H\u2081: %2$s$ (%3$s)",
+                    .bfdReportHypothesisRegion(settings, "h0"), .bfdReportHypothesisRegion(settings, "h1"), label))
+  }
+
+  sided <- if (.bfdReportIsOneSided(settings)) gettext("one-sided") else gettext("two-sided")
+  gettextf("a %1$s %2$s contrasting $H\u2080: %3$s$ vs. $H\u2081: %4$s$",
+           sided, label, .bfdReportHypothesisRegion(settings, "h0"), .bfdReportHypothesisRegion(settings, "h1"))
 }
 
 .bfdReportTestLabel <- function(settings) {
   if (isTRUE(settings[["isGeneralZ"]]) || identical(settings[["statisticalTest"]], "generalZApproximation")) {
     return(gettextf(
-      "general z-test (with UISD = %1$s)",
+      "general $z$-test (with $UISD = %1$s$)",
       .bfdReportNumber(settings[["unitInformationSd"]])
     ))
   }
 
+  if (isTRUE(settings[["isTTest"]]))
+    return(gettextf("%1$s of the standardized mean difference $\u03B4$", .bfdTestLabel(settings[["statisticalTest"]])))
+
   if (isTRUE(settings[["isStandardizedZ"]])) {
     return(gettextf(
-      "%1$s on the standardized mean difference (Cohen's d) scale, treating the standard deviation as known",
+      "%1$s on the standardized mean difference scale (Cohen's $d$, with the standard deviation treated as known)",
       .bfdTestLabel(settings[["statisticalTest"]])
     ))
   }
 
   if (isTRUE(settings[["isZTest"]])) {
     return(gettextf(
-      "%1$s on the raw scale (with known \u03C3 = %2$s)",
+      "%1$s on the raw scale (with known $\u03C3 = %2$s$)",
       .bfdTestLabel(settings[["statisticalTest"]]),
       .bfdReportNumber(settings[["knownStandardDeviation"]])
     ))
@@ -1965,23 +1976,9 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   return(.bfdTestLabel(settings[["statisticalTest"]]))
 }
 
-.bfdReportDesignAction <- function(settings) {
-  if (identical(settings[["calculationTarget"]], "sampleSize"))
-    return(gettext("specified"))
-
-  return(gettext("evaluated"))
-}
-
-.bfdReportAlternativeLabel <- function(settings) {
-  if (.bfdReportIsOneSided(settings))
-    return(gettext("one-sided"))
-
-  return(gettext("two-sided"))
-}
-
 .bfdReportIsOneSided <- function(settings) {
   if (isTRUE(settings[["isBinomial"]]))
-    return(identical(settings[["nullPriorDistribution"]], "direction"))
+    return(identical(settings[["nullPriorDistribution"]], "beta"))
 
   if (.bfdUsesDirectionalZTest(settings))
     return(TRUE)
@@ -1990,31 +1987,12 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   return(!is.null(alternative) && !identical(alternative, "two.sided"))
 }
 
-.bfdReportHypothesisClause <- function(settings) {
-  gettextf(
-    "(H\u2081: %1$s %2$s %3$s)",
-    .bfdReportParameterSymbol(settings),
-    .bfdReportH1Relation(settings),
-    .bfdReportNumber(.bfdReportNullValue(settings))
-  )
-}
-
-.bfdReportH1Relation <- function(settings) {
-  if (isTRUE(settings[["isBinomial"]]) && identical(settings[["nullPriorDistribution"]], "direction"))
-    return(">")
-
-  alternative <- settings[["alternative"]]
-  if (identical(alternative, "less"))
-    return("<")
-  if (identical(alternative, "greater"))
-    return(">")
-
-  return("\u2260")
-}
-
 .bfdReportParameterSymbol <- function(settings) {
   if (isTRUE(settings[["isBinomial"]]))
     return("p")
+
+  if (isTRUE(settings[["isZTest"]]))
+    return("\u03B8")
 
   return("\u03B4")
 }
@@ -2029,12 +2007,12 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdReportPriorSentence <- function(settings) {
   paste(
     gettextf(
-      "The analysis prior for H\u2080 %1$s, and the analysis prior for H\u2081 %2$s.",
+      "The analysis prior for H\u2080 assumed %1$s, and the analysis prior for H\u2081 assumed %2$s. [analysis prior justification]",
       .bfdReportAnalysisPriorPhrase(settings, "h0"),
       .bfdReportAnalysisPriorPhrase(settings, "h1")
     ),
     gettextf(
-      "The design prior for H\u2080 %1$s, and the design prior for H\u2081 %2$s.",
+      "The design prior for H\u2080 assumed %1$s, and the design prior for H\u2081 assumed %2$s. [design prior justification]",
       .bfdReportDesignPriorPhrase(settings, "h0"),
       .bfdReportDesignPriorPhrase(settings, "h1")
     )
@@ -2054,7 +2032,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdReportContinuousNullPriorPhrase <- function(settings) {
   if (.bfdUsesDirectionalZTest(settings)) {
     return(gettextf(
-      "used %1$s, truncated to %2$s",
+      "%1$s truncated to $%2$s$",
       .bfdReportContinuousZPriorDistribution(settings),
       .bfdReportHypothesisRegion(settings, "h0")
     ))
@@ -2067,14 +2045,14 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (settings[["isTTest"]]) {
     prior <- if (.bfdAnalysisPriorIsCauchy(settings)) {
       gettextf(
-        "%1$s ~ Cauchy(location = %2$s, scale = %3$s)",
+        "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$",
         .bfdReportParameterSymbol(settings),
         .bfdReportNumber(settings[["tPriorLocation"]]),
         .bfdReportNumber(settings[["tPriorScale"]])
       )
     } else {
       gettextf(
-        "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)",
+        "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$",
         .bfdReportParameterSymbol(settings),
         .bfdReportNumber(settings[["tPriorLocation"]]),
         .bfdReportNumber(settings[["tPriorScale"]]),
@@ -2087,7 +2065,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     prior <- .bfdReportContinuousZPriorDistribution(settings)
   } else {
     prior <- gettextf(
-      "%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)",
+      "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$",
       .bfdReportParameterSymbol(settings),
       .bfdReportNumber(settings[["nullValue"]]),
       .bfdReportNumber(.bfdMomentPriorSpread(settings)),
@@ -2096,14 +2074,14 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   }
 
   if (.bfdReportIsOneSided(settings))
-    return(gettextf("used %1$s, truncated to %2$s", prior, .bfdReportHypothesisRegion(settings, "h1")))
+    return(gettextf("%1$s truncated to $%2$s$", prior, .bfdReportHypothesisRegion(settings, "h1")))
 
-  return(gettextf("used %1$s", prior))
+  return(prior)
 }
 
 .bfdReportContinuousZPriorDistribution <- function(settings) {
   gettextf(
-    "%1$s ~ Normal(mean = %2$s, SD = %3$s)",
+    "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$",
     .bfdReportParameterSymbol(settings),
     .bfdReportNumber(.bfdZAnalysisPriorMean(settings)),
     .bfdReportNumber(.bfdZAnalysisPriorSd(settings))
@@ -2111,7 +2089,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfdReportBinomialAnalysisPriorPhrase <- function(settings, under) {
-  if (under == "h0" && !identical(settings[["nullPriorDistribution"]], "direction"))
+  if (under == "h0" && !identical(settings[["nullPriorDistribution"]], "beta"))
     return(.bfdReportPointMassPhrase("p", settings[["nullProportion"]]))
 
   prior <- .bfdReportBetaPriorDistribution(
@@ -2120,10 +2098,10 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     b      = settings[["analysisPriorFailures"]]
   )
 
-  if (identical(settings[["nullPriorDistribution"]], "direction"))
-    return(gettextf("used %1$s, truncated to %2$s", prior, .bfdReportHypothesisRegion(settings, under)))
+  if (identical(settings[["nullPriorDistribution"]], "beta"))
+    return(gettextf("%1$s truncated to $%2$s$", prior, .bfdReportHypothesisRegion(settings, under)))
 
-  return(gettextf("used %1$s", prior))
+  return(prior)
 }
 
 .bfdReportDesignPriorPhrase <- function(settings, under) {
@@ -2135,7 +2113,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     return(.bfdReportPointMassPhrase(.bfdReportParameterSymbol(settings), prior[["mean"]]))
 
   return(gettextf(
-    "used %1$s ~ Normal(mean = %2$s, SD = %3$s)",
+    "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$",
     .bfdReportParameterSymbol(settings),
     .bfdReportNumber(prior[["mean"]]),
     .bfdReportNumber(prior[["sd"]])
@@ -2148,7 +2126,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     return(.bfdReportPointMassPhrase("p", prior[["proportion"]]))
 
   return(gettextf(
-    "used %1$s, truncated to %2$s \u2264 p \u2264 %3$s",
+    "%1$s truncated to $%2$s \u2264 p \u2264 %3$s$",
     .bfdReportBetaPriorDistribution("p", prior[["a"]], prior[["b"]]),
     .bfdReportNumber(prior[["lower"]]),
     .bfdReportNumber(prior[["upper"]])
@@ -2157,7 +2135,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdReportPointMassPhrase <- function(symbol, value) {
   gettextf(
-    "placed all mass at %1$s = %2$s",
+    "$%1$s = %2$s$",
     symbol,
     .bfdReportNumber(value)
   )
@@ -2165,7 +2143,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdReportBetaPriorDistribution <- function(symbol, a, b) {
   gettextf(
-    "%1$s ~ Beta(a = %2$s, b = %3$s)",
+    "$%1$s ~ Beta(a = %2$s, b = %3$s)$",
     symbol,
     .bfdReportNumber(a),
     .bfdReportNumber(b)
@@ -2173,92 +2151,121 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfdReportHypothesisRegion <- function(settings, under) {
-  h1Greater <- TRUE
-  if (!isTRUE(settings[["isBinomial"]]))
-    h1Greater <- identical(settings[["alternative"]], "greater")
-
-  symbol <- .bfdReportParameterSymbol(settings)
-  null   <- .bfdReportNumber(.bfdReportNullValue(settings))
-
-  if (h1Greater && under == "h1")
-    return(gettextf("%1$s > %2$s", symbol, null))
-  if (h1Greater)
-    return(gettextf("%1$s \u2264 %2$s", symbol, null))
-  if (under == "h1")
-    return(gettextf("%1$s < %2$s", symbol, null))
-
-  return(gettextf("%1$s \u2265 %2$s", symbol, null))
+  value <- .bfdReportNullValue(settings)
+  relation <- "="
+  less <- !isTRUE(settings[["isBinomial"]]) && identical(settings[["alternative"]], "less")
+  if (under == "h0") {
+    if (.bfdUsesDirectionalZTest(settings) || (isTRUE(settings[["isBinomial"]]) && identical(settings[["nullPriorDistribution"]], "beta")))
+      relation <- if (less) "\u2265" else "\u2264"
+  } else if (isTRUE(settings[["isZTest"]]) && identical(settings[["analysisPriorDistribution"]], "point")) {
+    value <- .bfdZAnalysisPriorMean(settings)
+  } else if (.bfdReportIsOneSided(settings)) {
+    relation <- if (less) "<" else ">"
+  } else {
+    relation <- "\u2260"
+  }
+  paste(.bfdReportParameterSymbol(settings), relation, .bfdReportNumber(value))
 }
 
 .bfdReportThresholdSentence <- function(settings) {
   gettextf(
-    "The design used evidence thresholds of BF\u2081\u2080 \u2265 %1$s for H\u2081 and BF\u2080\u2081 \u2265 %2$s for H\u2080 (equivalently, BF\u2081\u2080 \u2264 %3$s).",
+    "The evidence threshold for H\u2081 was $k\u2081 = %1$s$ ($BF\u2081\u2080 \u2265 %1$s$), and the threshold for H\u2080 was $k\u2080 = %2$s$ ($BF\u2080\u2081 \u2265 %2$s$, equivalently $BF\u2081\u2080 \u2264 %3$s$).",
     .bfdReportNumber(settings[["conclusiveEvidenceThresholdH1"]]),
     .bfdReportNumber(settings[["conclusiveEvidenceThresholdH0"]]),
     .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH0"]])
   )
 }
 
-.bfdReportFixedPlanningSentence <- function(settings, result) {
-  h1N <- .bfdResultN1ForUnder(result, "h1")
-  h0N <- .bfdResultN1ForUnder(result, "h0")
-
-  if (!identical(settings[["calculationTarget"]], "sampleSize"))
-    return(gettextf("The design evaluated %1$s.", .bfdSampleSizeText(settings, result[["n1"]])))
-
-  basis <- settings[["designSampleSizeBasis"]]
-  if (identical(basis, "bothDesignHypotheses")) {
-    return(gettextf(
-      "The design selected %1$s, the smallest sample size that reaches target conclusive evidence probabilities of %2$s under H\u2081 and %3$s under H\u2080.",
-      .bfdSampleSizeText(settings, result[["n1"]]),
-      .bfdReportPercent(.bfdTargetPower(settings, "h1")),
-      .bfdReportPercent(.bfdTargetPower(settings, "h0"))
-    ))
+.bfdReportFixedPlanningSentence <- function(settings, result, h1Outcome, h0Outcome) {
+  if (!identical(settings[["calculationTarget"]], "sampleSize")) {
+    return(gettextf("The prespecified sample size was %1$s.", .bfdSampleSizeText(settings, result[["n1"]])))
   }
 
-  if (identical(basis, "alternativeHypothesis") || identical(basis, "nullHypothesis")) {
-    target <- if (identical(basis, "alternativeHypothesis")) "h1" else "h0"
-    return(gettextf(
-      "The design selected %1$s to target a conclusive evidence probability of %2$s under %3$s; both design priors were evaluated at this sample size.",
-      .bfdSampleSizeText(settings, .bfdResultN1ForUnder(result, target)),
-      .bfdReportPercent(.bfdTargetPower(settings, target)),
-      if (target == "h1") gettext("H\u2081") else gettext("H\u2080")
-    ))
+  targets <- .bfdRequiredTargets(settings)
+  if (length(targets) == 1L) {
+    size <- gettextf(
+      "The required sample size was %1$s. We evaluated both design priors at this sample size.",
+      .bfdSampleSizeText(settings, .bfdResultN1ForUnder(result, targets))
+    )
+  } else if (identical(settings[["sampleSizeBasis"]], "bothHypotheses")) {
+    sampleSize <- .bfdSampleSizeText(settings, result[["n1"]])
+    metBoth <- h1Outcome[["alternative"]] >= .bfdTargetPower(settings, "h1") &&
+               h0Outcome[["null"]] >= .bfdTargetPower(settings, "h0")
+    size <- if (is.na(metBoth)) {
+      gettextf("The selected sample size was %1$s.", sampleSize)
+    } else if (!metBoth) {
+      gettextf("The selected sample size of %1$s did not meet both targets.", sampleSize)
+    } else if (settings[["isBinomial"]]) {
+      # The binomial search also checks later sample sizes because its probabilities can oscillate.
+      gettextf("Both targets were met at the selected sample size of %1$s.", sampleSize)
+    } else {
+      gettextf("The smallest sample size that met both targets was %1$s.", sampleSize)
+    }
+  } else {
+    h1N <- .bfdResultN1ForUnder(result, "h1")
+    h0N <- .bfdResultN1ForUnder(result, "h0")
+    size <- if (identical(h1N, h0N)) {
+      gettextf("The required sample size was %1$s under each hypothesis.", .bfdSampleSizeText(settings, h1N))
+    } else {
+      gettextf("The required sample size was %1$s under H\u2081 and %2$s under H\u2080.",
+               .bfdSampleSizeText(settings, h1N), .bfdSampleSizeText(settings, h0N))
+    }
   }
 
-  if (identical(h1N, h0N))
-    return(gettextf(
-      "The design selected %1$s to target conclusive evidence probabilities of %2$s under H\u2081 and %3$s under H\u2080.",
-      .bfdSampleSizeText(settings, h1N),
-      .bfdReportPercent(.bfdTargetPower(settings, "h1")),
-      .bfdReportPercent(.bfdTargetPower(settings, "h0"))
-    ))
-
-  return(gettextf(
-    "The design selected %1$s for the H\u2081 planning target and %2$s for the H\u2080 planning target, with target conclusive evidence probabilities of %3$s and %4$s, respectively.",
-    .bfdSampleSizeText(settings, h1N),
-    .bfdSampleSizeText(settings, h0N),
-    .bfdReportPercent(.bfdTargetPower(settings, "h1")),
-    .bfdReportPercent(.bfdTargetPower(settings, "h0"))
-  ))
-}
-
-.bfdReportProbabilitySentence <- function(h1Outcome, h0Outcome) {
-  gettextf(
-    "The achieved probability of conclusive evidence was %1$s under H\u2081 and %2$s under H\u2080; the probability of misleading evidence was %3$s under H\u2081 and %4$s under H\u2080.",
-    .bfdReportPercent(h1Outcome[["alternative"]]),
-    .bfdReportPercent(h0Outcome[["null"]]),
-    .bfdReportPercent(h1Outcome[["null"]]),
-    .bfdReportPercent(h0Outcome[["alternative"]])
+  paste(
+    .bfdReportTargetSentence(settings, targets),
+    size
   )
 }
 
-.bfdReportSoftwareSentence <- function() {
+.bfdReportTargetSentence <- function(settings, targets) {
+  targetProbability <- function(target) {
+    .bfdReportEvidenceProbability(settings, target, .bfdTargetPower(settings, target))
+  }
+  if (length(targets) == 1L)
+    return(gettextf("The target probability of conclusive evidence was %1$s.", targetProbability(targets)))
+
+  gettextf("The target probabilities of conclusive evidence were %1$s and %2$s.",
+           targetProbability("h1"), targetProbability("h0"))
+}
+
+.bfdReportEvidenceProbability <- function(settings, under, probability, misleading = FALSE) {
+  rule <- if (!misleading) {
+    .bfdEvidenceThresholdLabel(settings, under)
+  } else if (under == "h1") {
+    gettextf("BF\u2081\u2080 \u2264 %1$s", .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH0"]]))
+  } else {
+    gettextf("BF\u2080\u2081 \u2264 %1$s", .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH1"]]))
+  }
+  gettextf("$Pr(%1$s | %2$s) %3$s$", rule, if (under == "h1") gettext("H\u2081") else gettext("H\u2080"),
+           .bfdReportProbability(probability))
+}
+
+.bfdReportProbabilitySentence <- function(settings, h1Outcome, h0Outcome) {
   gettextf(
-    "The design analysis used JASP with the jaspPower module version %1$s and the bfpwr R package version %2$s.",
-    .bfdPackageVersion("jaspPower"),
-    .bfdPackageVersion("bfpwr")
+    "The achieved probabilities of conclusive evidence were %1$s and %2$s. The probabilities of misleading evidence were %3$s and %4$s.",
+    .bfdReportEvidenceProbability(settings, "h1", h1Outcome[["alternative"]]),
+    .bfdReportEvidenceProbability(settings, "h0", h0Outcome[["null"]]),
+    .bfdReportEvidenceProbability(settings, "h1", h1Outcome[["null"]], misleading = TRUE),
+    .bfdReportEvidenceProbability(settings, "h0", h0Outcome[["alternative"]], misleading = TRUE)
   )
+}
+
+.bfdReportSoftwareSentence <- function(latex, jaspCitation = tryCatch(jaspBase::.fromRCPP(".baseCitation"), error = function(e) ""),
+                                       packageCitation = utils::citation("bfpwr", auto = TRUE)) {
+  yearPattern <- "^JASP Team \\(([0-9]{4})\\).*"
+  year <- if (isTRUE(grepl(yearPattern, jaspCitation))) sub(yearPattern, "\\1", jaspCitation) else gettext("n.d.")
+  versionPattern <- ".*JASP \\(Version ([^)]+)\\).*"
+  version <- if (isTRUE(grepl(versionPattern, jaspCitation))) sub(versionPattern, "\\1", jaspCitation) else gettext("unknown")
+
+  jaspReference <- gettextf("(JASP Team, %1$s)", year)
+  authors <- vapply(packageCitation$author, function(person) person$family, character(1))
+  packageReference <- gettextf("(%1$s, %2$s)", paste(authors, collapse = " & "), packageCitation$year)
+  sentence <- gettextf(
+    "The design calculation used JASP version %1$s %2$s with the jaspPower module version %3$s and the bfpwr R package version %4$s %5$s.",
+    version, jaspReference, .bfdPackageVersion("jaspPower"), .bfdPackageVersion("bfpwr"), packageReference
+  )
+  if (latex) .bfdReportLatexProse(sentence) else sentence
 }
 
 .bfdPackageVersion <- function(package) {
@@ -2270,49 +2277,63 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfdReportHtml <- function(paragraph, settings = NULL) {
-  if (!is.null(settings) && isTRUE(settings[["generateReportLatexFormattedOutput"]]))
-    paragraph <- .bfdReportLatexText(paragraph)
+  latex <- isTRUE(settings[["generateReportLatexFormattedOutput"]])
+  body <- if (latex) .bfdReportLatexText(paragraph) else gsub("$", "", paragraph, fixed = TRUE)
+  text <- .bfdEscapeHtml(paste(body, .bfdReportSoftwareSentence(latex)))
+  if (latex)
+    return(paste0("<pre style=\"white-space: pre-wrap\"><code>", text, "</code></pre>"))
 
-  paste0("<p>", .bfdEscapeHtml(paragraph), "</p>")
+  paste0("<p>", text, "</p>")
 }
 
 .bfdReportLatexText <- function(paragraph) {
-  replacements <- c(
-    "BF\u2081\u2080" = "$\\text{BF}_{10}$",
-    "BF\u2080\u2081" = "$\\text{BF}_{01}$",
-    "H\u2081" = "$H_1$",
-    "H\u2080" = "$H_0$",
-    "N\u2081" = "$N_1$",
-    "N\u2082" = "$N_2$",
-    "n_min,1" = "$n_{\\min,1}$",
-    "n_min,2" = "$n_{\\min,2}$",
-    "n_max,1" = "$n_{\\max,1}$",
-    "n_max,2" = "$n_{\\max,2}$",
-    "n_min" = "$n_{\\min}$",
-    "n_max" = "$n_{\\max}$",
-    "n\u2081" = "$n_1$",
-    "n\u2082" = "$n_2$",
-    "\u03B4" = "$\\delta$",
-    "\u2265" = "$\\geq$",
-    "\u2264" = "$\\leq$",
-    "\u2260" = "$\\neq$",
-    "\u00B1" = "$\\pm$"
-  )
+  # Report templates delimit complete equations so translations can move them with the prose.
+  parts <- strsplit(paragraph, "$", fixed = TRUE)[[1]]
+  math <- seq_along(parts) %% 2L == 0L
+  parts[!math] <- .bfdReportLatexProse(parts[!math])
+  if (any(math))
+    parts[math] <- paste0("$", .bfdReportLatexMath(parts[math]), "$")
+  paste0(parts, collapse = "")
+}
 
-  for (i in seq_along(replacements))
-    paragraph <- gsub(names(replacements)[i], replacements[[i]], paragraph, fixed = TRUE)
+.bfdReportLatexProse <- function(text) {
+  escapes <- c("\\" = "\\textbackslash{}", "{" = "\\{", "}" = "\\}", "&" = "\\&",
+               "%" = "\\%", "#" = "\\#", "_" = "\\_", "~" = "\\textasciitilde{}",
+               "^" = "\\textasciicircum{}")
+  matches <- gregexpr("[\\\\{}&%#_~^]", text, perl = TRUE)
+  regmatches(text, matches) <- lapply(regmatches(text, matches), function(x) unname(escapes[x]))
 
-  paragraph <- gsub(" ~ ", " $\\sim$ ", paragraph, fixed = TRUE)
-  paragraph <- gsub("p $\\sim$", "$p$ $\\sim$", paragraph, fixed = TRUE)
-  paragraph <- gsub("p = ", "$p$ = ", paragraph, fixed = TRUE)
-  paragraph <- gsub(" p $\\leq$ ", " $p$ $\\leq$ ", paragraph, fixed = TRUE)
-  paragraph <- gsub(" p $\\geq$ ", " $p$ $\\geq$ ", paragraph, fixed = TRUE)
-  paragraph <- gsub(" p < ", " $p$ < ", paragraph, fixed = TRUE)
-  paragraph <- gsub(" p > ", " $p$ > ", paragraph, fixed = TRUE)
-  paragraph <- gsub(" < ", " $<$ ", paragraph, fixed = TRUE)
-  paragraph <- gsub(" > ", " $>$ ", paragraph, fixed = TRUE)
+  # These labels also occur in translated sentences and in search-bound messages.
+  labels <- c("H\u2081" = "$H_1$", "H\u2080" = "$H_0$",
+              "BF\u2081\u2080" = "$\\mathrm{BF}_{10}$", "BF\u2080\u2081" = "$\\mathrm{BF}_{01}$",
+              "jaspPower" = "\\texttt{jaspPower}", "bfpwr" = "\\texttt{bfpwr}")
+  for (label in names(labels))
+    text <- gsub(label, labels[[label]], text, fixed = TRUE)
+  text
+}
 
-  return(paragraph)
+.bfdReportLatexMath <- function(text) {
+  symbols <- c("H\u2081" = "H_1", "H\u2080" = "H_0",
+               "BF\u2081\u2080" = "\\mathrm{BF}_{10}", "BF\u2080\u2081" = "\\mathrm{BF}_{01}",
+               "k\u2081" = "k_1", "k\u2080" = "k_0", "n\u2081" = "n_1", "n\u2082" = "n_2",
+               "n_min" = "n_{\\min}", "n_max" = "n_{\\max}",
+               "n_min,1" = "n_{\\min,1}", "n_min,2" = "n_{\\min,2}",
+               "n_max,1" = "n_{\\max,1}", "n_max,2" = "n_{\\max,2}",
+               "\u03B4" = "\\delta", "\u03B8" = "\\theta", "\u03C3" = "\\sigma", "\u2265" = "\\geq",
+               "\u2264" = "\\leq", "\u2260" = "\\neq", "~" = "\\sim", "E(" = "\\mathrm{E}(",
+               "Pr(" = "\\Pr(", "|" = "\\mid")
+
+  # Typeset distribution names and their parameter labels upright, including translations.
+  words <- gregexpr("[[:alpha:]]+(?:-[[:alpha:]]+)*", text, perl = TRUE)
+  regmatches(text, words) <- lapply(regmatches(text, words), function(x) {
+    labels <- nchar(x) > 1 & !x %in% c("BF", "Pr", "min", "max")
+    x[labels] <- paste0("\\mbox{", x[labels], "}")
+    x
+  })
+  # Replace longer symbols first so n_min,1 is handled before n_min.
+  for (symbol in names(symbols)[order(nchar(names(symbols)), decreasing = TRUE)])
+    text <- gsub(symbol, symbols[[symbol]], text, fixed = TRUE)
+  gsub("([0-9.]+)[eE]([+-]?[0-9]+)", "\\1 \\\\times 10^{\\2}", text, perl = TRUE)
 }
 
 .bfdReportNumber <- function(x) {
@@ -2322,11 +2343,18 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   return(.bfdFormatNumber(x[1]))
 }
 
-.bfdReportPercent <- function(x) {
+.bfdReportProbability <- function(x) {
   if (length(x) == 0 || !isTRUE(is.finite(x[1])))
-    return(gettext("not available"))
+    return(paste("=", gettext("not available")))
 
-  return(paste0(formatC(100 * x[1], format = "f", digits = 1), "%"))
+  p <- x[1]
+  if (p < 0.001)
+    return("< 0.001")
+
+  digits <- if (p > 0.999 && p < 1) ceiling(-log10(1 - p)) else 3
+  value <- formatC(round(p, digits), format = "f", digits = digits)
+  # Retain at least two decimal places, e.g. 0.800 becomes 0.80.
+  paste("=", sub("([0-9]{2,}?)0+$", "\\1", value, perl = TRUE))
 }
 
 .bfdReportReciprocalText <- function(x) {
@@ -2388,7 +2416,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
         k          = .bfdEventK(settings, target),
         power      = .bfdTargetPower(settings, target),
         p0         = settings[["nullProportion"]],
-        type       = settings[["nullPriorDistribution"]],
+        type       = settings[["binomialTestType"]],
         a          = settings[["analysisPriorSuccesses"]],
         b          = settings[["analysisPriorFailures"]],
         lower.tail = .bfdLowerTail(target),
@@ -2405,7 +2433,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
       k          = .bfdEventK(settings, target),
       n          = settings[["sampleSize"]],
       p0         = settings[["nullProportion"]],
-      type       = settings[["nullPriorDistribution"]],
+      type       = settings[["binomialTestType"]],
       a          = settings[["analysisPriorSuccesses"]],
       b          = settings[["analysisPriorFailures"]],
       lower.tail = .bfdLowerTail(target)
@@ -2540,7 +2568,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfdSampleSizePlot <- function(jaspResults, settings, result) {
-  specs <- .bfdUnderPlotSpecs(settings, "evidenceBySampleSize", gettext("Decision Probabilities by Sample Size"), 9)
+  specs <- .bfdUnderPlotSpecs(settings, "evidenceBySampleSize", gettext("Evidence Probabilities by Sample Size"), 9)
   if (!any(vapply(specs, function(spec) is.null(jaspResults[[spec[["key"]]]]), logical(1))))
     return()
 
@@ -2672,13 +2700,13 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
       ggplot2::geom_line(linewidth = 1.2) +
       xScale +
       .bfdProbabilityYScale() +
-      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Outcome"), linetype = gettext("Design Prior"))
+      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Evidence"), linetype = gettext("Design Prior"))
   } else {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x = n, y = probability, color = outcome)) +
       ggplot2::geom_line(linewidth = 1.2) +
       xScale +
       .bfdProbabilityYScale() +
-      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Outcome"))
+      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Evidence"))
   }
 
   if (settings[["calculationTarget"]] == "sampleSize") {
@@ -2749,9 +2777,9 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdEffectSizePlotTitle <- function(settings) {
   if (settings[["isBinomial"]])
-    return(gettext("Decision Probabilities by Proportion"))
+    return(gettext("Evidence Probabilities by Proportion"))
 
-  return(gettext("Decision Probabilities by Effect Size"))
+  return(gettext("Evidence Probabilities by Effect Size"))
 }
 
 .bfdSampleSizePlotExplanation <- function() {
@@ -2801,12 +2829,12 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x = effect, y = probability, color = outcome, linetype = under)) +
       ggplot2::geom_line(linewidth = 1.2) +
       .bfdProbabilityYScale() +
-      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Outcome"), linetype = gettext("Design Prior"))
+      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Evidence"), linetype = gettext("Design Prior"))
   } else {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x = effect, y = probability, color = outcome)) +
       ggplot2::geom_line(linewidth = 1.2) +
       .bfdProbabilityYScale() +
-      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Outcome"))
+      ggplot2::labs(x = xLabel, y = gettext("Probability"), color = gettext("Evidence"))
   }
 
   if (settings[["calculationTarget"]] == "sampleSize") {
@@ -2855,7 +2883,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
         breaks = proportionAxis[["breaks"]],
         limits = proportionAxis[["range"]]
       ) +
-      ggplot2::labs(y = gettext("Probability"), color = gettext("Outcome"), linetype = gettext("Design Prior"))
+      ggplot2::labs(y = gettext("Probability"), color = gettext("Evidence"), linetype = gettext("Design Prior"))
   } else {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x = proportion, y = probability, color = outcome)) +
       ggplot2::geom_line(linewidth = 1.2) +
@@ -2865,7 +2893,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
         breaks = proportionAxis[["breaks"]],
         limits = proportionAxis[["range"]]
       ) +
-      ggplot2::labs(y = gettext("Probability"), color = gettext("Outcome"))
+      ggplot2::labs(y = gettext("Probability"), color = gettext("Evidence"))
   }
 
   if (settings[["calculationTarget"]] == "sampleSize") {
@@ -3626,7 +3654,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 .bfdBinomialAnalysisPriorDensityRows <- function(settings, x) {
   h1Density <- stats::dbeta(x, settings[["analysisPriorSuccesses"]], settings[["analysisPriorFailures"]])
 
-  if (settings[["nullPriorDistribution"]] == "direction") {
+  if (settings[["nullPriorDistribution"]] == "beta") {
     h1Normalizer <- stats::pbeta(settings[["nullProportion"]], settings[["analysisPriorSuccesses"]], settings[["analysisPriorFailures"]], lower.tail = FALSE)
     h1Density    <- h1Density / h1Normalizer
     h1AtNull     <- stats::dbeta(settings[["nullProportion"]], settings[["analysisPriorSuccesses"]], settings[["analysisPriorFailures"]]) / h1Normalizer
@@ -3643,8 +3671,8 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     x       = x,
     density = h1Density,
     prior   = .bfdAnalysisPriorPlotLabel("h1"),
-    lower   = if (settings[["nullPriorDistribution"]] == "direction") settings[["nullProportion"]] else -Inf,
-    lowerDensity = if (settings[["nullPriorDistribution"]] == "direction") h1AtNull else NULL
+    lower   = if (settings[["nullPriorDistribution"]] == "beta") settings[["nullProportion"]] else -Inf,
+    lowerDensity = if (settings[["nullPriorDistribution"]] == "beta") h1AtNull else NULL
   ))
 
   if (!is.null(h0Density)) {
@@ -3714,7 +3742,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   height <- .bfdPriorSpikeHeight(densityData)
   rows   <- list()
 
-  if (.bfdPriorSetIncludes(priorSet, "analysis") && settings[["nullPriorDistribution"]] != "direction")
+  if (.bfdPriorSetIncludes(priorSet, "analysis") && settings[["nullPriorDistribution"]] != "beta")
     rows[[length(rows) + 1]] <- .bfdPriorSpikeRow(settings[["nullProportion"]], .bfdAnalysisPriorPlotLabel("h0"), height)
 
   if (.bfdPriorSetIncludes(priorSet, "design")) {
@@ -4118,13 +4146,13 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdTestLabel <- function(test) {
   labels <- c(
-    independentSamplesTTest = gettext("independent samples t-test"),
-    pairedSamplesTTest      = gettext("paired samples t-test"),
-    oneSampleTTest          = gettext("one sample t-test"),
-    independentSamplesZTest = gettext("independent samples z-test"),
-    pairedSamplesZTest      = gettext("paired samples z-test"),
-    oneSampleZTest          = gettext("one sample z-test"),
-    oneSampleProportion     = gettext("one sample proportion test"),
+    independentSamplesTTest = gettext("independent-samples $t$-test"),
+    pairedSamplesTTest      = gettext("paired-samples $t$-test"),
+    oneSampleTTest          = gettext("one-sample $t$-test"),
+    independentSamplesZTest = gettext("independent-samples $z$-test"),
+    pairedSamplesZTest      = gettext("paired-samples $z$-test"),
+    oneSampleZTest          = gettext("one-sample $z$-test"),
+    oneSampleProportion     = gettext("one-sample proportion test"),
     generalZApproximation   = gettext("general z-approximation")
   )
 
@@ -4150,36 +4178,6 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     return(gettext("Design Prior Under H\u2081"))
 
   return(gettext("Design Prior Under H\u2080"))
-}
-
-.bfdNullPriorLabel <- function(settings) {
-  if (.bfdUsesDirectionalZTest(settings))
-    return(gettext("Directional"))
-
-  if (!settings[["isBinomial"]])
-    return(gettext("Point null"))
-
-  if (settings[["nullPriorDistribution"]] == "direction")
-    return(gettext("Directional"))
-
-  return(gettext("Point null"))
-}
-
-.bfdNullPriorParameters <- function(settings) {
-  if (.bfdUsesDirectionalZTest(settings)) {
-    if (settings[["alternative"]] == "less")
-      return(gettextf("\u03B8 \u2265 \u03B8\u2080, \u03B8\u2080 = %1$s", .bfdFormatNumber(settings[["nullValue"]])))
-
-    return(gettextf("\u03B8 \u2264 \u03B8\u2080, \u03B8\u2080 = %1$s", .bfdFormatNumber(settings[["nullValue"]])))
-  }
-
-  if (!settings[["isBinomial"]])
-    return(gettextf("\u03B8\u2080 = %1$s", .bfdFormatNumber(settings[["nullValue"]])))
-
-  if (settings[["nullPriorDistribution"]] == "direction")
-    return(gettextf("p \u2264 p\u2080, p\u2080 = %1$s", .bfdFormatNumber(settings[["nullProportion"]])))
-
-  return(gettextf("p\u2080 = %1$s", .bfdFormatNumber(settings[["nullProportion"]])))
 }
 
 .bfdUsesDirectionalZTest <- function(settings) {
@@ -4266,7 +4264,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (identical(settings[["alternative"]], "less"))
     return(gettextf("mode = %1$s", formatNumber(modes[1])))
 
-  return(gettextf("modes = %1$s and %2$s", formatNumber(modes[1]), formatNumber(modes[2])))
+  return(gettextf("modes = (%1$s, %2$s)", formatNumber(modes[1]), formatNumber(modes[2])))
 }
 
 .bfdDesignPriorLabel <- function(settings, under = "h1") {
@@ -4291,14 +4289,22 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     ))
   }
 
-  if (settings[["isBinomial"]] && settings[["nullPriorDistribution"]] != "direction") {
+  if (settings[["isBinomial"]] && settings[["nullPriorDistribution"]] != "beta") {
     return(.bfdPriorString(
       gettext("Point"),
       gettextf("p = %1$s", .bfdFormatNumber(settings[["nullProportion"]]))
     ))
   }
 
-  return(.bfdPriorString(.bfdNullPriorLabel(settings), .bfdNullPriorParameters(settings)))
+  restriction <- if (settings[["isBinomial"]]) {
+    gettextf("p \u2264 %1$s", .bfdFormatNumber(settings[["nullProportion"]]))
+  } else if (identical(settings[["alternative"]], "less")) {
+    gettextf("\u03B8 \u2265 %1$s", .bfdFormatNumber(settings[["nullValue"]]))
+  } else {
+    gettextf("\u03B8 \u2264 %1$s", .bfdFormatNumber(settings[["nullValue"]]))
+  }
+
+  return(.bfdPriorString(.bfdAnalysisPriorLabel(settings), paste(.bfdAnalysisPriorParameters(settings), restriction, sep = ", ")))
 }
 
 .bfdAnalysisPriorTableLabel <- function(settings) {

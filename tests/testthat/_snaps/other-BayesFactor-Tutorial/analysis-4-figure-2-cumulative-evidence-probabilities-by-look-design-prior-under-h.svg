@@ -94,7 +94,7 @@
 <text transform='translate(16.68,265.42) rotate(-90)' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='167.26px' lengthAdjust='spacingAndGlyphs'>Cumulative probability</text>
 <rect x='563.05' y='207.07' width='144.34' height='116.71' style='stroke-width: 0.75; stroke: none;' />
 <rect x='563.05' y='207.07' width='144.34' height='116.71' style='stroke-width: 10.67; stroke: none;' />
-<text x='632.23' y='226.01' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='68.99px' lengthAdjust='spacingAndGlyphs'>Outcome</text>
+<text x='632.23' y='226.01' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='69.95px' lengthAdjust='spacingAndGlyphs'>Evidence</text>
 <rect x='568.52' y='233.26' width='28.35' height='28.35' style='stroke-width: 10.67; stroke: none;' />
 <line x1='571.36' y1='247.43' x2='594.04' y2='247.43' style='stroke-width: 2.35; stroke: #1B9E77; stroke-linecap: butt;' />
 <circle cx='582.70' cy='247.43' r='2.49' style='stroke-width: 0.71; stroke: #1B9E77; fill: #1B9E77;' />
@@ -107,6 +107,6 @@
 <text x='602.35' y='253.28' style='font-size: 17.00px; font-family: sans;' textLength='83.17px' lengthAdjust='spacingAndGlyphs'>Conclusive</text>
 <text x='602.35' y='281.63' style='font-size: 17.00px; font-family: sans;' textLength='93.57px' lengthAdjust='spacingAndGlyphs'>Inconclusive</text>
 <text x='602.35' y='309.97' style='font-size: 17.00px; font-family: sans;' textLength='81.27px' lengthAdjust='spacingAndGlyphs'>Misleading</text>
-<text x='404.57' y='11.70' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='624.63px' lengthAdjust='spacingAndGlyphs'>analysis-4_figure-2_cumulative-decision-probabilities-by-look-design-prior-under-h-</text>
+<text x='404.57' y='11.70' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='630.31px' lengthAdjust='spacingAndGlyphs'>analysis-4_figure-2_cumulative-evidence-probabilities-by-look-design-prior-under-h-</text>
 </g>
 </svg>

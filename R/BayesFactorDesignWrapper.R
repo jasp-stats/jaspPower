@@ -21,21 +21,21 @@
 #'
 #' Bayes Factor design allows you to design fixed sample size experiments for conclusive evidence.
 #'
-#' @param analysisPriorDirection, Direction of the analysis prior under H₁. One-sided directions truncate the analysis prior to values below (less) or above (greater) the null value and renormalize it; the prior parameters describe the distribution before truncation.
-#' @param analysisPriorDistribution, Prior distribution under H₁ used to compute the Bayes factor from the data.
+#' @param analysisPriorDirection, For a one-sided alternative, H₁ uses values below (less) or above (greater) the null value. With a directional null, H₀ uses the opposite side. Distribution parameters refer to the prior before truncation.
+#' @param analysisPriorDistribution, Analysis prior used to compute the Bayes factor. With a directional null, the same distribution supplies the priors for both hypotheses before truncation.
 #' @param analysisPriorDistributionFigure, Plot the analysis prior used to compute the Bayes factor from the data.
 #'    Defaults to \code{TRUE}.
-#' @param analysisPriorFailures, Failure parameter of the beta analysis prior under H₁.
-#' @param analysisPriorLocation, Point location of the H₁ analysis prior. For a one-sided direction, it must lie strictly on the H₁ side of the null value.
+#' @param analysisPriorFailures, Failure parameter of the beta analysis prior before truncation.
+#' @param analysisPriorLocation, Point location of the H₁ analysis prior.
 #' @param analysisPriorMean, Mean of the normal H₁ analysis prior.
 #' @param analysisPriorMode, Mode of the non-local moment prior under H₁.
-#' @param analysisPriorScale, Scale of the normal H₁ analysis prior.
+#' @param analysisPriorScale, Scale of the normal analysis prior before truncation.
 #' @param analysisPriorSpread, Spread parameter of the non-local moment prior under H₁.
-#' @param analysisPriorSuccesses, Success parameter of the beta analysis prior under H₁.
+#' @param analysisPriorSuccesses, Success parameter of the beta analysis prior before truncation.
 #' @param binomialDesignNullPriorDistribution, Design prior under H₀ used to evaluate binomial study outcomes when the null hypothesis is true.
 #' @param binomialDesignPriorDistribution, Design prior under H₁ used to evaluate binomial study outcomes when the alternative hypothesis is true.
 #' @param calculationTarget, Choose whether to find the sample size needed for a target probability of conclusive evidence, or to evaluate that probability at a selected sample size.
-#' @param colorPalette, Choose the color palette used for evidence outcomes and design priors in plots.
+#' @param colorPalette, Choose the color palette used for evidence categories and design priors in plots.
 #' @param combineDesignAnalysisPriorFigures, Display design and analysis prior distributions in the same figure for comparison.
 #'    Defaults to \code{FALSE}.
 #' @param combineH1H0Figures, Display curves for the H₁ and H₀ design priors in one figure instead of separate figures.
@@ -43,11 +43,11 @@
 #' @param conclusiveEvidenceThresholdH0, Bayes factor threshold that defines conclusive evidence for H₀.
 #' @param conclusiveEvidenceThresholdH1, Bayes factor threshold that defines conclusive evidence for H₁.
 #' @param curvePoints, Number of points used to draw probability and prior curves.
-#' @param decisionProbabilities, Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
+#' @param evidenceProbabilities, Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
 #'    Defaults to \code{TRUE}.
-#' @param decisionProbabilitiesByEffectSize, Plot how conclusive, misleading, and inconclusive evidence probabilities change across design-prior effect sizes.
+#' @param evidenceProbabilitiesByEffectSize, Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.
 #'    Defaults to \code{FALSE}.
-#' @param decisionProbabilitiesBySampleSize, Plot how conclusive, misleading, and inconclusive evidence probabilities change as the fixed sample size increases.
+#' @param evidenceProbabilitiesBySampleSize, Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.
 #'    Defaults to \code{FALSE}.
 #' @param designNullPriorDistribution, Design prior under H₀ used to evaluate study outcomes when the null hypothesis is true.
 #' @param designNullPriorFailures, Failure parameter of the beta H₀ design prior.
@@ -67,7 +67,7 @@
 #' @param designPriorSuccesses, Success parameter of the beta H₁ design prior.
 #' @param designPriorUpperTruncation, Upper truncation point for the beta H₁ design prior.
 #' @param designProportion, Point proportion assumed under the H₁ design prior.
-#' @param designSampleSizeBasis, Controls whether output is evaluated at the sample size required for each design hypothesis, for both design hypotheses, or for one selected design hypothesis.
+#' @param sampleSizeBasis, Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.
 #' @param designSpecification, Show the analysis and design priors used for computing and evaluating the Bayes factor design.
 #'    Defaults to \code{TRUE}.
 #' @param designSummary, Show the main fixed-design result: the required sample size or the achieved probability of conclusive evidence.
@@ -86,7 +86,7 @@
 #'    Defaults to \code{TRUE}.
 #' @param maximumSampleSize, Largest sample size considered when searching for the target probability of conclusive evidence.
 #' @param minimumSampleSize, Smallest sample size considered when searching for the target probability of conclusive evidence.
-#' @param nullPriorDistribution, Prior specification for H₀ used to compute the Bayes factor from the observed data. A point null fixes the parameter at the null value. A directional null places the opposite half of the analysis prior on H₀ (available for one-sided normal priors in sequential z-test designs and for the proportion test).
+#' @param nullPriorDistribution, Point fixes the parameter at the null value. Normal is available for a one-sided sequential z-test with a normal analysis prior. Beta is available for the fixed one-sample proportion test. Choosing Normal or Beta splits the shared distribution at the null value and renormalizes each side.
 #' @param nullProportion, Proportion specified by the null hypothesis for the binomial test.
 #' @param nullValue, Parameter value specified by the null hypothesis.
 #' @param observedCohensD, Observed standardized mean difference used to compute the observed Bayes factor.
@@ -162,9 +162,9 @@ BayesFactorDesign <- function(
           conclusiveEvidenceThresholdH0 = 10,
           conclusiveEvidenceThresholdH1 = 10,
           curvePoints = 100,
-          decisionProbabilities = TRUE,
-          decisionProbabilitiesByEffectSize = FALSE,
-          decisionProbabilitiesBySampleSize = FALSE,
+          evidenceProbabilities = TRUE,
+          evidenceProbabilitiesByEffectSize = FALSE,
+          evidenceProbabilitiesBySampleSize = FALSE,
           designNullPriorDistribution = "point",
           designNullPriorFailures = 1,
           designNullPriorLowerTruncation = 0,
@@ -182,7 +182,7 @@ BayesFactorDesign <- function(
           designPriorSuccesses = 1,
           designPriorUpperTruncation = 1,
           designProportion = 0.6,
-          designSampleSizeBasis = "eachDesignHypothesis",
+          sampleSizeBasis = "eachHypothesis",
           designSpecification = TRUE,
           designSummary = TRUE,
           explanatoryText = TRUE,
@@ -253,7 +253,7 @@ BayesFactorDesign <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("analysisPriorDirection", "analysisPriorDistribution", "binomialDesignNullPriorDistribution", "binomialDesignPriorDistribution", "calculationTarget", "colorPalette", "designNullPriorDistribution", "designPriorDistribution", "designSampleSizeBasis", "legendPosition", "nullPriorDistribution", "observedDependentVariable", "observedGroupingVariable", "observedProportionVariable", "observedVariable", "observedVariablePairs", "statisticalTest", "tSearchRangeMode", "zTestScale")
+   optionsWithFormula <- c("analysisPriorDirection", "analysisPriorDistribution", "binomialDesignNullPriorDistribution", "binomialDesignPriorDistribution", "calculationTarget", "colorPalette", "designNullPriorDistribution", "designPriorDistribution", "sampleSizeBasis", "legendPosition", "nullPriorDistribution", "observedDependentVariable", "observedGroupingVariable", "observedProportionVariable", "observedVariable", "observedVariablePairs", "statisticalTest", "tSearchRangeMode", "zTestScale")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

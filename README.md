@@ -16,7 +16,7 @@
 
 **JASP Power module** is an add-on module for JASP that provides tools for planning studies under classical and Bayesian evidence criteria. The module supports fixed-sample classical power analysis, classical group-sequential design (GSD), fixed-sample Bayes factor design analysis, and sequential Bayes factor design analysis. It can be used to calculate required sample sizes, achieved power or evidence probabilities, detectable effect sizes, interim stopping boundaries, and expected sample sizes under planned designs.
 
-The module includes classical power analyses for common t-tests, z-tests, proportion tests, and variance-ratio tests. It also provides group-sequential designs with efficacy and futility boundaries, multiple endpoint scales, and look-by-look operating characteristics. The Bayesian analyses support Bayes factor planning for fixed and sequential designs, including analysis and design priors, evidence thresholds, probabilities of conclusive or misleading evidence, prior and decision-probability plots, and optional generated reports.
+The module includes classical power analyses for common t-tests, z-tests, proportion tests, and variance-ratio tests. It also provides group-sequential designs with efficacy and futility boundaries, multiple endpoint scales, and look-by-look operating characteristics. The Bayesian analyses support Bayes factor planning for fixed and sequential designs, including analysis and design priors, evidence thresholds, probabilities of conclusive or misleading evidence, prior and evidence-probability plots, and optional generated reports.
 
 ## R Packages
 
