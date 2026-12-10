@@ -24,7 +24,7 @@ Group
 {
 	title: qsTr("Settings")
 
-	property string colorPaletteInfo: qsTr("Choose the color palette used for evidence outcomes and design priors in plots.")
+	property string colorPaletteInfo: qsTr("Choose the color palette used for evidence categories and design priors in plots.")
 
 	DropDown
 	{

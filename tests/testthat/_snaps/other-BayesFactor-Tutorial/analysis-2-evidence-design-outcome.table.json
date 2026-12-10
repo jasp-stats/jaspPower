@@ -2,9 +2,9 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "alternative": 0.8003005315859942,
-      "null": 0.0014174868137042224,
-      "undecided": 0.19828198160030155,
+      "alternative": 0.989639631035983,
+      "null": 1.164370776652249e-05,
+      "undecided": 0.010348725256250519,
       "under": "Under H₁"
     },
     {
@@ -20,7 +20,7 @@
       "myOrder": 0,
       "rows": null,
       "symbol": "<em>Note.<\/em>",
-      "text": "Probabilities are evaluated at the fixed-design sample size required for each design prior: under H₁, N = 136; under H₀, N = 286."
+      "text": "Probabilities are evaluated at the selected fixed-design sample size: N = 286. Rows use the corresponding design prior under H₁ or H₀."
     }
   ],
   "name": "evidenceDesignOutcome",
@@ -35,26 +35,23 @@
       {
         "format": "sf:4;dp:3",
         "name": "null",
-        "overTitle": "Bayes Factor Decision",
         "title": "Evidence for H₀",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "undecided",
-        "overTitle": "Bayes Factor Decision",
         "title": "Inconclusive",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "alternative",
-        "overTitle": "Bayes Factor Decision",
         "title": "Evidence for H₁",
         "type": "number"
       }
     ]
   },
   "status": "complete",
-  "title": "Bayes Factor Decision Probabilities"
+  "title": "Bayes Factor Evidence Probabilities"
 }

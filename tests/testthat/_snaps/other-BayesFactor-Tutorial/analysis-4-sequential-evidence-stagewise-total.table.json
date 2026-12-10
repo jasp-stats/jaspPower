@@ -3,113 +3,103 @@
   "data": [
     {
       "h0Alternative": 0.005522541463694675,
-      "h0N": 40,
       "h0Null": 0.4352786151055481,
       "h0Undecided": 0.5591988434307572,
       "h1Alternative": 0.259819283783809,
-      "h1N": 40,
       "h1Null": 0.019684107458788288,
       "h1Undecided": 0.7204966087574028,
-      "look": 1
+      "look": 1,
+      "n": 40
     },
     {
       "h0Alternative": 0.008151240988255527,
-      "h0N": 50,
       "h0Null": 0.539604705646636,
       "h0Undecided": 0.45224405336510853,
       "h1Alternative": 0.3665369432500882,
-      "h1N": 50,
       "h1Null": 0.02574427533042055,
       "h1Undecided": 0.6077187814194912,
-      "look": 2
+      "look": 2,
+      "n": 50
     },
     {
       "h0Alternative": 0.010155737478898523,
-      "h0N": 60,
       "h0Null": 0.6109311590618851,
       "h0Undecided": 0.37891310345921636,
       "h1Alternative": 0.4569465824098301,
-      "h1N": 60,
       "h1Null": 0.02917352672502529,
       "h1Undecided": 0.5138798908651446,
-      "look": 3
+      "look": 3,
+      "n": 60
     },
     {
       "h0Alternative": 0.011803201748974809,
-      "h0N": 70,
       "h0Null": 0.6642410195417371,
       "h0Undecided": 0.32395577870928816,
       "h1Alternative": 0.5360799482903938,
-      "h1N": 70,
       "h1Null": 0.03124746632557275,
       "h1Undecided": 0.4326725853840334,
-      "look": 4
+      "look": 4,
+      "n": 70
     },
     {
       "h0Alternative": 0.01317868455640497,
-      "h0N": 80,
       "h0Null": 0.7058860497710322,
       "h0Undecided": 0.2809352656725629,
       "h1Alternative": 0.6054213420309832,
-      "h1N": 80,
       "h1Null": 0.032533279745651546,
       "h1Undecided": 0.36204537822336524,
-      "look": 5
+      "look": 5,
+      "n": 80
     },
     {
-      "h0Alternative": 0.014376085370748541,
-      "h0N": 90,
-      "h0Null": 0.7392068656283678,
-      "h0Undecided": 0.24641704900088368,
+      "h0Alternative": 0.014376085370748538,
+      "h0Null": 0.7392068656283677,
+      "h0Undecided": 0.2464170490008838,
       "h1Alternative": 0.6652785653733019,
-      "h1N": 90,
       "h1Null": 0.03335852376164391,
       "h1Undecided": 0.30136291086505423,
-      "look": 6
+      "look": 6,
+      "n": 90
     },
     {
-      "h0Alternative": 0.015433646405959227,
-      "h0N": 100,
+      "h0Alternative": 0.015433646405959229,
       "h0Null": 0.7664355960252444,
       "h0Undecided": 0.2181307575687964,
       "h1Alternative": 0.7168681152423283,
-      "h1N": 100,
       "h1Null": 0.033896194839893874,
       "h1Undecided": 0.24923568991777784,
-      "look": 7
+      "look": 7,
+      "n": 100
     },
     {
       "h0Alternative": 0.016314637018843562,
-      "h0N": 110,
       "h0Null": 0.7890701569692218,
       "h0Undecided": 0.1946152060119346,
       "h1Alternative": 0.7612752756496957,
-      "h1N": 110,
       "h1Null": 0.03421420602944383,
       "h1Undecided": 0.2045105183208605,
-      "look": 8
+      "look": 8,
+      "n": 110
     },
     {
       "h0Alternative": 0.01702164438070695,
-      "h0N": 120,
       "h0Null": 0.8082451773991797,
       "h0Undecided": 0.17473317822011336,
       "h1Alternative": 0.7984996384975572,
-      "h1N": 120,
       "h1Null": 0.034382196283310816,
       "h1Undecided": 0.16711816521913195,
-      "look": 9
+      "look": 9,
+      "n": 120
     },
     {
-      "h0Alternative": "",
-      "h0N": "",
-      "h0Null": "",
-      "h0Undecided": "",
+      "h0Alternative": 0.017623074957638558,
+      "h0Null": 0.8244377904047397,
+      "h0Undecided": 0.15793913463762166,
       "h1Alternative": 0.8296326853818157,
-      "h1N": 130,
       "h1Null": 0.034530304942859906,
       "h1Undecided": 0.13583700967532442,
-      "look": 10
+      "look": 10,
+      "n": 130
     }
   ],
   "footnotes": [],
@@ -123,8 +113,7 @@
         "type": "integer"
       },
       {
-        "name": "h1N",
-        "overTitle": "Design Prior: Under H₁",
+        "name": "n",
         "title": "N",
         "type": "integer"
       },
@@ -150,12 +139,6 @@
         "type": "number"
       },
       {
-        "name": "h0N",
-        "overTitle": "Design Prior: Under H₀",
-        "title": "N",
-        "type": "integer"
-      },
-      {
         "format": "sf:4;dp:3",
         "name": "h0Alternative",
         "overTitle": "Design Prior: Under H₀",
@@ -179,5 +162,5 @@
     ]
   },
   "status": "complete",
-  "title": "Cumulative Decision Probabilities by Look"
+  "title": "Cumulative Evidence Probabilities by Look"
 }

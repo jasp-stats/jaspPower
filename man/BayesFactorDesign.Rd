@@ -26,9 +26,6 @@ BayesFactorDesign(
   conclusiveEvidenceThresholdH0 = 10,
   conclusiveEvidenceThresholdH1 = 10,
   curvePoints = 100,
-  decisionProbabilities = TRUE,
-  decisionProbabilitiesByEffectSize = FALSE,
-  decisionProbabilitiesBySampleSize = FALSE,
   designNullPriorDistribution = "point",
   designNullPriorFailures = 1,
   designNullPriorLowerTruncation = 0,
@@ -46,9 +43,11 @@ BayesFactorDesign(
   designPriorSuccesses = 1,
   designPriorUpperTruncation = 1,
   designProportion = 0.6,
-  designSampleSizeBasis = "eachDesignHypothesis",
   designSpecification = TRUE,
   designSummary = TRUE,
+  evidenceProbabilities = TRUE,
+  evidenceProbabilitiesByEffectSize = FALSE,
+  evidenceProbabilitiesBySampleSize = FALSE,
   explanatoryText = TRUE,
   generateRCode = FALSE,
   generateReport = FALSE,
@@ -92,6 +91,7 @@ BayesFactorDesign(
   probabilityOfConclusiveEvidenceUnderH1 = 0.8,
   sampleSize = 100,
   sampleSizeAllocationRatio = 1,
+  sampleSizeBasis = "eachHypothesis",
   statisticalTest = "independentSamplesTTest",
   tPriorDegreesOfFreedom = 1,
   tPriorLocation = 0,
@@ -100,30 +100,31 @@ BayesFactorDesign(
   tSearchRangeMode = "adaptive",
   tSearchRangeUpper = 5,
   unitInformationSd = 1,
-  zTestScale = "standardized"
+  zTestScale = "standardized",
+  ...
 )
 }
 \arguments{
-\item{analysisPriorDirection, }{Direction of the analysis prior under H₁. One-sided directions truncate the analysis prior to values below (less) or above (greater) the null value and renormalize it; the prior parameters describe the distribution before truncation.}
+\item{analysisPriorDirection, }{For a one-sided alternative, H₁ uses values below (less) or above (greater) the null value. With a directional null, H₀ uses the opposite side. Distribution parameters refer to the prior before truncation.}
 
-\item{analysisPriorDistribution, }{Prior distribution under H₁ used to compute the Bayes factor from the data.}
+\item{analysisPriorDistribution, }{Analysis prior used to compute the Bayes factor. With a directional null, the same distribution supplies the priors for both hypotheses before truncation.}
 
 \item{analysisPriorDistributionFigure, }{Plot the analysis prior used to compute the Bayes factor from the data.
 Defaults to \code{TRUE}.}
 
-\item{analysisPriorFailures, }{Failure parameter of the beta analysis prior under H₁.}
+\item{analysisPriorFailures, }{Failure parameter of the beta analysis prior before truncation.}
 
-\item{analysisPriorLocation, }{Point location of the H₁ analysis prior. For a one-sided direction, it must lie strictly on the H₁ side of the null value.}
+\item{analysisPriorLocation, }{Point location of the H₁ analysis prior.}
 
 \item{analysisPriorMean, }{Mean of the normal H₁ analysis prior.}
 
 \item{analysisPriorMode, }{Mode of the non-local moment prior under H₁.}
 
-\item{analysisPriorScale, }{Scale of the normal H₁ analysis prior.}
+\item{analysisPriorScale, }{Scale of the normal analysis prior before truncation.}
 
 \item{analysisPriorSpread, }{Spread parameter of the non-local moment prior under H₁.}
 
-\item{analysisPriorSuccesses, }{Success parameter of the beta analysis prior under H₁.}
+\item{analysisPriorSuccesses, }{Success parameter of the beta analysis prior before truncation.}
 
 \item{binomialDesignNullPriorDistribution, }{Design prior under H₀ used to evaluate binomial study outcomes when the null hypothesis is true.}
 
@@ -131,7 +132,7 @@ Defaults to \code{TRUE}.}
 
 \item{calculationTarget, }{Choose whether to find the sample size needed for a target probability of conclusive evidence, or to evaluate that probability at a selected sample size.}
 
-\item{colorPalette, }{Choose the color palette used for evidence outcomes and design priors in plots.}
+\item{colorPalette, }{Choose the color palette used for evidence categories and design priors in plots.}
 
 \item{combineDesignAnalysisPriorFigures, }{Display design and analysis prior distributions in the same figure for comparison.
 Defaults to \code{FALSE}.}
@@ -144,15 +145,6 @@ Defaults to \code{FALSE}.}
 \item{conclusiveEvidenceThresholdH1, }{Bayes factor threshold that defines conclusive evidence for H₁.}
 
 \item{curvePoints, }{Number of points used to draw probability and prior curves.}
-
-\item{decisionProbabilities, }{Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
-Defaults to \code{TRUE}.}
-
-\item{decisionProbabilitiesByEffectSize, }{Plot how conclusive, misleading, and inconclusive evidence probabilities change across design-prior effect sizes.
-Defaults to \code{FALSE}.}
-
-\item{decisionProbabilitiesBySampleSize, }{Plot how conclusive, misleading, and inconclusive evidence probabilities change as the fixed sample size increases.
-Defaults to \code{FALSE}.}
 
 \item{designNullPriorDistribution, }{Design prior under H₀ used to evaluate study outcomes when the null hypothesis is true.}
 
@@ -189,13 +181,20 @@ Defaults to \code{TRUE}.}
 
 \item{designProportion, }{Point proportion assumed under the H₁ design prior.}
 
-\item{designSampleSizeBasis, }{Controls whether output is evaluated at the sample size required for each design hypothesis, for both design hypotheses, or for one selected design hypothesis.}
-
 \item{designSpecification, }{Show the analysis and design priors used for computing and evaluating the Bayes factor design.
 Defaults to \code{TRUE}.}
 
 \item{designSummary, }{Show the main fixed-design result: the required sample size or the achieved probability of conclusive evidence.
 Defaults to \code{TRUE}.}
+
+\item{evidenceProbabilities, }{Show probabilities of evidence for H₁, evidence for H₀, and inconclusive evidence under each design prior.
+Defaults to \code{TRUE}.}
+
+\item{evidenceProbabilitiesByEffectSize, }{Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.
+Defaults to \code{FALSE}.}
+
+\item{evidenceProbabilitiesBySampleSize, }{Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.
+Defaults to \code{FALSE}.}
 
 \item{explanatoryText, }{Append brief interpretation notes to each displayed Bayesian result.
 Defaults to \code{TRUE}.}
@@ -220,7 +219,7 @@ Defaults to \code{TRUE}.}
 
 \item{minimumSampleSize, }{Smallest sample size considered when searching for the target probability of conclusive evidence.}
 
-\item{nullPriorDistribution, }{Prior specification for H₀ used to compute the Bayes factor from the observed data. A point null fixes the parameter at the null value. A directional null places the opposite half of the analysis prior on H₀ (available for one-sided normal priors in sequential z-test designs and for the proportion test).}
+\item{nullPriorDistribution, }{Point fixes the parameter at the null value. Normal is available for a one-sided sequential z-test with a normal analysis prior. Beta is available for the fixed one-sample proportion test. Choosing Normal or Beta splits the shared distribution at the null value and renormalizes each side.}
 
 \item{nullProportion, }{Proportion specified by the null hypothesis for the binomial test.}
 
@@ -295,6 +294,8 @@ Defaults to \code{TRUE}.}
 
 \item{sampleSizeAllocationRatio, }{Ratio of the sample size in group 2 to the sample size in group 1.}
 
+\item{sampleSizeBasis, }{Select whether to evaluate each hypothesis at its own required sample size or use a common sample size based on both hypotheses or one selected hypothesis.}
+
 \item{statisticalTest, }{Select the statistical test for which the Bayes factor design is planned.}
 
 \item{tPriorDegreesOfFreedom, }{Degrees of freedom of the Student-t analysis prior under H₁.}
@@ -312,6 +313,9 @@ Defaults to \code{TRUE}.}
 \item{unitInformationSd, }{Standard deviation of the estimator at one unit of information for the general z-test approximation.}
 
 \item{zTestScale, }{Scale of the effect, the analysis priors and the design priors. Standardized: the standardized mean difference (Cohen's d), like the t-tests, with the standard deviation treated as known. Raw: the mean (difference) in the units of the outcome, with the known standard deviation specified below.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Bayes Factor design allows you to design fixed sample size experiments for conclusive evidence.

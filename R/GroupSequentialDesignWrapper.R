@@ -75,6 +75,8 @@
 #' @param timingMode, Controls the relative timing of interim analyses on the planned information scale; this is information time, not calendar time.
 #' @param upperBoundary, Efficacy boundary family. For one-sided and symmetric designs, O'Brien-Fleming and Pocock are boundary types; for asymmetric designs they are Lan-DeMets spending functions.
 #' @param upperBoundaryParameter, Parameter for the selected upper boundary.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 GroupSequentialDesign <- function(
           data = NULL,
           version = "1",
@@ -127,9 +129,15 @@ GroupSequentialDesign <- function(
           timing = "0.33, 0.67, 1",
           timingMode = "even",
           upperBoundary = "obrienFleming",
-          upperBoundaryParameter = 0.25) {
+          upperBoundaryParameter = 0.25,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to GroupSequentialDesign must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("GroupSequentialDesign has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

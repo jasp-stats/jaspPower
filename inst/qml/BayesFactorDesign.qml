@@ -180,8 +180,8 @@ Form
 
 			CheckBox
 			{
-				name: "decisionProbabilities"
-				label: qsTr("Decision probabilities")
+				name: "evidenceProbabilities"
+				label: qsTr("Evidence probabilities")
 				info:  qsTr("Show probabilities of evidence for H\u2081, evidence for H\u2080, and inconclusive evidence under each design prior.")
 				checked: true
 			}
@@ -203,23 +203,23 @@ Form
 
 		Group
 		{
-			title: qsTr("Decision Probability")
+			title: qsTr("Evidence Probabilities")
 
 			CheckBox
 			{
-				label:  qsTr("Decision probabilities by effect size")
-				info:   qsTr("Plot how conclusive, misleading, and inconclusive evidence probabilities change across design-prior effect sizes.")
-				id:     decisionProbabilitiesByEffectSize
-				name:   "decisionProbabilitiesByEffectSize"
+				label:  test.currentValue === "oneSampleProportion" ? qsTr("Evidence probabilities by proportion") : qsTr("Evidence probabilities by effect size")
+				info:   qsTr("Plot how the probabilities of conclusive and misleading evidence change across design-prior effect sizes.")
+				id:     evidenceProbabilitiesByEffectSize
+				name:   "evidenceProbabilitiesByEffectSize"
 				checked: false
 			}
 
 			CheckBox
 			{
-				label: qsTr("Decision probabilities by sample size")
-				info:  qsTr("Plot how conclusive, misleading, and inconclusive evidence probabilities change as the fixed sample size increases.")
-				id:    decisionProbabilitiesBySampleSize
-				name:  "decisionProbabilitiesBySampleSize"
+				label: qsTr("Evidence probabilities by sample size")
+				info:  qsTr("Plot how the probabilities of conclusive and misleading evidence change as the fixed sample size increases.")
+				id:    evidenceProbabilitiesBySampleSize
+				name:  "evidenceProbabilitiesBySampleSize"
 				checked: false
 
 				CheckBox

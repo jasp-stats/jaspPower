@@ -3,14 +3,14 @@
   "data": [
     {
       "actualProbability": 0.7168681152423283,
-      "decisionRule": "BF₁₀ ≥ 6",
       "designPrior": "Under H₁",
+      "evidenceThreshold": "BF₁₀ ≥ 6",
       "maximumN": 100
     },
     {
       "actualProbability": 0.7664355960252444,
-      "decisionRule": "BF₀₁ ≥ 6",
       "designPrior": "Under H₀",
+      "evidenceThreshold": "BF₀₁ ≥ 6",
       "maximumN": 100
     }
   ],
@@ -25,9 +25,9 @@
         "type": "string"
       },
       {
-        "name": "decisionRule",
+        "name": "evidenceThreshold",
         "overTitle": "User Defined",
-        "title": "Decision Rule",
+        "title": "Evidence Threshold",
         "type": "string"
       },
       {

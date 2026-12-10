@@ -102,15 +102,14 @@ test_that("Fixed z-test sample size uses one-sided normal-moment analysis priors
   ))
 })
 
-test_that("One-sided point analysis priors must lie on the H1 side", {
+test_that("Fixed point alternatives ignore a saved direction and use the exact location", {
   results <- do.call(.bfRun, c(list("BayesFactorDesign", 1), .bfFixedZOptions, list(
     analysisPriorDistribution = "point", analysisPriorLocation = 0.5, analysisPriorDirection = "less"
   )))
 
-  expect_identical(
-    results[["evidenceResults"]][["error"]][["errorMessage"]],
-    "Unable to compute Bayes factor design: A one-sided point analysis prior must lie strictly on the H₁ side of the null value."
-  )
+  expect_equal(results[["evidenceDesignOutcome"]][["data"]][[1]][["alternative"]], bfpwr::pbf01(
+    k = 1/6, n = 50, usd = 1, null = 0, pm = 0.5, psd = 0, dpm = 0.5, dpsd = 0
+  ), tolerance = 1e-8)
 })
 
 test_that("Fixed t-test design does not shift the prior location twice for a nonzero null value", {
@@ -160,7 +159,7 @@ test_that("Sequential z-test design uses one-sided normal analysis priors with a
 test_that("Sequential directional z-test reflects 'less' designs around the null value", {
   results <- do.call(.bfRun, c(list("BayesFactorSequentialDesign", 3), .bfSequentialZOptions, list(
     nullValue = 0.2, analysisPriorDistribution = "normal", analysisPriorMean = 0.2, analysisPriorScale = 0.707,
-    analysisPriorDirection = "less", nullPriorDistribution = "directional", designPriorMean = -0.3, designNullPriorMean = 0.2
+    analysisPriorDirection = "less", nullPriorDistribution = "normal", designPriorMean = -0.3, designNullPriorMean = 0.2
   )))
 
   n <- c(20, 40, 60)
@@ -169,14 +168,27 @@ test_that("Sequential directional z-test reflects 'less' designs around the null
 
   outcome <- results[["sequentialEvidenceDesignOutcome"]][["data"]]
   expect_equal(outcome[[1]][["alternative"]], utils::tail(expected[["cumpH1"]], 1), tolerance = 1e-6)
-  expect_match(results[["sequentialEvidencePriors"]][["data"]][[2]][["analysisPrior"]], "^Directional\\(")
+  expect_identical(results[["sequentialEvidencePriors"]][["data"]][[2]][["analysisPrior"]],
+                   "Normal(mean = 0.2, sd = 0.707, \u03B8 \u2265 0.2)")
+})
+
+test_that("a directional binomial null displays its shared beta parameters and restriction", {
+  results <- .bfRun("BayesFactorDesign", 1, statisticalTest = "oneSampleProportion",
+                    analysisPriorDistribution = "beta", nullPriorDistribution = "beta",
+                    nullProportion = 0.4, analysisPriorSuccesses = 2, analysisPriorFailures = 3,
+                    sampleSize = 50, binomialDesignPriorDistribution = "point", designProportion = 0.7,
+                    conclusiveEvidenceThresholdH1 = 6)
+  expect_identical(results[["evidencePriors"]][["data"]][[2]][["analysisPrior"]],
+                   "Beta(a = 2, b = 3, p \u2264 0.4)")
+  expected <- bfpwr::pbinbf01(k = 1/6, n = 50, p0 = 0.4, type = "direction", a = 2, b = 3, dp = 0.7)
+  expect_equal(results[["evidenceDesignOutcome"]][["data"]][[1]][["alternative"]], expected)
 })
 
 test_that("Sequential maximum sample-size search supports one-sided normal-moment priors", {
   results <- do.call(.bfRun, c(list("BayesFactorSequentialDesign", 3), .bfSequentialZOptions, list(
     calculationTarget = "sampleSize", lookScheduleType = "even", numberOfLooks = 3, firstInformationFraction = 0.25,
     analysisPriorDistribution = "normalMomentMode", analysisPriorMode = 0.5, analysisPriorDirection = "greater",
-    nullPriorDistribution = "point", sampleSizeSearchStrategy = "adaptive", designSampleSizeBasis = "eachDesignHypothesis",
+    nullPriorDistribution = "point", sampleSizeSearchStrategy = "adaptive", sampleSizeBasis = "eachHypothesis",
     lowerSearchBoundForMaximumSampleSize = 10, upperSearchBoundForMaximumSampleSize = 2000
   )))
 
@@ -269,7 +281,7 @@ test_that("Observed Bayes factors are computed on the log scale for very strong 
 
   observed <- results[["evidenceObservedAnalysis"]][["collection"]][["evidenceObservedAnalysis_result"]]
   expect_identical(observed[["status"]], "complete")
-  expect_identical(observed[["data"]][[1]][["decision"]], "BF supports H₁")
+  expect_identical(observed[["data"]][[1]][["evidence"]], "BF supports H₁")
 })
 
 test_that("Binomial dataset input counts a success value that does not occur as zero successes", {
@@ -296,7 +308,7 @@ test_that("One-sided normal-moment priors are described by their single mode", {
 test_that("Sequential directional 'less' designs report the stopping boundaries on the original z scale", {
   results <- do.call(.bfRun, c(list("BayesFactorSequentialDesign", 3), .bfSequentialZOptions, list(
     analysisPriorDistribution = "normal", analysisPriorMean = 0, analysisPriorScale = 1, analysisPriorDirection = "less",
-    nullPriorDistribution = "directional", designPriorMean = -0.3, stoppingBoundariesTable = TRUE
+    nullPriorDistribution = "normal", designPriorMean = -0.3, stoppingBoundariesTable = TRUE
   )))
 
   boundaries <- results[["sequentialEvidenceBoundaries"]][["data"]][[1]]
@@ -309,6 +321,36 @@ test_that("Sequential directional 'less' designs report the stopping boundaries 
   z  <- boundaries[["h1Lower"]]
   se <- 1 / sqrt(20)
   expect_equal(1 / bfpwr::dirbf01(estimate = -z * se, se = se, null = 0, pm = 0, psd = 1), 6, tolerance = 1e-4)
+})
+
+test_that("the binomial sample-size plot uses the current axis setting", {
+  options <- .bfTutorialOptions(1)
+  options$statisticalTest <- "oneSampleProportion"
+  options$curvePoints <- 10
+  for (logAxis in c(TRUE, FALSE)) {
+    options$logSampleSizeAxis <- logAxis
+    settings <- .bfdPrepareSettings(options)
+    plot <- .bfdBuildSampleSizePlot(settings, result = NULL, under = "h1")
+    scale <- plot$scales$get_scales("x")
+    expect_identical(scale$get_transformation()$name, if (logAxis) "log-10" else "identity")
+  }
+})
+
+test_that("upper boundaries come first in the interactive legend for either direction", {
+  settings <- list(n1Seq = c(20, 40), isIndependentSamples = FALSE, isZTest = TRUE,
+                   legendPosition = "right", colorPalette = "colorblind")
+  for (direction in c("greater", "less")) {
+    settings$alternative <- direction
+    settings$isDirectionalZTest <- TRUE
+    design <- list(zk1 = c(2, 1.8), zk0 = c(-2, -1.8))
+    data <- .bfsdBoundaryPlotData(settings, design)
+    plot <- .bfsdBuildStoppingBoundariesPlot(settings, NULL, list(data = data))
+    traces <- jaspGraphs::convertGgplotToPlotly(plot, returnJSON = FALSE)$x$data
+    legend <- Filter(function(trace) isTRUE(trace$showlegend), traces)
+    labels <- vapply(legend, function(trace) trace$name, character(1))
+    expected <- if (direction == "greater") c("(H\u2081,Upper)", "(H\u2080,Lower)") else c("(H\u2080,Upper)", "(H\u2081,Lower)")
+    expect_identical(labels, expected)
+  }
 })
 
 test_that("Sequential independent z designs allow small allocation ratios and use the exact ratio", {
@@ -329,7 +371,7 @@ test_that("Sequential designs blank results that depend on an unreached planning
   results <- do.call(.bfRun, c(list("BayesFactorSequentialDesign", 3), .bfSequentialZOptions, list(
     calculationTarget = "sampleSize", lookScheduleType = "even", numberOfLooks = 3, firstInformationFraction = 0.25,
     analysisPriorDistribution = "normal", analysisPriorMean = 0, analysisPriorScale = 1, analysisPriorDirection = "greater",
-    designPriorMean = 1, designSampleSizeBasis = "eachDesignHypothesis", sampleSizeSearchStrategy = "adaptive",
+    designPriorMean = 1, sampleSizeBasis = "eachHypothesis", sampleSizeSearchStrategy = "adaptive",
     lowerSearchBoundForMaximumSampleSize = 10, upperSearchBoundForMaximumSampleSize = 30
   )))
 

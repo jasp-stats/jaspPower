@@ -3,16 +3,16 @@
   "data": [
     {
       "actualProbability": 0.8296326853818157,
-      "decisionRule": "BF₁₀ ≥ 6",
       "designPrior": "Under H₁",
+      "evidenceThreshold": "BF₁₀ ≥ 6",
       "maximumN": 130,
       "targetProbability": 0.8
     },
     {
-      "actualProbability": 0.8082451773991797,
-      "decisionRule": "BF₀₁ ≥ 6",
+      "actualProbability": 0.8244377904047397,
       "designPrior": "Under H₀",
-      "maximumN": 120,
+      "evidenceThreshold": "BF₀₁ ≥ 6",
+      "maximumN": 130,
       "targetProbability": 0.8
     }
   ],
@@ -23,6 +23,13 @@
       "rows": null,
       "symbol": "<em>Note.<\/em>",
       "text": "Due to integer sample-size schedules, Pr(Conclusive Evidence) can exceed the target probability."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Stagewise evidence tables and figures are evaluated through the largest computed maximum sample size."
     },
     {
       "cols": null,
@@ -42,9 +49,9 @@
         "type": "string"
       },
       {
-        "name": "decisionRule",
+        "name": "evidenceThreshold",
         "overTitle": "User Defined",
-        "title": "Decision Rule",
+        "title": "Evidence Threshold",
         "type": "string"
       },
       {

@@ -2,14 +2,14 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "decisionRule": "BF₁₀ ≥ 6",
-      "n": 136,
-      "probability": 0.8003005315859942,
+      "evidenceThreshold": "BF₁₀ ≥ 6",
+      "n": 286,
+      "probability": 0.989639631035983,
       "targetProbability": 0.8,
       "under": "Under H₁"
     },
     {
-      "decisionRule": "BF₀₁ ≥ 6",
+      "evidenceThreshold": "BF₀₁ ≥ 6",
       "n": 286,
       "probability": 0.8002941666248115,
       "targetProbability": 0.8,
@@ -42,9 +42,9 @@
         "type": "string"
       },
       {
-        "name": "decisionRule",
+        "name": "evidenceThreshold",
         "overTitle": "User Defined",
-        "title": "Decision Rule",
+        "title": "Evidence Threshold",
         "type": "string"
       },
       {

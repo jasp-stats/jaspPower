@@ -14,8 +14,12 @@
   )
 }
 
-.bfdAnalysisPriorAlternative <- function(direction) {
-  switch(direction,
+.bfdAnalysisPriorAlternative <- function(settings) {
+  # A point already specifies the entire alternative. No truncation applies.
+  if (identical(settings[["analysisPriorDistribution"]], "point"))
+    return("two.sided")
+
+  switch(settings[["analysisPriorDirection"]],
     twoSided = "two.sided",
     less     = "less",
     greater  = "greater"
@@ -24,8 +28,8 @@
 
 .bfdSampleSizeBasisTarget <- function(basis, under) {
   switch(basis,
-    eachDesignHypothesis = under,
-    bothDesignHypotheses = NULL,
+    eachHypothesis = under,
+    bothHypotheses = NULL,
     alternativeHypothesis = "h1",
     nullHypothesis        = "h0"
   )
@@ -33,8 +37,8 @@
 
 .bfdCommonSampleSizeBasisTarget <- function(basis) {
   switch(basis,
-    eachDesignHypothesis = NULL,
-    bothDesignHypotheses = NULL,
+    eachHypothesis = NULL,
+    bothHypotheses = NULL,
     alternativeHypothesis = "h1",
     nullHypothesis        = "h0"
   )
@@ -118,7 +122,7 @@
     isTRUE(settings[["isZTest"]]) &&
       identical(settings[["analysisPriorDistribution"]], "normal") &&
       settings[["alternative"]] != "two.sided" &&
-      identical(settings[["nullPriorDistribution"]], "directional")
+      identical(settings[["nullPriorDistribution"]], "normal")
   )
 }
 
@@ -139,14 +143,6 @@
 
   if (!settings[["analysisPriorDistribution"]] %in% .bfdZAnalysisPriorDistributions)
     stop(gettextf("The analysis prior '%1$s' is not available for z-tests.", settings[["analysisPriorDistribution"]]))
-
-  if (!identical(settings[["analysisPriorDistribution"]], "point"))
-    return(invisible(TRUE))
-
-  location <- settings[["analysisPriorLocation"]]
-  null     <- settings[["nullValue"]]
-  if ((settings[["alternative"]] == "greater" && location <= null) || (settings[["alternative"]] == "less" && location >= null))
-    stop(gettext("A one-sided point analysis prior must lie strictly on the H\u2081 side of the null value."))
 
   return(invisible(TRUE))
 }

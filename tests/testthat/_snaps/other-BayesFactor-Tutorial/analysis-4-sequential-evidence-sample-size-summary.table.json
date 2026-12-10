@@ -2,8 +2,8 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "decisionRule": "BF₁₀ ≥ 6",
       "designPrior": "Under H₁",
+      "evidenceThreshold": "BF₁₀ ≥ 6",
       "firstN": 40,
       "looks": 10,
       "maximumN": 130,
@@ -11,13 +11,13 @@
       "sdN": 33.46210094144992
     },
     {
-      "decisionRule": "BF₀₁ ≥ 6",
       "designPrior": "Under H₀",
+      "evidenceThreshold": "BF₀₁ ≥ 6",
       "firstN": 40,
-      "looks": 9,
-      "maximumN": 120,
-      "meanN": 66.54410057218547,
-      "sdN": 31.664218115343353
+      "looks": 10,
+      "maximumN": 130,
+      "meanN": 68.29143235438661,
+      "sdN": 34.6965883388222
     }
   ],
   "footnotes": [],
@@ -31,9 +31,9 @@
         "type": "string"
       },
       {
-        "name": "decisionRule",
+        "name": "evidenceThreshold",
         "overTitle": "User Defined",
-        "title": "Decision Rule",
+        "title": "Evidence Threshold",
         "type": "string"
       },
       {

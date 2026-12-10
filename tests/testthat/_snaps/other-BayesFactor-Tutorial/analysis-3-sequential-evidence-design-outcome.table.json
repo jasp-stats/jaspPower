@@ -35,26 +35,23 @@
       {
         "format": "sf:4;dp:3",
         "name": "null",
-        "overTitle": "Bayes Factor Decision",
         "title": "Evidence for H₀",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "undecided",
-        "overTitle": "Bayes Factor Decision",
         "title": "Inconclusive",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "alternative",
-        "overTitle": "Bayes Factor Decision",
         "title": "Evidence for H₁",
         "type": "number"
       }
     ]
   },
   "status": "complete",
-  "title": "Bayes Factor Decision Probabilities"
+  "title": "Bayes Factor Evidence Probabilities"
 }

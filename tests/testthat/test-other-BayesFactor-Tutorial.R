@@ -47,6 +47,11 @@ test_that("BayesFactorDesign (analysis 2) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("BayesFactorDesign", dataset, opts)
 
+  report <- results[["results"]][["evidenceReport"]][["rawtext"]]
+  expect_match(report, "$n = 286$ participants", fixed = TRUE)
+  expect_match(report, "[analysis prior justification]", fixed = TRUE)
+  expect_match(report, "[design prior justification]", fixed = TRUE)
+
   snapshotTableNode <- results[["results"]][["evidenceDesignOutcome"]]
   table <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-evidence-design-outcome")
@@ -105,6 +110,11 @@ test_that("BayesFactorSequentialDesign (analysis 4) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("BayesFactorSequentialDesign", dataset, opts)
 
+  report <- results[["results"]][["sequentialEvidenceReport"]][["rawtext"]]
+  expect_match(report, "$n_{\\max} = 130$ participants", fixed = TRUE)
+  expect_match(report, "$\\Pr(\\mathrm{BF}_{01} \\geq 6 \\mid H_0) = 0.824$", fixed = TRUE)
+  expect_false(grepl("\\cite", report, fixed = TRUE))
+
   snapshotTableNode <- results[["results"]][["sequentialEvidenceDesignOutcome"]]
   table <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-4-sequential-evidence-design-outcome")
@@ -127,11 +137,11 @@ test_that("BayesFactorSequentialDesign (analysis 4) results match", {
 
   plotName <- results[["results"]][["sequentialEvidenceStoppingProbabilitiesUnderH0Plot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "analysis-4_figure-1_cumulative-decision-probabilities-by-look-design-prior-under-h-")
+  jaspTools::expect_equal_plots(testPlot, "analysis-4_figure-1_cumulative-evidence-probabilities-by-look-design-prior-under-h-")
 
   plotName <- results[["results"]][["sequentialEvidenceStoppingProbabilitiesUnderH1Plot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "analysis-4_figure-2_cumulative-decision-probabilities-by-look-design-prior-under-h-")
+  jaspTools::expect_equal_plots(testPlot, "analysis-4_figure-2_cumulative-evidence-probabilities-by-look-design-prior-under-h-")
 
 })
 

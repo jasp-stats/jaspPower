@@ -33,11 +33,19 @@ Section
 	property bool isBinomial: supportsBinomial && testValue === "oneSampleProportion"
 	property bool isContinuousZ: testValue.indexOf("ZTest") !== -1 || testValue === "generalZApproximation"
 	property bool isTTest: testValue.indexOf("TTest") !== -1
-	property bool usesPriorDirection: !isBinomial
+	property bool usesPriorDirection: !isBinomial && !(isContinuousZ && analysisPriorDistribution.currentValue === "point")
 	property bool isOneSided: usesPriorDirection && alternative.currentValue !== "twoSided"
 	property bool offersDirectionalNull: supportsDirectionalNull && isContinuousZ && isOneSided && analysisPriorDistribution.currentValue === "normal"
+	readonly property bool sharesNormalPrior: offersDirectionalNull && nullPriorDistribution.currentValue === "normal"
+	readonly property bool sharesBetaPrior: isBinomial && nullPriorDistribution.currentValue === "beta"
 	// two critical values per look (two-sided prior with spread): only then does exact integration over all regions matter
-	property bool hasTwoCriticalValues: !isBinomial && !isOneSided && !(isContinuousZ && analysisPriorDistribution.currentValue === "point")
+	property bool hasTwoCriticalValues: usesPriorDirection && !isOneSided
+
+	component LinkedField: TextField
+	{
+		isBound: false
+		editable: false
+	}
 
 	Group
 	{
@@ -49,38 +57,69 @@ Section
 		{
 			name: "nullPriorDistribution"
 			id:   nullPriorDistribution
-			info: qsTr("Prior specification for H\u2080 used to compute the Bayes factor from the observed data. A point null fixes the parameter at the null value. A directional null places the opposite half of the analysis prior on H\u2080 (available for one-sided normal priors in sequential z-test designs and for the proportion test).")
+			info: qsTr("Point fixes the parameter at the null value. Normal is available for a one-sided sequential z-test with a normal analysis prior. Beta is available for the fixed one-sample proportion test. Choosing Normal or Beta splits the shared distribution at the null value and renormalizes each side.")
 			indexDefaultValue: 0
 			label: ""
 			enabled: isBinomial || offersDirectionalNull
 			values: isBinomial ?
 			[
-				{ label: qsTr("Point null (p = p₀)"),      value: "point"     },
-				{ label: qsTr("Directional (p ≤ p₀)"), value: "direction" }
+				{ label: qsTr("Point"), value: "point" },
+				{ label: qsTr("Beta"),  value: "beta"  }
 			] :
 			(offersDirectionalNull ?
 			[
-				{ label: qsTr("Point null (θ = θ₀)"), value: "point" },
-				{ label: alternative.currentValue === "less" ? qsTr("Directional (θ ≥ θ₀)") : qsTr("Directional (θ ≤ θ₀)"), value: "directional" }
+				{ label: qsTr("Point"),  value: "point"  },
+				{ label: qsTr("Normal"), value: "normal" }
 			] :
 			[
-				{ label: qsTr("Point null (θ = θ₀)"), value: "point" }
+				{ label: qsTr("Point"), value: "point" }
 			])
 		}
 
-		Text { text: qsTr("Null value:"); visible: !isBinomial }
-		Text { text: "\u03B8\u2080"; visible: !isBinomial }
+		Text { text: qsTr("Direction:"); visible: sharesNormalPrior }
+		Text { text: (alternative.currentValue === "less" ? "θ ≥ " : "θ ≤ ") + nullValue.value; visible: sharesNormalPrior }
+		LinkedField
+		{
+			visible: sharesNormalPrior
+			fieldWidth: alternative.fieldWidth
+			value: alternative.currentValue === "less" ? qsTr("Greater") : qsTr("Less")
+		}
+
+		Text { text: qsTr("Mean:"); visible: sharesNormalPrior }
+		Text { text: "\u03BC"; visible: sharesNormalPrior }
+		LinkedField
+		{
+			visible: sharesNormalPrior
+			fieldWidth: normalMean.fieldWidth
+			value: normalMean.value
+		}
+
+		Text { text: qsTr("Scale:"); visible: sharesNormalPrior }
+		Text { text: "\u03C3"; visible: sharesNormalPrior }
+		LinkedField
+		{
+			visible: sharesNormalPrior
+			fieldWidth: normalScale.fieldWidth
+			value: normalScale.value
+		}
+
+		Text { Layout.columnSpan: 2; text: qsTr("Restriction:"); visible: sharesBetaPrior }
+		Text { text: "p ≤ p₀"; visible: sharesBetaPrior }
+
+		Text { text: sharesNormalPrior ? qsTr("Cutoff:") : qsTr("Location:"); visible: !isBinomial }
+		Text { text: sharesNormalPrior ? "\u03B8\u2080" : "\u03BC"; visible: !isBinomial }
 		DoubleField
 		{
+			id: nullValue
 			name: "nullValue"
-			info: qsTr("Parameter value specified by the null hypothesis.")
+			info: sharesNormalPrior ? qsTr("Value that separates the two directional hypotheses.") : qsTr("Parameter value specified by the null hypothesis.")
 			defaultValue: 0
 			negativeValues: true
 			visible: !isBinomial
 		}
 
-		Text { text: qsTr("Hypothesized proportion"); visible: isBinomial }
-		Text { text: "p\u2080"; visible: isBinomial }
+		Text { text: sharesBetaPrior ? qsTr("Hypothesized proportion") : qsTr("Location:"); visible: isBinomial }
+		Text { text: sharesBetaPrior ? "p\u2080" : "\u03BC"; visible: isBinomial }
 		DoubleField
 		{
 			name: "nullProportion"
@@ -95,7 +134,7 @@ Section
 
 	Group
 	{
-		title: qsTr("Prior Under H\u2081")
+		title: sharesBetaPrior ? qsTr("Shared Prior") : qsTr("Prior Under H\u2081")
 		columns: 3
 
 		Text { Layout.columnSpan: 2; text: qsTr("Distribution:") }
@@ -103,12 +142,12 @@ Section
 		{
 			name: "analysisPriorDistribution"
 			id:   analysisPriorDistribution
-			info: qsTr("Prior distribution under H\u2081 used to compute the Bayes factor from the data.")
+			info: qsTr("Analysis prior used to compute the Bayes factor. With a directional null, the same distribution supplies the priors for both hypotheses before truncation.")
 			indexDefaultValue: 0
 			label: ""
 			values: isBinomial ?
 			[
-				{ label: qsTr("Beta prior"), value: "beta" }
+				{ label: qsTr("Beta"), value: "beta" }
 			] :
 			(isContinuousZ ?
 			[
@@ -125,43 +164,44 @@ Section
 
 		Text
 		{
-			text: qsTr("Prior direction:")
+			text: qsTr("Direction:")
 			visible: usesPriorDirection
 		}
 		Text
 		{
-			text: ""
+			text: isOneSided ? (isTTest ? "δ" : "θ") + (alternative.currentValue === "less" ? " < " : " > ") + nullValue.value : ""
 			visible: usesPriorDirection
 		}
 		DropDown
 		{
 			name: "analysisPriorDirection"
 			id:   alternative
-			info: qsTr("Direction of the analysis prior under H\u2081. One-sided directions truncate the analysis prior to values below (less) or above (greater) the null value and renormalize it; the prior parameters describe the distribution before truncation.")
-			indexDefaultValue: 2
+			info: qsTr("For a one-sided alternative, H\u2081 uses values below (less) or above (greater) the null value. With a directional null, H\u2080 uses the opposite side. Distribution parameters refer to the prior before truncation.")
+			startValue: "greater"
 			visible: usesPriorDirection
 			values: [
-				{ label: qsTr("Two-sided"),     value: "twoSided" },
-				{ label: qsTr("Less"), 			value: "less"     },
-				{ label: qsTr("Greater"),		value: "greater"  }
+				{ label: qsTr("Two-sided"), value: "twoSided" },
+				{ label: qsTr("Less"),      value: "less"     },
+				{ label: qsTr("Greater"),   value: "greater"  }
 			]
 		}
 
-		Text { text: qsTr("Prior location:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "point" }
-		Text { text: "\u03B8\u2081"; visible: isContinuousZ && analysisPriorDistribution.currentValue === "point" }
+		Text { text: qsTr("Location:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "point" }
+		Text { text: "\u03BC"; visible: isContinuousZ && analysisPriorDistribution.currentValue === "point" }
 		DoubleField
 		{
 			name: "analysisPriorLocation"
-			info: qsTr("Point location of the H\u2081 analysis prior. For a one-sided direction, it must lie strictly on the H\u2081 side of the null value.")
+			info: qsTr("Point location of the H\u2081 analysis prior.")
 			defaultValue: 0.5
 			negativeValues: true
 			visible: isContinuousZ && analysisPriorDistribution.currentValue === "point"
 		}
 
-		Text { text: qsTr("Prior mean:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal" }
+		Text { text: qsTr("Mean:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal" }
 		Text { text: "\u03BC"; visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal" }
 		DoubleField
 		{
+			id: normalMean
 			name: "analysisPriorMean"
 			info: qsTr("Mean of the normal H\u2081 analysis prior.")
 			defaultValue: 0
@@ -169,19 +209,20 @@ Section
 			visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal"
 		}
 
-		Text { text: qsTr("Prior scale:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal" }
+		Text { text: qsTr("Scale:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal" }
 		Text { text: "\u03C3"; visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal" }
 		DoubleField
 		{
+			id: normalScale
 			name: "analysisPriorScale"
-			info: qsTr("Scale of the normal H\u2081 analysis prior.")
+			info: qsTr("Scale of the normal analysis prior before truncation.")
 			defaultValue: 0.707
 			min: 0
 			inclusive: JASP.None
 			visible: isContinuousZ && analysisPriorDistribution.currentValue === "normal"
 		}
 
-		Text { text: qsTr("Prior spread:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentSpread" }
+		Text { text: qsTr("Spread:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentSpread" }
 		Text { text: "\u03C4"; visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentSpread" }
 		DoubleField
 		{
@@ -193,7 +234,7 @@ Section
 			visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentSpread"
 		}
 
-		Text { text: qsTr("Prior mode:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentMode" }
+		Text { text: qsTr("Mode:"); visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentMode" }
 		Text { text: "|m|"; visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentMode" }
 		DoubleField
 		{
@@ -208,7 +249,7 @@ Section
 		Text
 		{
 			Layout.columnSpan: 2
-			text: isOneSided ? qsTr("Prior mode:") : qsTr("Prior modes:")
+			text: isOneSided ? qsTr("Mode:") : qsTr("Modes:")
 			visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentSpread"
 		}
 		Text
@@ -229,7 +270,7 @@ Section
 			visible: isContinuousZ && analysisPriorDistribution.currentValue === "normalMomentMode"
 		}
 
-		Text { text: qsTr("Prior location:"); visible: isTTest }
+		Text { text: qsTr("Location:"); visible: isTTest }
 		Text { text: "\u03BC"; visible: isTTest }
 		DoubleField
 		{
@@ -240,7 +281,7 @@ Section
 			visible: isTTest
 		}
 
-		Text { text: qsTr("Prior scale:"); visible: isTTest }
+		Text { text: qsTr("Scale:"); visible: isTTest }
 		Text { text: "\u03C3"; visible: isTTest }
 		DoubleField
 		{
@@ -252,7 +293,7 @@ Section
 			visible: isTTest
 		}
 
-		Text { text: qsTr("Prior degrees of freedom:"); visible: isTTest && analysisPriorDistribution.currentValue === "t" }
+		Text { text: qsTr("Degrees of freedom:"); visible: isTTest && analysisPriorDistribution.currentValue === "t" }
 		Text { text: "df"; visible: isTTest && analysisPriorDistribution.currentValue === "t" }
 		DoubleField
 		{
@@ -264,24 +305,24 @@ Section
 			visible: isTTest && analysisPriorDistribution.currentValue === "t"
 		}
 
-		Text { text: qsTr("Beta prior successes:"); visible: isBinomial }
+		Text { text: qsTr("Successes:"); visible: isBinomial }
 		Text { text: "a"; visible: isBinomial }
 		DoubleField
 		{
 			name: "analysisPriorSuccesses"
-			info: qsTr("Success parameter of the beta analysis prior under H\u2081.")
+			info: qsTr("Success parameter of the beta analysis prior before truncation.")
 			defaultValue: 1
 			min: 0
 			inclusive: JASP.None
 			visible: isBinomial
 		}
 
-		Text { text: qsTr("Beta prior failures:"); visible: isBinomial }
+		Text { text: qsTr("Failures:"); visible: isBinomial }
 		Text { text: "b"; visible: isBinomial }
 		DoubleField
 		{
 			name: "analysisPriorFailures"
-			info: qsTr("Failure parameter of the beta analysis prior under H\u2081.")
+			info: qsTr("Failure parameter of the beta analysis prior before truncation.")
 			defaultValue: 1
 			min: 0
 			inclusive: JASP.None
