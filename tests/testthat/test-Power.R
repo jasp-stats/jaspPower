@@ -34,9 +34,9 @@ test_that("Results for Power Analysis for Independent Samples T-Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 0.5, 86, 86, 0.9))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-independent-samples-t-test")
 })
 test_that("Results for Power Analysis for Paired Samples T-Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -44,9 +44,9 @@ test_that("Results for Power Analysis for Paired Samples T-Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 0.5, 0.9, 44))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-paired-samples-t-test")
 })
 test_that("Results for Power Analysis for One Sample T-Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -54,9 +54,9 @@ test_that("Results for Power Analysis for One Sample T-Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 0.5, 0.9, 44))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-one-sample-t-test")
 })
 test_that("Results for Power Analysis for One Sample Z-Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -64,9 +64,9 @@ test_that("Results for Power Analysis for One Sample Z-Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 0.5, 0.9, 43))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-one-sample-z-test")
 })
 test_that("Results for Power Analysis for One Proportion Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -74,9 +74,9 @@ test_that("Results for Power Analysis for One Proportion Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 0.5, 0.6, 0.201357920790331, 0.9, 260))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-one-proportion-test")
 })
 test_that("Results for Power Analysis for Two Proportions Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -84,9 +84,9 @@ test_that("Results for Power Analysis for Two Proportions Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 0.5, 0.6, 0.201357920790331, 519, 519, 0.9))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-two-proportions-test")
 })
 test_that("Results for Power Analysis for One Variances Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -94,9 +94,9 @@ test_that("Results for Power Analysis for One Variances Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 2, 0.9, 44))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-one-variances-test")
 })
 test_that("Results for Power Analysis for Two Variances Test match", {
   options <- jaspTools::analysisOptions("Power")
@@ -104,9 +104,9 @@ test_that("Results for Power Analysis for Two Variances Test match", {
   options$alternative <- "twoSided"
 
   results <- jaspTools::runAnalysis("Power", NULL, options)
-  table <- results[["results"]][["powertab"]][["data"]]
+  table <- results[["results"]][["powertab"]]
 
-  jaspTools::expect_equal_tables(table, list(0.05, 2, 90, 90, 0.9))
+  jaspTools::expect_snapshot_table(table, "results-for-power-analysis-for-two-variances-test")
 })
 
 
@@ -153,25 +153,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by Effect Size table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "0 &lt; |<unicode>| <unicode>  0.763", "<unicode>50%",
-      "Good chance of missing", "0.763 &lt; |<unicode>| <unicode> 1.039",
-      "50% <unicode> 80%", "Probably detect", "1.039 &lt; |<unicode>| <unicode> 1.303",
-      "80% <unicode> 95%", "Almost surely detect", "|<unicode>| <unicode> 1.303",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-effect-size")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 1.18361686527406, 20, 20, 0.9)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis")
 })
 
 # ==== Paired samples T-test ====
@@ -213,25 +201,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by Effect Size table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "0 &lt; |<unicode>| <unicode>  0.560", "<unicode>50%",
-      "Good chance of missing", "0.560 &lt; |<unicode>| <unicode> 0.764",
-      "50% <unicode> 80%", "Probably detect", "0.764 &lt; |<unicode>| <unicode> 0.958",
-      "80% <unicode> 95%", "Almost surely detect", "|<unicode>| <unicode> 0.958",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-effect-size-2")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 0.87027940914645, 0.9, 20)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-2")
 })
 
 # ==== One sample T-test ====
@@ -273,25 +249,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by Effect Size table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "0 &lt; |<unicode>| <unicode>  0.560", "<unicode>50%",
-      "Good chance of missing", "0.560 &lt; |<unicode>| <unicode> 0.764",
-      "50% <unicode> 80%", "Probably detect", "0.764 &lt; |<unicode>| <unicode> 0.958",
-      "80% <unicode> 95%", "Almost surely detect", "|<unicode>| <unicode> 0.958",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-effect-size-3")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 0.87027940914645, 0.9, 20)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-3")
 })
 
 # ==== One sample Z-test ====
@@ -333,25 +297,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by Effect Size table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "0 &lt; |<unicode>| <unicode>  0.520", "<unicode>50%",
-      "Good chance of missing", "0.520 &lt; |<unicode>| <unicode> 0.708",
-      "50% <unicode> 80%", "Probably detect", "0.708 &lt; |<unicode>| <unicode> 0.888",
-      "80% <unicode> 95%", "Almost surely detect", "|<unicode>| <unicode> 0.888",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-effect-size-4")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 0.806729050354758, 0.9, 20)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-4")
 })
 
 # ==== One proportion test ====
@@ -393,25 +345,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by effect size table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "0 &lt; |h| <unicode>  0.520", "<unicode>50%",
-      "Good chance of missing", "0.520 &lt; |h| <unicode> 0.708",
-      "50% <unicode> 80%", "Probably detect", "0.708 &lt; |h| <unicode> 0.888",
-      "80% <unicode> 95%", "Almost surely detect", "|h| <unicode> 0.888",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-effect-size-5")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 0.5, 0.860994285850988, 0.806672079243465, 0.9, 20)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-5")
 })
 
 # ==== Two proportions test ====
@@ -453,25 +393,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by Effect Size table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "0 &lt; |h| <unicode>  0.736", "<unicode>50%",
-      "Good chance of missing", "0.736 &lt; |h| <unicode> 1.002",
-      "50% <unicode> 80%", "Probably detect", "1.002 &lt; |h| <unicode> 1.256",
-      "80% <unicode> 95%", "Almost surely detect", "|h| <unicode> 1.256",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-effect-size-6")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 0.5, 0.954494090806987, 1.14085014024285, 20, 20, 0.9)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-6")
 })
 
 
@@ -514,25 +442,13 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by variance ratio table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "1 &lt; <unicode> <unicode>  1.974", "<unicode>50%",
-      "Good chance of missing", "1.974 &lt; <unicode> <unicode> 2.639",
-      "50% <unicode> 80%", "Probably detect", "2.639 &lt; <unicode> <unicode> 3.577",
-      "80% <unicode> 95%", "Almost surely detect", "<unicode> <unicode> 3.577",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-variance-ratio")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 3.10627058910143, 0.9, 20)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-7")
 })
 
 # ==== Two variances test ====
@@ -574,23 +490,11 @@ test_that("Power Demonstration plot matches", {
 })
 
 test_that("Power by variance ratio table results match", {
-  table <- results[["results"]][["powerEStab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(
-      "Likely miss", "1 &lt; <unicode> <unicode>  3.027", "<unicode>50%",
-      "Good chance of missing", "3.027 &lt; <unicode> <unicode> 4.483",
-      "50% <unicode> 80%", "Probably detect", "4.483 &lt; <unicode> <unicode> 6.564",
-      "80% <unicode> 95%", "Almost surely detect", "<unicode> <unicode> 6.564",
-      "<unicode>95%"
-    )
-  )
+  table <- results[["results"]][["powerEStab"]]
+  jaspTools::expect_snapshot_table(table, "power-by-variance-ratio-2")
 })
 
 test_that("A Priori Power Analysis table results match", {
-  table <- results[["results"]][["powertab"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.01, 5.5170628379941, 20, 20, 0.9)
-  )
+  table <- results[["results"]][["powertab"]]
+  jaspTools::expect_snapshot_table(table, "a-priori-power-analysis-8")
 })

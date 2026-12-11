@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "look": 1,
+      "upperNonBinding": 0.020009253716118086,
+      "upperNonBindingCumulative": 0.020009253716118086
+    },
+    {
+      "look": 2,
+      "upperNonBinding": 0.07999074636943046,
+      "upperNonBindingCumulative": 0.10000000008554855
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "These probabilities evaluate Type I error for the efficacy rule when crossing the futility bound would not force stopping."
+    }
+  ],
+  "name": "classicalSequentialNonBindingTypeIError",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperNonBinding",
+        "title": "Stagewise Efficacy Crossing",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperNonBindingCumulative",
+        "title": "Cumulative Efficacy Crossing",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-Binding Type I Error Accounting"
+}

@@ -1,0 +1,39 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "analysisPrior": "Cauchy₊(location = 0, scale = 0.636)",
+      "designPrior": "Point(location = 0.3)",
+      "hypothesis": "H₁"
+    },
+    {
+      "analysisPrior": "Point(location = 0)",
+      "designPrior": "Point(location = 0)",
+      "hypothesis": "H₀"
+    }
+  ],
+  "footnotes": [],
+  "name": "evidencePriors",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "hypothesis",
+        "title": "Hypothesis",
+        "type": "string"
+      },
+      {
+        "name": "designPrior",
+        "title": "Design Prior",
+        "type": "string"
+      },
+      {
+        "name": "analysisPrior",
+        "title": "Analysis Prior",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Design Specification"
+}

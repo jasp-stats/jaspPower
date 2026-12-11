@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "designPrior": "Under H₁",
+      "evidenceThreshold": "BF₁₀ ≥ 6",
+      "firstN": 40,
+      "looks": 10,
+      "maximumN": 130,
+      "meanN": 75.59040528972261,
+      "sdN": 33.46210094144992
+    },
+    {
+      "designPrior": "Under H₀",
+      "evidenceThreshold": "BF₀₁ ≥ 6",
+      "firstN": 40,
+      "looks": 10,
+      "maximumN": 130,
+      "meanN": 68.29143235438661,
+      "sdN": 34.6965883388222
+    }
+  ],
+  "footnotes": [],
+  "name": "sequentialEvidenceSampleSizeSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "designPrior",
+        "title": "Design Prior",
+        "type": "string"
+      },
+      {
+        "name": "evidenceThreshold",
+        "overTitle": "User Defined",
+        "title": "Evidence Threshold",
+        "type": "string"
+      },
+      {
+        "name": "looks",
+        "title": "Looks",
+        "type": "integer"
+      },
+      {
+        "name": "firstN",
+        "overTitle": "First Look",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "name": "maximumN",
+        "overTitle": "Maximum Sample Size",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "meanN",
+        "overTitle": "Mean Sample Size",
+        "title": "N",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sdN",
+        "overTitle": "Standard Deviation",
+        "title": "N",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sample Size Operating Characteristics"
+}

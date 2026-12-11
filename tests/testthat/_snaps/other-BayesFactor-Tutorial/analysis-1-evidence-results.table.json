@@ -1,0 +1,50 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "evidenceThreshold": "BF₁₀ ≥ 6",
+      "n": 100,
+      "probability": 0.6487501997837568,
+      "under": "Under H₁"
+    },
+    {
+      "evidenceThreshold": "BF₀₁ ≥ 6",
+      "n": 100,
+      "probability": 0.6411611237303343,
+      "under": "Under H₀"
+    }
+  ],
+  "footnotes": [],
+  "name": "evidenceResults",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "under",
+        "title": "Design Prior",
+        "type": "string"
+      },
+      {
+        "name": "evidenceThreshold",
+        "overTitle": "User Defined",
+        "title": "Evidence Threshold",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "overTitle": "User Defined",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "probability",
+        "overTitle": "Computed",
+        "title": "Achieved Probability",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayes Factor Design"
+}

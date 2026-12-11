@@ -1,0 +1,54 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alpha": 0.05,
+      "effectSize": 0.5,
+      "power": 0.9,
+      "sampleSize": 43
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Due to the rounding of the sample size, the actual power can deviate from the target power. <b> Actual power: 0.906 <\/b>"
+    }
+  ],
+  "name": "powertab",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "sampleSize",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSize",
+        "overTitle": "User Defined",
+        "title": "Cohen's |δ|",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "power",
+        "overTitle": "User Defined",
+        "title": "Power",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alpha",
+        "overTitle": "User Defined",
+        "title": "α",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "A Priori Power Analysis"
+}

@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "evidenceThreshold": "BF₁₀ ≥ 6",
+      "n": 286,
+      "probability": 0.989639631035983,
+      "targetProbability": 0.8,
+      "under": "Under H₁"
+    },
+    {
+      "evidenceThreshold": "BF₀₁ ≥ 6",
+      "n": 286,
+      "probability": 0.8002941666248115,
+      "targetProbability": 0.8,
+      "under": "Under H₀"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Due to rounding of the sample size, Pr(Conclusive Evidence) can deviate from the target probability."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "To satisfy both design priors in a single fixed design, use N = 286."
+    }
+  ],
+  "name": "evidenceResults",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "under",
+        "title": "Design Prior",
+        "type": "string"
+      },
+      {
+        "name": "evidenceThreshold",
+        "overTitle": "User Defined",
+        "title": "Evidence Threshold",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "targetProbability",
+        "overTitle": "User Defined",
+        "title": "Target Probability",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "overTitle": "Computed",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "probability",
+        "overTitle": "Computed",
+        "title": "Achieved Probability",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayes Factor Design"
+}

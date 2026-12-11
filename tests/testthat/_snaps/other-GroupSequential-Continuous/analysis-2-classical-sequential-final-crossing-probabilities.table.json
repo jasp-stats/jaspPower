@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower": 0.02500001707126163,
+      "noCrossing": 0.9499999658574767,
+      "under": "H₀",
+      "upper": 0.025000017071261624
+    },
+    {
+      "lower": 1.5364498105901324e-06,
+      "noCrossing": 0.09999846357554487,
+      "under": "H₁",
+      "upper": 0.8999999999746445
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Probabilities are cumulative through the final planned look."
+    }
+  ],
+  "name": "classicalSequentialFinalCrossingProbabilities",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "under",
+        "title": "Assumption",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "title": "Cross Lower Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "title": "Cross Efficacy Bound",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "noCrossing",
+        "title": "No Boundary Crossing",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Final Boundary Crossing Probabilities"
+}

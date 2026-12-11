@@ -329,8 +329,8 @@ test_that("the binomial sample-size plot uses the current axis setting", {
   options$curvePoints <- 10
   for (logAxis in c(TRUE, FALSE)) {
     options$logSampleSizeAxis <- logAxis
-    settings <- .bfdPrepareSettings(options)
-    plot <- .bfdBuildSampleSizePlot(settings, result = NULL, under = "h1")
+    settings <- jaspPower:::.bfdPrepareSettings(options)
+    plot <- jaspPower:::.bfdBuildSampleSizePlot(settings, result = NULL, under = "h1")
     scale <- plot$scales$get_scales("x")
     expect_identical(scale$get_transformation()$name, if (logAxis) "log-10" else "identity")
   }
@@ -343,8 +343,8 @@ test_that("upper boundaries come first in the interactive legend for either dire
     settings$alternative <- direction
     settings$isDirectionalZTest <- TRUE
     design <- list(zk1 = c(2, 1.8), zk0 = c(-2, -1.8))
-    data <- .bfsdBoundaryPlotData(settings, design)
-    plot <- .bfsdBuildStoppingBoundariesPlot(settings, NULL, list(data = data))
+    data <- jaspPower:::.bfsdBoundaryPlotData(settings, design)
+    plot <- jaspPower:::.bfsdBuildStoppingBoundariesPlot(settings, NULL, list(data = data))
     traces <- jaspGraphs::convertGgplotToPlotly(plot, returnJSON = FALSE)$x$data
     legend <- Filter(function(trace) isTRUE(trace$showlegend), traces)
     labels <- vapply(legend, function(trace) trace$name, character(1))

@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "desc": "Likely miss",
+      "es": "1 &lt; ρ ≤  3.027",
+      "power": "≤50%"
+    },
+    {
+      "desc": "Good chance of missing",
+      "es": "3.027 &lt; ρ ≤ 4.483",
+      "power": "50% – 80%"
+    },
+    {
+      "desc": "Probably detect",
+      "es": "4.483 &lt; ρ ≤ 6.564",
+      "power": "80% – 95%"
+    },
+    {
+      "desc": "Almost surely detect",
+      "es": "ρ ≥ 6.564",
+      "power": "≥95%"
+    }
+  ],
+  "footnotes": [],
+  "name": "powerEStab",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "es",
+        "title": "True variance ratio",
+        "type": "string"
+      },
+      {
+        "name": "power",
+        "title": "Power to detect",
+        "type": "string"
+      },
+      {
+        "name": "desc",
+        "title": "Description",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Power by variance ratio"
+}

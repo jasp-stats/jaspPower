@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "description": "Derived from the fixed-design total sample size computed from the entered event probabilities or from the baseline event probability and alternative binary effect.",
+      "quantity": "Canonical δ under H₁",
+      "value": "0.1817873"
+    },
+    {
+      "description": "Event probability in group 1 under the alternative hypothesis.",
+      "quantity": "Group 1 event probability",
+      "value": "0.3"
+    },
+    {
+      "description": "Event probability in group 2 under the alternative hypothesis.",
+      "quantity": "Group 2 event probability",
+      "value": "0.15"
+    }
+  ],
+  "footnotes": [],
+  "name": "classicalSequentialEffectScaleConversions",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "quantity",
+        "title": "Quantity",
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "title": "Description",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Effect Scale Conversions"
+}

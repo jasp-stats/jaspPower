@@ -1,0 +1,54 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "information": 654.2839241237541,
+      "look": 1,
+      "timing": 0.3333333333333333
+    },
+    {
+      "information": 1308.5678482475082,
+      "look": 2,
+      "timing": 0.6666666666666666
+    },
+    {
+      "information": 1962.8517723712623,
+      "look": 3,
+      "timing": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For two-sample binary endpoints, values labeled total sample size are total observations across both groups; the entered event probabilities or derived event probabilities and selected null margin define the endpoint."
+    }
+  ],
+  "name": "classicalSequentialLookSchedule",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "timing",
+        "title": "Information Fraction",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "information",
+        "title": "Total Sample Size",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Look Schedule"
+}

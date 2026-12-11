@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "information": 66.90396771970023,
+      "look": 1,
+      "timing": 0.5
+    },
+    {
+      "information": 133.80793543940047,
+      "look": 2,
+      "timing": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For independent-samples normal designs, values labeled total sample size are total observations across both groups; the allocation ratio determines the group split."
+    }
+  ],
+  "name": "classicalSequentialLookSchedule",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "look",
+        "title": "Look",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "timing",
+        "title": "Information Fraction",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "information",
+        "title": "Total Sample Size",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Look Schedule"
+}

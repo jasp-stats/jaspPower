@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "fixedDesign": 105.57898099853111,
+      "maximum": 140.72970618762557,
+      "quantity": "Enrolled subjects"
+    },
+    {
+      "fixedDesign": 36,
+      "maximum": 36,
+      "quantity": "Expected analysis time"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Survival subject and analysis-time quantities are derived from the accrual assumptions. Fixed-design values use the corresponding fixed-design survival calculation; maximum/final values use the group sequential design. Event information is summarized in the main design table and look schedule."
+    }
+  ],
+  "name": "classicalSequentialPlanningDetails",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "quantity",
+        "title": "Quantity",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fixedDesign",
+        "title": "Fixed Design",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "maximum",
+        "title": "Maximum / Final",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sample Size / Event Details"
+}

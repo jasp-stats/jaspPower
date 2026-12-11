@@ -1,0 +1,50 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "actualProbability": 0.7168681152423283,
+      "designPrior": "Under H₁",
+      "evidenceThreshold": "BF₁₀ ≥ 6",
+      "maximumN": 100
+    },
+    {
+      "actualProbability": 0.7664355960252444,
+      "designPrior": "Under H₀",
+      "evidenceThreshold": "BF₀₁ ≥ 6",
+      "maximumN": 100
+    }
+  ],
+  "footnotes": [],
+  "name": "sequentialEvidenceResults",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "designPrior",
+        "title": "Design Prior",
+        "type": "string"
+      },
+      {
+        "name": "evidenceThreshold",
+        "overTitle": "User Defined",
+        "title": "Evidence Threshold",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "actualProbability",
+        "overTitle": "Computed",
+        "title": "Achieved Probability",
+        "type": "number"
+      },
+      {
+        "name": "maximumN",
+        "overTitle": "Computed",
+        "title": "Maximum N",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayes Factor Sequential Design"
+}
