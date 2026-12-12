@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: jaspPower 0.98.2\n"
-"POT-Creation-Date: 2026-11-14 03:35\n"
+"Project-Id-Version: jaspPower 0.98.1\n"
+"POT-Creation-Date: 2026-12-12 03:40\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9,6 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 msgid "Bayes Factor Design"
 msgstr ""
@@ -17,12 +18,6 @@ msgid "Bayes Factor Evidence Probabilities"
 msgstr ""
 
 msgid "Design Specification"
-msgstr ""
-
-msgid "Cumulative Evidence Probabilities by Look"
-msgstr ""
-
-msgid "Incremental Stopping Probabilities by Look"
 msgstr ""
 
 msgid "Target conclusive evidence probability is not reached within the selected sample-size range."
@@ -59,12 +54,6 @@ msgid "Achieved Probability"
 msgstr ""
 
 msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
-msgstr ""
-
-msgid "Evidence for H₀"
-msgstr ""
-
-msgid "Evidence for H₁"
 msgstr ""
 
 msgid "To satisfy both design priors in a single fixed design, use N₁ = %1$s and N₂ = %2$s (total N = %3$s)."
@@ -155,12 +144,6 @@ msgid "Stopping Action"
 msgstr ""
 
 msgid "Evidence"
-msgstr ""
-
-msgid "Evidence Probabilities by Proportion"
-msgstr ""
-
-msgid "Evidence Probabilities by Effect Size"
 msgstr ""
 
 msgid "Independent Samples T-Test"
@@ -322,9 +305,6 @@ msgstr ""
 msgid "Inconclusive"
 msgstr ""
 
-msgid "The conclusive and misleading curves show the probabilities of having reached the corresponding evidence threshold by each look. The inconclusive curve shows the probability of reaching neither threshold by that look."
-msgstr ""
-
 msgid "%1$s must be selected."
 msgstr ""
 
@@ -388,6 +368,18 @@ msgstr ""
 msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
 msgstr ""
 
+msgid "one-sided"
+msgstr ""
+
+msgid "two-sided"
+msgstr ""
+
+msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
+msgstr ""
+
+msgid "general $z$-test (with $UISD = %1$s$)"
+msgstr ""
+
 msgid "%1$s of the standardized mean difference $δ$"
 msgstr ""
 
@@ -404,18 +396,6 @@ msgid "The design prior for H₀ assumed %1$s, and the design prior for H₁ ass
 msgstr ""
 
 msgid "%1$s truncated to $%2$s$"
-msgstr ""
-
-msgid "one-sided"
-msgstr ""
-
-msgid "two-sided"
-msgstr ""
-
-msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
-msgstr ""
-
-msgid "general $z$-test (with $UISD = %1$s$)"
 msgstr ""
 
 msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
@@ -442,42 +422,22 @@ msgstr ""
 msgid "The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
 msgstr ""
 
-msgid "%1$s trial"
-msgid_plural "%1$s trials"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "%1$s information unit"
-msgid_plural "%1$s information units"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "%1$s observation in total"
-msgid_plural "%1$s observations in total"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "%1$s participant (providing two paired observations)"
-msgid_plural "%1$s participants (each participant providing two paired observations)"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "The prespecified sample size was %1$s."
 msgstr ""
 
-msgid "The smallest sample size that met both targets was %1$s."
-msgstr ""
-
-msgid "The selected sample size of %1$s did not meet both targets."
+msgid "The required sample size was %1$s. We evaluated both design priors at this sample size."
 msgstr ""
 
 msgid "The selected sample size was %1$s."
 msgstr ""
 
+msgid "The selected sample size of %1$s did not meet both targets."
+msgstr ""
+
 msgid "Both targets were met at the selected sample size of %1$s."
 msgstr ""
 
-msgid "The required sample size was %1$s. We evaluated both design priors at this sample size."
+msgid "The smallest sample size that met both targets was %1$s."
 msgstr ""
 
 msgid "The required sample size was %1$s under each hypothesis."
@@ -499,6 +459,9 @@ msgid "BF₀₁ ≤ %1$s"
 msgstr ""
 
 msgid "$Pr(%1$s | %2$s) %3$s$"
+msgstr ""
+
+msgid "The achieved probabilities of conclusive evidence were %1$s and %2$s. The probabilities of misleading evidence were %3$s and %4$s."
 msgstr ""
 
 msgid "n.d."
@@ -543,6 +506,12 @@ msgstr ""
 msgid "Probability"
 msgstr ""
 
+msgid "Evidence Probabilities by Proportion"
+msgstr ""
+
+msgid "Evidence Probabilities by Effect Size"
+msgstr ""
+
 msgid "This plot shows how the probabilities of conclusive and misleading evidence change with sample size while priors and thresholds are held fixed. Use it to see how quickly the planned design becomes informative."
 msgstr ""
 
@@ -583,9 +552,6 @@ msgid "H₁"
 msgstr ""
 
 msgid "H₀"
-msgstr ""
-
-msgid "The achieved probabilities of conclusive evidence were %1$s and %2$s. The probabilities of misleading evidence were %3$s and %4$s."
 msgstr ""
 
 msgid "No sample size is available for this design prior because a required planning target was not reached."
@@ -651,15 +617,6 @@ msgstr ""
 msgid "Design Prior Under H₀"
 msgstr ""
 
-msgid "θ ≥ %1$s"
-msgstr ""
-
-msgid "θ ≤ %1$s"
-msgstr ""
-
-msgid "p ≤ %1$s"
-msgstr ""
-
 msgid "Beta"
 msgstr ""
 
@@ -705,6 +662,15 @@ msgstr ""
 msgid "p = %1$s"
 msgstr ""
 
+msgid "p ≤ %1$s"
+msgstr ""
+
+msgid "θ ≥ %1$s"
+msgstr ""
+
+msgid "θ ≤ %1$s"
+msgstr ""
+
 msgid "Analysis Prior Under H₀"
 msgstr ""
 
@@ -715,6 +681,12 @@ msgid "Bayes Factor Sequential Design"
 msgstr ""
 
 msgid "Sample Size Operating Characteristics"
+msgstr ""
+
+msgid "Cumulative Evidence Probabilities by Look"
+msgstr ""
+
+msgid "Incremental Stopping Probabilities by Look"
 msgstr ""
 
 msgid "Stopping Boundaries"
@@ -915,6 +887,12 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
+msgid "Evidence for H₁"
+msgstr ""
+
+msgid "Evidence for H₀"
+msgstr ""
+
 msgid "Any Stop"
 msgstr ""
 
@@ -945,13 +923,13 @@ msgstr ""
 msgid "The report could not be generated because the Bayes factor sequential design could not be completed with the current settings."
 msgstr ""
 
+msgid "We performed a sequential Bayes factor design calculation to determine the required maximum sample size for %1$s."
+msgstr ""
+
 msgid "We performed a sequential Bayes factor design calculation for %1$s."
 msgstr ""
 
 msgid "Sample sizes and batch sizes count participants (each participant providing two paired observations)."
-msgstr ""
-
-msgid "We performed a sequential Bayes factor design calculation to determine the required maximum sample size for %1$s."
 msgstr ""
 
 msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
@@ -1024,6 +1002,9 @@ msgid "Unable to compute stopping probabilities: %1$s"
 msgstr ""
 
 msgid "Cumulative probability"
+msgstr ""
+
+msgid "The conclusive and misleading curves show the probabilities of having reached the corresponding evidence threshold by each look. The inconclusive curve shows the probability of reaching neither threshold by that look."
 msgstr ""
 
 msgid "No finite stopping boundaries are available for the current settings."
@@ -2093,3 +2074,23 @@ msgstr ""
 
 msgid "Due to the rounding of the number of pairs, the actual power can deviate from the target power."
 msgstr ""
+
+msgid        "%1$s trial"
+msgid_plural "%1$s trials"
+msgstr[0]    ""
+msgstr[1]    ""
+
+msgid        "%1$s information unit"
+msgid_plural "%1$s information units"
+msgstr[0]    ""
+msgstr[1]    ""
+
+msgid        "%1$s observation in total"
+msgid_plural "%1$s observations in total"
+msgstr[0]    ""
+msgstr[1]    ""
+
+msgid        "%1$s participant (providing two paired observations)"
+msgid_plural "%1$s participants (each participant providing two paired observations)"
+msgstr[0]    ""
+msgstr[1]    ""

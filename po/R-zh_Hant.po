@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspPower 0.96.1\n"
-"POT-Creation-Date: 2026-11-14 03:35\n"
+"POT-Creation-Date: 2026-12-12 03:40\n"
 "PO-Revision-Date: 2026-07-27 23:02+0000\n"
 "Last-Translator: 陳正昌 <chencc99@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -16,7 +16,8 @@ msgstr ""
 msgid "Bayes Factor Design"
 msgstr "貝葉斯因子設計"
 
-msgid "Bayes Factor Decision Probabilities"
+#, fuzzy
+msgid "Bayes Factor Evidence Probabilities"
 msgstr "貝葉斯因子決策機率"
 
 msgid "Design Specification"
@@ -62,8 +63,8 @@ msgstr "使用者自訂"
 msgid "Design Prior"
 msgstr "設計先驗"
 
-msgid "Decision Rule"
-msgstr "決策規則"
+msgid "Evidence Threshold"
+msgstr ""
 
 msgid "Target Probability"
 msgstr "目標機率"
@@ -71,16 +72,8 @@ msgstr "目標機率"
 msgid "Achieved Probability"
 msgstr "達成機率"
 
-msgid "Bayes Factor Decision"
-msgstr "貝葉斯因子決策"
-
-msgid "Evidence for H₀"
-msgstr "支援 H₀ 的證據"
-
-msgid "Evidence for H₁"
-msgstr "支援 H₁ 的證據"
-
-msgid "Unable to compute Bayes factor decision probabilities: %1$s"
+#, fuzzy
+msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
 msgstr "無法計算貝葉斯因子決策機率：%1$s"
 
 msgid ""
@@ -152,9 +145,10 @@ msgstr "%1$s：%2$s"
 msgid "Error:"
 msgstr "錯誤訊息："
 
+#, fuzzy
 msgid ""
-"This table reports the smallest fixed-design sample size that reaches the "
-"target probability of conclusive evidence for each design prior."
+"This table reports the selected sample size and the target and achieved "
+"probabilities of conclusive evidence under each design prior."
 msgstr "此表報告每種設計先驗達到目標確定性證據機率所需的最小固定設計樣本量。"
 
 #, fuzzy
@@ -191,20 +185,15 @@ msgid ""
 msgstr "彙總統計量是用於計算觀測貝葉斯因子的資料彙總。"
 
 msgid ""
-"The observed-data analysis applies the planned sequential decision rule to "
-"the current data. It is an interim or final decision for the observed study, "
-"not an operating characteristic of the design."
+"The observed Bayes factor is compared with the planned evidence thresholds "
+"to determine whether to stop for either hypothesis or continue sampling."
 msgstr ""
-"觀測資料分析將計劃的序貫決策規則應用於當前資料。它是觀測研究的中期或最終決"
-"策，而非設計的操作特徵。"
 
 msgid ""
-"The observed-data analysis applies the planned fixed-design Bayes factor "
-"rule to the current data. It is the decision for this observed study, not an "
-"operating characteristic of the design."
+"The observed Bayes factor is compared with the planned evidence thresholds "
+"to determine whether the data provide evidence for either hypothesis or "
+"remain inconclusive."
 msgstr ""
-"觀測資料分析將計劃的固定設計貝葉斯因子規則應用於當前資料。它是該觀測研究的決"
-"策，而非設計的操作特徵。"
 
 msgid "Observed Data Analysis"
 msgstr "觀測資料分析"
@@ -228,15 +217,20 @@ msgid ""
 msgstr "對於 t 檢驗，估計值是分析尺度上的標準化均數差。"
 
 msgid ""
-"Sequential decisions use the configured BF thresholds for the current "
-"observed data."
-msgstr "序貫決策對當前觀測資料使用已配置的 BF 閾值。"
+"The stopping action is based on the observed Bayes factor and the specified "
+"evidence thresholds."
+msgstr ""
 
 msgid "Statistical Test"
 msgstr "統計檢驗"
 
-msgid "Decision"
-msgstr "決策"
+#, fuzzy
+msgid "Stopping Action"
+msgstr "停止邊界"
+
+#, fuzzy
+msgid "Evidence"
+msgstr "支援 H₀ 的證據"
 
 #, fuzzy
 msgid "Independent Samples T-Test"
@@ -451,10 +445,13 @@ msgid ""
 "standardized mean difference (Cohen's d)."
 msgstr "對於 t 檢驗，估計值是分析尺度上的標準化均數差。"
 
-msgid "N₁ = %1$s and N₂ = %2$s"
-msgstr "N₁ = %1$s 且 N₂ = %2$s"
+msgid ""
+"$n₁ = %1$s$ in group 1 and $n₂ = %2$s$ in group 2 (%3$s observations in "
+"total)"
+msgstr ""
 
-msgid "N = %1$s"
+#, fuzzy
+msgid "$n = %1$s$"
 msgstr "N = %1$s"
 
 msgid "Report"
@@ -470,31 +467,19 @@ msgid ""
 "be completed for all design priors."
 msgstr "無法生成報告，因為無法為所有設計先驗完成貝葉斯因子設計。"
 
-msgid "fixed-sample"
-msgstr "固定樣本"
-
 msgid "Unable to generate report: %1$s"
 msgstr "無法生成報告：%1$s"
 
-msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
-msgstr "一個 %1$s 貝葉斯因子設計 %2$s 一個 %3$s %4$s %5$s。"
-
-msgid "general z-test (with UISD = %1$s)"
-msgstr ""
-
 msgid ""
-"%1$s on the standardized mean difference (Cohen's d) scale, treating the "
-"standard deviation as known"
+"We performed a fixed Bayes factor design calculation to determine the "
+"required sample size for %1$s."
 msgstr ""
 
-msgid "%1$s on the raw scale (with known σ = %2$s)"
+msgid "We performed a fixed Bayes factor design calculation for %1$s."
 msgstr ""
 
-msgid "specified"
-msgstr "已指定"
-
-msgid "evaluated"
-msgstr "已評估"
+msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
+msgstr ""
 
 msgid "one-sided"
 msgstr "單尾"
@@ -502,113 +487,153 @@ msgstr "單尾"
 msgid "two-sided"
 msgstr "雙尾"
 
-msgid "(H₁: %1$s %2$s %3$s)"
-msgstr "（H₁：%1$s %2$s %3$s）"
+msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
+msgstr ""
 
-msgid "The analysis prior for H₀ %1$s, and the analysis prior for H₁ %2$s."
+msgid "general $z$-test (with $UISD = %1$s$)"
+msgstr ""
+
+#, fuzzy
+msgid "%1$s of the standardized mean difference $δ$"
+msgstr "標準化均數差"
+
+msgid ""
+"%1$s on the standardized mean difference scale (Cohen's $d$, with the "
+"standard deviation treated as known)"
+msgstr ""
+
+msgid "%1$s on the raw scale (with known $σ = %2$s$)"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ "
+"assumed %2$s. [analysis prior justification]"
 msgstr "H₀ 的分析先驗 %1$s，H₁ 的分析先驗 %2$s。"
 
-msgid "The design prior for H₀ %1$s, and the design prior for H₁ %2$s."
+#, fuzzy
+msgid ""
+"The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed "
+"%2$s. [design prior justification]"
 msgstr "H₀ 的設計先驗 %1$s，H₁ 的設計先驗 %2$s。"
 
-msgid "used %1$s, truncated to %2$s"
+#, fuzzy
+msgid "%1$s truncated to $%2$s$"
 msgstr "使用 %1$s，截斷至 %2$s"
 
-msgid "%1$s ~ Cauchy(location = %2$s, scale = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
 msgstr "%1$s ~ Cauchy（位置 = %2$s，尺度 = %3$s）"
 
-msgid "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)"
+#, fuzzy
+msgid "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$"
 msgstr "%1$s ~ Student-t（位置 = %2$s，尺度 = %3$s，自由度 = %4$s）"
 
 #, fuzzy
-msgid "%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)"
+msgid "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$"
 msgstr "%1$s ~ Student-t（位置 = %2$s，尺度 = %3$s，自由度 = %4$s）"
 
-msgid "used %1$s"
-msgstr "使用 %1$s"
-
-msgid "%1$s ~ Normal(mean = %2$s, SD = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$"
 msgstr "%1$s ~ 正態（均值 = %2$s，標準差 = %3$s）"
 
-msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
-msgstr "使用 %1$s ~ 正態（均值 = %2$s，標準差 = %3$s）"
-
-msgid "used %1$s, truncated to %2$s ≤ p ≤ %3$s"
+#, fuzzy
+msgid "%1$s truncated to $%2$s ≤ p ≤ %3$s$"
 msgstr "使用 %1$s，截斷至 %2$s ≤ p ≤ %3$s"
 
-msgid "placed all mass at %1$s = %2$s"
-msgstr "將所有質量置於 %1$s = %2$s"
+#, fuzzy
+msgid "$%1$s = %2$s$"
+msgstr "%1$s - %2$s"
 
-msgid "%1$s ~ Beta(a = %2$s, b = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
 msgstr "%1$s ~ Beta（a = %2$s，b = %3$s）"
 
-msgid "%1$s > %2$s"
-msgstr "%1$s > %2$s"
-
-msgid "%1$s ≤ %2$s"
-msgstr "%1$s ≤ %2$s"
-
-msgid "%1$s < %2$s"
-msgstr "%1$s < %2$s"
-
-msgid "%1$s ≥ %2$s"
-msgstr "%1$s ≥ %2$s"
-
+#, fuzzy
 msgid ""
-"The design used evidence thresholds of BF₁₀ ≥ %1$s for H₁ and BF₀₁ ≥ %2$s "
-"for H₀ (equivalently, BF₁₀ ≤ %3$s)."
+"The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the "
+"threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
 msgstr ""
 "該設計對 H₁ 使用證據閾值 BF₁₀ ≥ %1$s，對 H₀ 使用 BF₀₁ ≥ %2$s（等價地，BF₁₀ ≤ "
 "%3$s）。"
 
-msgid "The design evaluated %1$s."
-msgstr "該設計評估了 %1$s。"
+#, fuzzy
+msgid "The prespecified sample size was %1$s."
+msgstr "樣本數為 %1$s"
+
+msgid ""
+"The required sample size was %1$s. We evaluated both design priors at this "
+"sample size."
+msgstr ""
+
+#, fuzzy
+msgid "The selected sample size was %1$s."
+msgstr "樣本數為 %1$s"
+
+msgid "The selected sample size of %1$s did not meet both targets."
+msgstr ""
+
+msgid "Both targets were met at the selected sample size of %1$s."
+msgstr ""
+
+#, fuzzy
+msgid "The smallest sample size that met both targets was %1$s."
+msgstr "至少 %1$s 的樣本數"
+
+msgid "The required sample size was %1$s under each hypothesis."
+msgstr ""
+
+#, fuzzy
+msgid "The required sample size was %1$s under H₁ and %2$s under H₀."
+msgstr "該設計以 H₁ 下確定性證據機率 %1$s 和 H₀ 下 %2$s 為目標。"
+
+msgid "The target probability of conclusive evidence was %1$s."
+msgstr ""
+
+#, fuzzy
+msgid "The target probabilities of conclusive evidence were %1$s and %2$s."
+msgstr "該設計以 H₁ 下確定性證據機率 %1$s 和 H₀ 下 %2$s 為目標。"
+
+#, fuzzy
+msgid "BF₁₀ ≤ %1$s"
+msgstr "BF₁₀ ≥ %1$s"
+
+#, fuzzy
+msgid "BF₀₁ ≤ %1$s"
+msgstr "BF₀₁ ≥ %1$s"
+
+#, fuzzy
+msgid "$Pr(%1$s | %2$s) %3$s$"
+msgstr "（H₁：%1$s %2$s %3$s）"
 
 #, fuzzy
 msgid ""
-"The design selected %1$s, the smallest sample size that reaches target "
-"conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
-msgstr ""
-"該設計選擇 %1$s 以實現在 H₁ 下確定性證據機率為 %2$s、在 H₀ 下為 %3$s 的目標。"
-
-#, fuzzy
-msgid ""
-"The design selected %1$s to target a conclusive evidence probability of %2$s "
-"under %3$s; both design priors were evaluated at this sample size."
-msgstr ""
-"該設計選擇 %1$s 以實現在 H₁ 下確定性證據機率為 %2$s、在 H₀ 下為 %3$s 的目標。"
-
-msgid ""
-"The design selected %1$s to target conclusive evidence probabilities of %2$s "
-"under H₁ and %3$s under H₀."
-msgstr ""
-"該設計選擇 %1$s 以實現在 H₁ 下確定性證據機率為 %2$s、在 H₀ 下為 %3$s 的目標。"
-
-msgid ""
-"The design selected %1$s for the H₁ planning target and %2$s for the H₀ "
-"planning target, with target conclusive evidence probabilities of %3$s and "
-"%4$s, respectively."
-msgstr ""
-"該設計為 H₁ 規劃目標選擇 %1$s，為 H₀ 規劃目標選擇 %2$s，目標確定性證據機率分"
-"別為 %3$s 和 %4$s。"
-
-msgid ""
-"The achieved probability of conclusive evidence was %1$s under H₁ and %2$s "
-"under H₀; the probability of misleading evidence was %3$s under H₁ and %4$s "
-"under H₀."
+"The achieved probabilities of conclusive evidence were %1$s and %2$s. The "
+"probabilities of misleading evidence were %3$s and %4$s."
 msgstr ""
 "H₁ 下確定性證據的達成機率為 %1$s，H₀ 下為 %2$s；誤導性證據的機率在 H₁ 下為 "
 "%3$s，在 H₀ 下為 %4$s。"
 
-msgid ""
-"The design analysis used JASP with the jaspPower module version %1$s and the "
-"bfpwr R package version %2$s."
+msgid "n.d."
 msgstr ""
-"該設計分析使用 JASP（jaspPower 模組版本 %1$s）和 bfpwr R 軟體包（版本 "
-"%2$s）。"
 
 msgid "unknown"
 msgstr "未知"
+
+msgid "(JASP Team, %1$s)"
+msgstr ""
+
+#, fuzzy
+msgid "(%1$s, %2$s)"
+msgstr "%1$s：%2$s"
+
+#, fuzzy
+msgid ""
+"The design calculation used JASP version %1$s %2$s with the jaspPower module "
+"version %3$s and the bfpwr R package version %4$s %5$s."
+msgstr ""
+"該設計分析使用 JASP（jaspPower 模組版本 %1$s）和 bfpwr R 軟體包（版本 "
+"%2$s）。"
 
 msgid "not available"
 msgstr "不可用"
@@ -622,7 +647,8 @@ msgstr "R 程式碼"
 msgid "Unable to generate R code: %1$s"
 msgstr "無法生成 R 程式碼：%1$s"
 
-msgid "Decision Probabilities by Sample Size"
+#, fuzzy
+msgid "Evidence Probabilities by Sample Size"
 msgstr "按樣本量的決策機率"
 
 msgid ""
@@ -639,14 +665,12 @@ msgstr "樣本數為"
 msgid "Probability"
 msgstr "機率"
 
-msgid "Outcome"
-msgstr "結果"
-
-msgid "Decision Probabilities by Proportion"
+#, fuzzy
+msgid "Evidence Probabilities by Proportion"
 msgstr "按比例的決策機率"
 
 #, fuzzy
-msgid "Decision Probabilities by Effect Size"
+msgid "Evidence Probabilities by Effect Size"
 msgstr "以效果量為變項的檢定力"
 
 msgid ""
@@ -739,31 +763,31 @@ msgid ""
 msgstr "樣本量比率導致第 2 組樣本量小於 2。"
 
 #, fuzzy
-msgid "independent samples t-test"
+msgid "independent-samples $t$-test"
 msgstr "獨立樣本 T 檢定"
 
 #, fuzzy
-msgid "paired samples t-test"
+msgid "paired-samples $t$-test"
 msgstr "成對樣本 t 檢定"
 
 #, fuzzy
-msgid "one sample t-test"
+msgid "one-sample $t$-test"
 msgstr "單一樣本 t 檢定"
 
 #, fuzzy
-msgid "independent samples z-test"
+msgid "independent-samples $z$-test"
 msgstr "獨立樣本 T 檢定"
 
 #, fuzzy
-msgid "paired samples z-test"
+msgid "paired-samples $z$-test"
 msgstr "成對樣本 t 檢定"
 
 #, fuzzy
-msgid "one sample z-test"
+msgid "one-sample $z$-test"
 msgstr "單一樣本 z 檢定"
 
 #, fuzzy
-msgid "one sample proportion test"
+msgid "one-sample proportion test"
 msgstr "單一樣本比例檢定"
 
 msgid "general z-approximation"
@@ -786,31 +810,6 @@ msgstr "H₁ 下的設計先驗"
 
 msgid "Design Prior Under H₀"
 msgstr "H₀ 下的設計先驗"
-
-#, fuzzy
-msgid "Directional"
-msgstr "說明"
-
-msgid "Point null"
-msgstr "點零假設"
-
-#, fuzzy
-msgid "θ ≥ θ₀, θ₀ = %1$s"
-msgstr "θ >= θ₀，θ₀ = %1$s"
-
-#, fuzzy
-msgid "θ ≤ θ₀, θ₀ = %1$s"
-msgstr "θ >= θ₀，θ₀ = %1$s"
-
-msgid "θ₀ = %1$s"
-msgstr "θ₀ = %1$s"
-
-#, fuzzy
-msgid "p ≤ p₀, p₀ = %1$s"
-msgstr "p <= p₀，p₀ = %1$s"
-
-msgid "p₀ = %1$s"
-msgstr "p₀ = %1$s"
 
 msgid "Beta"
 msgstr "Beta"
@@ -854,11 +853,23 @@ msgid "mode = %1$s"
 msgstr "N = %1$s"
 
 #, fuzzy
-msgid "modes = %1$s and %2$s"
+msgid "modes = (%1$s, %2$s)"
 msgstr "均值 = %1$s，標準差 = %2$s"
 
 msgid "p = %1$s"
 msgstr "p = %1$s"
+
+#, fuzzy
+msgid "p ≤ %1$s"
+msgstr "p = %1$s"
+
+#, fuzzy
+msgid "θ ≥ %1$s"
+msgstr "θ₀ = %1$s"
+
+#, fuzzy
+msgid "θ ≤ %1$s"
+msgstr "θ₀ = %1$s"
 
 msgid "Analysis Prior Under H₀"
 msgstr "H₀ 下的分析先驗"
@@ -872,10 +883,12 @@ msgstr "貝葉斯因子序貫設計"
 msgid "Sample Size Operating Characteristics"
 msgstr "樣本量操作特徵"
 
-msgid "Cumulative Decision Probabilities by Look"
+#, fuzzy
+msgid "Cumulative Evidence Probabilities by Look"
 msgstr "按分析階段的累積決策機率"
 
-msgid "New Stop Probabilities by Look"
+#, fuzzy
+msgid "Incremental Stopping Probabilities by Look"
 msgstr "按分析階段的新停止機率"
 
 msgid "Stopping Boundaries"
@@ -1084,10 +1097,11 @@ msgstr ""
 "累積機率表示研究在每個分析階段之前已停止的機會。無定論列是尚未逾越任何停止規"
 "則的機會。"
 
+#, fuzzy
 msgid ""
-"New stop probabilities isolate decisions first made at a given look. Summing "
-"them over looks gives the cumulative stopping probability for the "
-"corresponding decision."
+"Each row gives the probability of first reaching an evidence threshold at "
+"that look. Summing these probabilities over looks gives the cumulative "
+"probability of stopping at that threshold."
 msgstr ""
 "新停止機率單獨列出在給定分析階段首次作出的決策。對它們按分析階段求和即得到相"
 "應決策的累積停止機率。"
@@ -1179,7 +1193,8 @@ msgid ""
 msgstr ""
 "機率累積到所選最終分析階段：N = %1$s。各行使用 H₁ 或 H₀ 下相應的設計先驗。"
 
-msgid "Unable to compute cumulative decision probabilities: %1$s"
+#, fuzzy
+msgid "Unable to compute cumulative evidence probabilities: %1$s"
 msgstr "無法計算累積決策機率：%1$s"
 
 msgid "Unable to compute incremental stagewise stops: %1$s"
@@ -1191,15 +1206,22 @@ msgstr "設計先驗：%1$s"
 msgid "Look"
 msgstr "分析階段"
 
+msgid "Evidence for H₁"
+msgstr "支援 H₁ 的證據"
+
+msgid "Evidence for H₀"
+msgstr "支援 H₀ 的證據"
+
 msgid "Any Stop"
 msgstr "任何停止"
 
 msgid "Unable to compute stopping boundaries: %1$s"
 msgstr "無法計算停止邊界：%1$s"
 
+#, fuzzy
 msgid ""
 "Boundaries are shown on the test-statistic scale. Empty cells mean no finite "
-"statistic reaches the decision rule at that look."
+"statistic reaches that evidence threshold at that look."
 msgstr ""
 "邊界以檢驗統計量尺度顯示。空格表示在該分析階段沒有有限統計量達到決策規則。"
 
@@ -1231,80 +1253,121 @@ msgid ""
 "could not be completed with the current settings."
 msgstr "無法生成報告，因為無法使用當前設定完成貝葉斯因子序貫設計。"
 
-msgid "sequential"
-msgstr "序貫"
+msgid ""
+"We performed a sequential Bayes factor design calculation to determine the "
+"required maximum sample size for %1$s."
+msgstr ""
+
+msgid "We performed a sequential Bayes factor design calculation for %1$s."
+msgstr ""
 
 msgid ""
-"The design targeted conclusive evidence probabilities of %1$s under H₁ and "
-"%2$s under H₀."
-msgstr "該設計以 H₁ 下確定性證據機率 %1$s 和 H₀ 下 %2$s 為目標。"
+"Sample sizes and batch sizes count participants (each participant providing "
+"two paired observations)."
+msgstr ""
+
+msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
+msgstr ""
 
 msgid ""
-"The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and "
-"stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+"Sample sizes and batch sizes are expressed in the units used to define the "
+"unit information SD."
+msgstr ""
+
+msgid "Sample sizes and batch sizes count observations in the single sample."
+msgstr ""
+
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)"
+msgstr ""
+
+msgid ""
+"The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, "
+"using %4$s."
+msgstr ""
+
+msgid ""
+"The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The search did not reach the target probability of conclusive evidence for "
+"%1$s within the specified sample-size range."
+msgstr ""
+"此表報告在計劃的分析階段達到目標確定性證據機率所需的最大樣本量時間安排。"
+
+#, fuzzy
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
+msgstr "均值 = %1$s，標準差 = %2$s"
+
+#, fuzzy
+msgid "$n_max = %1$s$"
+msgstr "N = %1$s"
+
+msgid "The selected maximum sample size of %1$s did not meet both targets."
+msgstr ""
+
+msgid ""
+"The smallest planned maximum sample size that met both targets was %1$s."
+msgstr ""
+
+msgid "Both targets were met at the selected maximum sample size of %1$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ "
+"and $n_min,2 = %3$s$ to %4$s, using %5$s."
 msgstr ""
 "該設計從 n_min,1 = %1$s 和 n_min,2 = %2$s 開始，使用 %3$s，並在 n_max,1 = "
 "%4$s 和 n_max,2 = %5$s 處停止。"
 
-msgid ""
-"The design started at n_min = %1$s, used %2$s, and stopped at n_max = %3$s."
-msgstr "該設計從 n_min = %1$s 開始，使用 %2$s，並在 n_max = %3$s 處停止。"
-
 #, fuzzy
 msgid ""
-"The requested BF target was not reached within the upper search bound for "
-"%1$s; the corresponding results are evaluated at that bound."
-msgstr ""
-"在 %1$s 的所選最大樣本量內無法達到所請求的 BF 目標；依賴達到目標的條目留空。"
-
-#, fuzzy
-msgid ""
-"Under the %1$s design prior, the design started at n_min,1 = %2$s and "
-"n_min,2 = %3$s, used %4$s, and stopped at n_max,1 = %5$s and n_max,2 = %6$s."
-msgstr ""
-"該設計從 n_min,1 = %1$s 和 n_min,2 = %2$s 開始，使用 %3$s，並在 n_max,1 = "
-"%4$s 和 n_max,2 = %5$s 處停止。"
-
-#, fuzzy
-msgid ""
-"Under the %1$s design prior, the design started at n_min = %2$s, used %3$s, "
-"and stopped at n_max = %4$s."
+"Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to "
+"$n_max = %4$s$, using %3$s."
 msgstr "該設計從 n_min = %1$s 開始，使用 %2$s，並在 n_max = %3$s 處停止。"
 
 msgid "a single planned look"
 msgstr "單次計劃分析"
 
-msgid "batches of %1$s for n₁ and %2$s for n₂"
+#, fuzzy
+msgid "batches of %1$s in group 1 and %2$s in group 2"
 msgstr "n₁ 的批次 %1$s 和 n₂ 的批次 %2$s"
 
-msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
-msgstr "n₁ 的批次大小增量 %1$s 和 n₂ 的增量 %2$s"
+#, fuzzy
+msgid ""
+"group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive "
+"looks"
+msgstr "組別樣本數分別為 %1$s 與 %2$s，"
 
 #, fuzzy
 msgid "batches of %1$s"
 msgstr "%1$s 的樣本數"
 
-msgid "batch-size increments of %1$s"
-msgstr "批次大小增量 %1$s"
+#, fuzzy
+msgid "sample sizes of %1$s at successive looks"
+msgstr "至少 %s 的樣本數"
 
+#, fuzzy
 msgid ""
-"Under the H₁ design prior, the expected sample sizes were n₁ = %1$s (SD = "
-"%2$s) and n₂ = %3$s (SD = %4$s); under the H₀ design prior, the expected "
-"sample sizes were n₁ = %5$s (SD = %6$s) and n₂ = %7$s (SD = %8$s)."
+"Under the H₁ design prior, the expected sample sizes were $E(n₁) = %1$s$ "
+"($SD(n₁) = %2$s$) and $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under the H₀ design "
+"prior, they were $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) and $E(n₂) = %7$s$ "
+"($SD(n₂) = %8$s$)."
 msgstr ""
 "在 H₁ 設計先驗下，期望樣本量為 n₁ = %1$s（標準差 = %2$s）和 n₂ = %3$s（標準"
 "差 = %4$s）；在 H₀ 設計先驗下，期望樣本量為 n₁ = %5$s（標準差 = %6$s）和 n₂ "
 "= %7$s（標準差 = %8$s）。"
 
+#, fuzzy
 msgid ""
-"Under the H₁ design prior, the expected sample size was %1$s (SD = %2$s); "
-"under the H₀ design prior, the expected sample size was %3$s (SD = %4$s)."
+"Under the H₁ design prior, the expected sample size was $E(n) = %1$s$ "
+"($SD(n) = %2$s$). Under the H₀ design prior, it was $E(n) = %3$s$ ($SD(n) = "
+"%4$s$)."
 msgstr ""
 "在 H₁ 設計先驗下，期望樣本量為 %1$s（標準差 = %2$s）；在 H₀ 設計先驗下，期望"
 "樣本量為 %3$s（標準差 = %4$s）。"
-
-msgid "%1$s to %2$s"
-msgstr "%1$s 至 %2$s"
 
 msgid ""
 "R code could not be generated because the sequential design could not be "
@@ -1318,12 +1381,10 @@ msgid "Cumulative probability"
 msgstr "累積機率"
 
 msgid ""
-"The curves accumulate over planned looks: conclusive and misleading curves "
-"increase as studies stop for those outcomes, while the inconclusive curve "
-"decreases as decisions are made."
+"The conclusive and misleading curves show the probabilities of having "
+"reached the corresponding evidence threshold by each look. The inconclusive "
+"curve shows the probability of reaching neither threshold by that look."
 msgstr ""
-"曲線隨計劃分析累積：隨著研究因那些結果而停止，確定性曲線和誤導性曲線上升，而"
-"無定論曲線隨決策作出而下降。"
 
 msgid "No finite stopping boundaries are available for the current settings."
 msgstr "當前設定沒有可用的有限停止邊界。"
@@ -2090,26 +2151,11 @@ msgstr "BF₀₁ ≥ %1$s"
 msgid "The analysis prior '%1$s' is not available for z-tests."
 msgstr ""
 
-msgid ""
-"A one-sided point analysis prior must lie strictly on the H₁ side of the "
-"null value."
-msgstr ""
-
 msgid "Point proportion"
 msgstr "點比例"
 
 msgid "a = %1$s, b = %2$s, lower = %3$s, upper = %4$s"
 msgstr "a = %1$s，b = %2$s，下 = %3$s，上 = %4$s"
-
-msgid "Bayes Factor Evidence"
-msgstr "貝葉斯因子證據"
-
-msgid "Null"
-msgstr "零假設"
-
-#, fuzzy
-msgid "Alternative"
-msgstr "對立假設"
 
 msgid "Explanation:"
 msgstr "說明："
@@ -2872,6 +2918,200 @@ msgid ""
 "from the target power."
 msgstr "由於樣本數進位的緣故，實際的檢定力可能會偏離目標檢定力。"
 
+#, fuzzy
+msgid "%1$s trial"
+msgid_plural "%1$s trials"
+msgstr[0] "%1$s：%2$s"
+
+#, fuzzy
+msgid "%1$s information unit"
+msgid_plural "%1$s information units"
+msgstr[0] "資訊單位"
+
+msgid "%1$s observation in total"
+msgid_plural "%1$s observations in total"
+msgstr[0] ""
+
+msgid "%1$s participant (providing two paired observations)"
+msgid_plural ""
+"%1$s participants (each participant providing two paired observations)"
+msgstr[0] ""
+
+#~ msgid "Decision Rule"
+#~ msgstr "決策規則"
+
+#~ msgid "Bayes Factor Decision"
+#~ msgstr "貝葉斯因子決策"
+
+#~ msgid ""
+#~ "The observed-data analysis applies the planned sequential decision rule "
+#~ "to the current data. It is an interim or final decision for the observed "
+#~ "study, not an operating characteristic of the design."
+#~ msgstr ""
+#~ "觀測資料分析將計劃的序貫決策規則應用於當前資料。它是觀測研究的中期或最終決"
+#~ "策，而非設計的操作特徵。"
+
+#~ msgid ""
+#~ "The observed-data analysis applies the planned fixed-design Bayes factor "
+#~ "rule to the current data. It is the decision for this observed study, not "
+#~ "an operating characteristic of the design."
+#~ msgstr ""
+#~ "觀測資料分析將計劃的固定設計貝葉斯因子規則應用於當前資料。它是該觀測研究的"
+#~ "決策，而非設計的操作特徵。"
+
+#~ msgid ""
+#~ "Sequential decisions use the configured BF thresholds for the current "
+#~ "observed data."
+#~ msgstr "序貫決策對當前觀測資料使用已配置的 BF 閾值。"
+
+#~ msgid "Decision"
+#~ msgstr "決策"
+
+#~ msgid "N₁ = %1$s and N₂ = %2$s"
+#~ msgstr "N₁ = %1$s 且 N₂ = %2$s"
+
+#~ msgid "fixed-sample"
+#~ msgstr "固定樣本"
+
+#~ msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
+#~ msgstr "一個 %1$s 貝葉斯因子設計 %2$s 一個 %3$s %4$s %5$s。"
+
+#~ msgid "specified"
+#~ msgstr "已指定"
+
+#~ msgid "evaluated"
+#~ msgstr "已評估"
+
+#~ msgid "used %1$s"
+#~ msgstr "使用 %1$s"
+
+#~ msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
+#~ msgstr "使用 %1$s ~ 正態（均值 = %2$s，標準差 = %3$s）"
+
+#~ msgid "placed all mass at %1$s = %2$s"
+#~ msgstr "將所有質量置於 %1$s = %2$s"
+
+#~ msgid "%1$s > %2$s"
+#~ msgstr "%1$s > %2$s"
+
+#~ msgid "%1$s ≤ %2$s"
+#~ msgstr "%1$s ≤ %2$s"
+
+#~ msgid "%1$s < %2$s"
+#~ msgstr "%1$s < %2$s"
+
+#~ msgid "%1$s ≥ %2$s"
+#~ msgstr "%1$s ≥ %2$s"
+
+#~ msgid "The design evaluated %1$s."
+#~ msgstr "該設計評估了 %1$s。"
+
+#, fuzzy
+#~ msgid ""
+#~ "The design selected %1$s, the smallest sample size that reaches target "
+#~ "conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
+#~ msgstr ""
+#~ "該設計選擇 %1$s 以實現在 H₁ 下確定性證據機率為 %2$s、在 H₀ 下為 %3$s 的目"
+#~ "標。"
+
+#, fuzzy
+#~ msgid ""
+#~ "The design selected %1$s to target a conclusive evidence probability of "
+#~ "%2$s under %3$s; both design priors were evaluated at this sample size."
+#~ msgstr ""
+#~ "該設計選擇 %1$s 以實現在 H₁ 下確定性證據機率為 %2$s、在 H₀ 下為 %3$s 的目"
+#~ "標。"
+
+#~ msgid ""
+#~ "The design selected %1$s to target conclusive evidence probabilities of "
+#~ "%2$s under H₁ and %3$s under H₀."
+#~ msgstr ""
+#~ "該設計選擇 %1$s 以實現在 H₁ 下確定性證據機率為 %2$s、在 H₀ 下為 %3$s 的目"
+#~ "標。"
+
+#~ msgid ""
+#~ "The design selected %1$s for the H₁ planning target and %2$s for the H₀ "
+#~ "planning target, with target conclusive evidence probabilities of %3$s "
+#~ "and %4$s, respectively."
+#~ msgstr ""
+#~ "該設計為 H₁ 規劃目標選擇 %1$s，為 H₀ 規劃目標選擇 %2$s，目標確定性證據機率"
+#~ "分別為 %3$s 和 %4$s。"
+
+#~ msgid "Outcome"
+#~ msgstr "結果"
+
+#, fuzzy
+#~ msgid "Directional"
+#~ msgstr "說明"
+
+#~ msgid "Point null"
+#~ msgstr "點零假設"
+
+#, fuzzy
+#~ msgid "θ ≥ θ₀, θ₀ = %1$s"
+#~ msgstr "θ >= θ₀，θ₀ = %1$s"
+
+#, fuzzy
+#~ msgid "θ ≤ θ₀, θ₀ = %1$s"
+#~ msgstr "θ >= θ₀，θ₀ = %1$s"
+
+#, fuzzy
+#~ msgid "p ≤ p₀, p₀ = %1$s"
+#~ msgstr "p <= p₀，p₀ = %1$s"
+
+#~ msgid "p₀ = %1$s"
+#~ msgstr "p₀ = %1$s"
+
+#~ msgid "sequential"
+#~ msgstr "序貫"
+
+#~ msgid ""
+#~ "The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and "
+#~ "stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+#~ msgstr ""
+#~ "該設計從 n_min,1 = %1$s 和 n_min,2 = %2$s 開始，使用 %3$s，並在 n_max,1 = "
+#~ "%4$s 和 n_max,2 = %5$s 處停止。"
+
+#~ msgid ""
+#~ "The design started at n_min = %1$s, used %2$s, and stopped at n_max = "
+#~ "%3$s."
+#~ msgstr "該設計從 n_min = %1$s 開始，使用 %2$s，並在 n_max = %3$s 處停止。"
+
+#, fuzzy
+#~ msgid ""
+#~ "The requested BF target was not reached within the upper search bound for "
+#~ "%1$s; the corresponding results are evaluated at that bound."
+#~ msgstr ""
+#~ "在 %1$s 的所選最大樣本量內無法達到所請求的 BF 目標；依賴達到目標的條目留"
+#~ "空。"
+
+#~ msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
+#~ msgstr "n₁ 的批次大小增量 %1$s 和 n₂ 的增量 %2$s"
+
+#~ msgid "batch-size increments of %1$s"
+#~ msgstr "批次大小增量 %1$s"
+
+#~ msgid "%1$s to %2$s"
+#~ msgstr "%1$s 至 %2$s"
+
+#~ msgid ""
+#~ "The curves accumulate over planned looks: conclusive and misleading "
+#~ "curves increase as studies stop for those outcomes, while the "
+#~ "inconclusive curve decreases as decisions are made."
+#~ msgstr ""
+#~ "曲線隨計劃分析累積：隨著研究因那些結果而停止，確定性曲線和誤導性曲線上升，"
+#~ "而無定論曲線隨決策作出而下降。"
+
+#~ msgid "Bayes Factor Evidence"
+#~ msgstr "貝葉斯因子證據"
+
+#~ msgid "Null"
+#~ msgstr "零假設"
+
+#, fuzzy
+#~ msgid "Alternative"
+#~ msgstr "對立假設"
+
 #~ msgid "%1$s ~ Normal-moment(spread = %2$s, modes = ±%3$s)"
 #~ msgstr "%1$s ~ 正態矩（擴散 = %2$s，眾數 = ±%3$s）"
 
@@ -2974,9 +3214,6 @@ msgstr "由於樣本數進位的緣故，實際的檢定力可能會偏離目標
 
 #~ msgid "sample sizes of %s"
 #~ msgstr "樣本數 %s"
-
-#~ msgid "sample sizes of at least %s"
-#~ msgstr "至少 %s 的樣本數"
 
 #~ msgid "Cohen's"
 #~ msgstr "Cohen's"

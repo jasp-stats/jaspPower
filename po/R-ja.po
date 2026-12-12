@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspPower 0.19.2\n"
-"POT-Creation-Date: 2026-11-14 03:35\n"
+"POT-Creation-Date: 2026-12-12 03:40\n"
 "PO-Revision-Date: 2026-11-28 18:20+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/jasppower-"
@@ -16,7 +16,8 @@ msgstr ""
 msgid "Bayes Factor Design"
 msgstr "ベイズファクターデザイン"
 
-msgid "Bayes Factor Decision Probabilities"
+#, fuzzy
+msgid "Bayes Factor Evidence Probabilities"
 msgstr "ベイズファクターの判定確率"
 
 msgid "Design Specification"
@@ -65,8 +66,8 @@ msgstr "ユーザ指定"
 msgid "Design Prior"
 msgstr "デザイン事前分布"
 
-msgid "Decision Rule"
-msgstr "判定規則"
+msgid "Evidence Threshold"
+msgstr ""
 
 msgid "Target Probability"
 msgstr "目標確率"
@@ -74,16 +75,8 @@ msgstr "目標確率"
 msgid "Achieved Probability"
 msgstr "達成された確率"
 
-msgid "Bayes Factor Decision"
-msgstr "ベイズファクターによる判定"
-
-msgid "Evidence for H₀"
-msgstr "H₀ の証拠"
-
-msgid "Evidence for H₁"
-msgstr "H₁ の証拠"
-
-msgid "Unable to compute Bayes factor decision probabilities: %1$s"
+#, fuzzy
+msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
 msgstr "ベイズファクターの判定確率を計算できません: %1$s"
 
 msgid ""
@@ -163,9 +156,10 @@ msgstr "%1$s: %2$s"
 msgid "Error:"
 msgstr "エラー:"
 
+#, fuzzy
 msgid ""
-"This table reports the smallest fixed-design sample size that reaches the "
-"target probability of conclusive evidence for each design prior."
+"This table reports the selected sample size and the target and achieved "
+"probabilities of conclusive evidence under each design prior."
 msgstr ""
 "この表は、各デザイン事前分布について、目標とする決定的な証拠の確率に到達する"
 "最小の固定デザインのサンプルサイズを示しています。"
@@ -205,22 +199,15 @@ msgid ""
 msgstr "要約統計量は、観測されたベイズファクターの計算に使うデータの要約です。"
 
 msgid ""
-"The observed-data analysis applies the planned sequential decision rule to "
-"the current data. It is an interim or final decision for the observed study, "
-"not an operating characteristic of the design."
+"The observed Bayes factor is compared with the planned evidence thresholds "
+"to determine whether to stop for either hypothesis or continue sampling."
 msgstr ""
-"観測データの分析は、計画した逐次的な判定規則を現在のデータに当てはめたもので"
-"す。これは観測された研究についての中間または最終の判定であり、デザインの運用"
-"特性ではありません。"
 
 msgid ""
-"The observed-data analysis applies the planned fixed-design Bayes factor "
-"rule to the current data. It is the decision for this observed study, not an "
-"operating characteristic of the design."
+"The observed Bayes factor is compared with the planned evidence thresholds "
+"to determine whether the data provide evidence for either hypothesis or "
+"remain inconclusive."
 msgstr ""
-"観測データの分析は、計画した固定デザインのベイズファクターの規則を現在のデー"
-"タに当てはめたものです。これは観測されたこの研究についての判定であり、デザイ"
-"ンの運用特性ではありません。"
 
 msgid "Observed Data Analysis"
 msgstr "観測データの分析"
@@ -243,15 +230,20 @@ msgid ""
 msgstr "t検定では、推定値は分析スケール上の標準化平均差です。"
 
 msgid ""
-"Sequential decisions use the configured BF thresholds for the current "
-"observed data."
-msgstr "逐次的な判定には、現在の観測データに対して設定済みのBFの閾値を使います。"
+"The stopping action is based on the observed Bayes factor and the specified "
+"evidence thresholds."
+msgstr ""
 
 msgid "Statistical Test"
 msgstr "統計的検定"
 
-msgid "Decision"
-msgstr "判定"
+#, fuzzy
+msgid "Stopping Action"
+msgstr "中止境界"
+
+#, fuzzy
+msgid "Evidence"
+msgstr "H₀ の証拠"
 
 msgid "Independent Samples T-Test"
 msgstr "対応のないt検定"
@@ -457,13 +449,16 @@ msgid ""
 "The z-test treats the standard deviation as known; the estimate is the "
 "standardized mean difference (Cohen's d)."
 msgstr ""
-"z検定では標準偏差を既知として扱います。推定値は標準化平均差(コーエンのd)です"
-"。"
+"z検定では標準偏差を既知として扱います。推定値は標準化平均差(コーエンのd)で"
+"す。"
 
-msgid "N₁ = %1$s and N₂ = %2$s"
-msgstr "N₁ = %1$s、N₂ = %2$s"
+msgid ""
+"$n₁ = %1$s$ in group 1 and $n₂ = %2$s$ in group 2 (%3$s observations in "
+"total)"
+msgstr ""
 
-msgid "N = %1$s"
+#, fuzzy
+msgid "$n = %1$s$"
 msgstr "N = %1$s"
 
 msgid "Report"
@@ -483,31 +478,19 @@ msgstr ""
 "すべてのデザイン事前分布についてベイズファクターデザインを完了できなかったた"
 "め、レポートを生成できませんでした。"
 
-msgid "fixed-sample"
-msgstr "固定標本"
-
 msgid "Unable to generate report: %1$s"
 msgstr "レポートを生成できません: %1$s"
 
-msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
-msgstr "%1$s のベイズファクターデザインで、%3$s %4$s %5$s を %2$s。"
-
-msgid "general z-test (with UISD = %1$s)"
-msgstr "一般のz検定 (UISD = %1$s)"
-
 msgid ""
-"%1$s on the standardized mean difference (Cohen's d) scale, treating the "
-"standard deviation as known"
-msgstr "標準偏差を既知として扱った、標準化平均差(コーエンのd)のスケールでの %1$s"
+"We performed a fixed Bayes factor design calculation to determine the "
+"required sample size for %1$s."
+msgstr ""
 
-msgid "%1$s on the raw scale (with known σ = %2$s)"
-msgstr "元の単位のスケールでの %1$s (既知の σ = %2$s)"
+msgid "We performed a fixed Bayes factor design calculation for %1$s."
+msgstr ""
 
-msgid "specified"
-msgstr "指定しました"
-
-msgid "evaluated"
-msgstr "評価しました"
+msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
+msgstr ""
 
 msgid "one-sided"
 msgstr "片側"
@@ -515,113 +498,161 @@ msgstr "片側"
 msgid "two-sided"
 msgstr "両側"
 
-msgid "(H₁: %1$s %2$s %3$s)"
-msgstr "(H₁: %1$s %2$s %3$s)"
+msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
+msgstr ""
 
-msgid "The analysis prior for H₀ %1$s, and the analysis prior for H₁ %2$s."
+#, fuzzy
+msgid "general $z$-test (with $UISD = %1$s$)"
+msgstr "一般のz検定 (UISD = %1$s)"
+
+#, fuzzy
+msgid "%1$s of the standardized mean difference $δ$"
+msgstr "標準化平均差"
+
+#, fuzzy
+msgid ""
+"%1$s on the standardized mean difference scale (Cohen's $d$, with the "
+"standard deviation treated as known)"
+msgstr ""
+"標準偏差を既知として扱った、標準化平均差(コーエンのd)のスケールでの %1$s"
+
+#, fuzzy
+msgid "%1$s on the raw scale (with known $σ = %2$s$)"
+msgstr "元の単位のスケールでの %1$s (既知の σ = %2$s)"
+
+#, fuzzy
+msgid ""
+"The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ "
+"assumed %2$s. [analysis prior justification]"
 msgstr "H₀ の分析事前分布は %1$s、H₁ の分析事前分布は %2$s。"
 
-msgid "The design prior for H₀ %1$s, and the design prior for H₁ %2$s."
+#, fuzzy
+msgid ""
+"The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed "
+"%2$s. [design prior justification]"
 msgstr "H₀ のデザイン事前分布は %1$s、H₁ のデザイン事前分布は %2$s。"
 
-msgid "used %1$s, truncated to %2$s"
+#, fuzzy
+msgid "%1$s truncated to $%2$s$"
 msgstr "%1$s を %2$s に切断して使用"
 
-msgid "%1$s ~ Cauchy(location = %2$s, scale = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
 msgstr "%1$s ~ Cauchy(位置 = %2$s, 尺度 = %3$s)"
 
-msgid "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)"
+#, fuzzy
+msgid "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$"
 msgstr "%1$s ~ Student-t(位置 = %2$s, 尺度 = %3$s, df = %4$s)"
 
-msgid "%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)"
+#, fuzzy
+msgid "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$"
 msgstr "%1$s ~ Normal-moment(位置 = %2$s, 広がり = %3$s, %4$s)"
 
-msgid "used %1$s"
-msgstr "%1$s を使用"
-
-msgid "%1$s ~ Normal(mean = %2$s, SD = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$"
 msgstr "%1$s ~ Normal(平均 = %2$s, SD = %3$s)"
 
-msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
-msgstr "%1$s ~ Normal(平均 = %2$s, SD = %3$s) を使用"
-
-msgid "used %1$s, truncated to %2$s ≤ p ≤ %3$s"
+#, fuzzy
+msgid "%1$s truncated to $%2$s ≤ p ≤ %3$s$"
 msgstr "%1$s を %2$s ≤ p ≤ %3$s に切断して使用"
 
-msgid "placed all mass at %1$s = %2$s"
-msgstr "確率質量のすべてを %1$s = %2$s に置く"
+#, fuzzy
+msgid "$%1$s = %2$s$"
+msgstr "%1$s - %2$s"
 
-msgid "%1$s ~ Beta(a = %2$s, b = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
 msgstr "%1$s ~ Beta(a = %2$s, b = %3$s)"
 
-msgid "%1$s > %2$s"
-msgstr "%1$s > %2$s"
-
-msgid "%1$s ≤ %2$s"
-msgstr "%1$s ≤ %2$s"
-
-msgid "%1$s < %2$s"
-msgstr "%1$s < %2$s"
-
-msgid "%1$s ≥ %2$s"
-msgstr "%1$s ≥ %2$s"
-
+#, fuzzy
 msgid ""
-"The design used evidence thresholds of BF₁₀ ≥ %1$s for H₁ and BF₀₁ ≥ %2$s "
-"for H₀ (equivalently, BF₁₀ ≤ %3$s)."
+"The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the "
+"threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
 msgstr ""
 "このデザインでは、H₁ について BF₁₀ ≥ %1$s、H₀ について BF₀₁ ≥ %2$s を証拠の閾"
 "値としました(同じことですが BF₁₀ ≤ %3$s)。"
 
-msgid "The design evaluated %1$s."
-msgstr "このデザインでは %1$s を評価しました。"
+#, fuzzy
+msgid "The prespecified sample size was %1$s."
+msgstr "サンプルサイズ %1$s"
 
 msgid ""
-"The design selected %1$s, the smallest sample size that reaches target "
-"conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
+"The required sample size was %1$s. We evaluated both design priors at this "
+"sample size."
 msgstr ""
-"このデザインでは、H₁ のもとで %2$s、H₀ のもとで %3$s という決定的な証拠の目標"
-"確率に到達する最小のサンプルサイズとして、%1$s を選びました。"
 
-msgid ""
-"The design selected %1$s to target a conclusive evidence probability of %2$s "
-"under %3$s; both design priors were evaluated at this sample size."
+#, fuzzy
+msgid "The selected sample size was %1$s."
+msgstr "サンプルサイズ %1$s"
+
+msgid "The selected sample size of %1$s did not meet both targets."
 msgstr ""
-"このデザインでは、%3$s のもとで %2$s の決定的な証拠の確率を目標として %1$s を"
-"選びました。両方のデザイン事前分布を、このサンプルサイズで評価しています。"
 
-msgid ""
-"The design selected %1$s to target conclusive evidence probabilities of %2$s "
-"under H₁ and %3$s under H₀."
+msgid "Both targets were met at the selected sample size of %1$s."
 msgstr ""
-"このデザインでは、H₁ のもとで %2$s、H₀ のもとで %3$s の決定的な証拠の確率を目"
-"標として %1$s を選びました。"
 
-msgid ""
-"The design selected %1$s for the H₁ planning target and %2$s for the H₀ "
-"planning target, with target conclusive evidence probabilities of %3$s and "
-"%4$s, respectively."
+#, fuzzy
+msgid "The smallest sample size that met both targets was %1$s."
+msgstr "サンプルサイズの増分は 1 以上でなければなりません。"
+
+msgid "The required sample size was %1$s under each hypothesis."
 msgstr ""
-"このデザインでは、H₁ の計画目標に %1$s、H₀ の計画目標に %2$s を選び、決定的な"
-"証拠の目標確率をそれぞれ %3$s、%4$s としました。"
 
+#, fuzzy
+msgid "The required sample size was %1$s under H₁ and %2$s under H₀."
+msgstr ""
+"このデザインでは、H₁ のもとで %1$s、H₀ のもとで %2$s の決定的な証拠の確率を目"
+"標としました。"
+
+msgid "The target probability of conclusive evidence was %1$s."
+msgstr ""
+
+#, fuzzy
+msgid "The target probabilities of conclusive evidence were %1$s and %2$s."
+msgstr ""
+"このデザインでは、H₁ のもとで %1$s、H₀ のもとで %2$s の決定的な証拠の確率を目"
+"標としました。"
+
+#, fuzzy
+msgid "BF₁₀ ≤ %1$s"
+msgstr "BF₁₀ ≥ %1$s"
+
+#, fuzzy
+msgid "BF₀₁ ≤ %1$s"
+msgstr "BF₀₁ ≥ %1$s"
+
+#, fuzzy
+msgid "$Pr(%1$s | %2$s) %3$s$"
+msgstr "(H₁: %1$s %2$s %3$s)"
+
+#, fuzzy
 msgid ""
-"The achieved probability of conclusive evidence was %1$s under H₁ and %2$s "
-"under H₀; the probability of misleading evidence was %3$s under H₁ and %4$s "
-"under H₀."
+"The achieved probabilities of conclusive evidence were %1$s and %2$s. The "
+"probabilities of misleading evidence were %3$s and %4$s."
 msgstr ""
 "達成された決定的な証拠の確率は、H₁ のもとで %1$s、H₀ のもとで %2$s でした。"
 "誤った方向の証拠の確率は、H₁ のもとで %3$s、H₀ のもとで %4$s でした。"
 
-msgid ""
-"The design analysis used JASP with the jaspPower module version %1$s and the "
-"bfpwr R package version %2$s."
+msgid "n.d."
 msgstr ""
-"このデザイン分析には、JASP の jaspPower モジュール バージョン %1$s と bfpwr "
-"R パッケージ バージョン %2$s を使いました。"
 
 msgid "unknown"
 msgstr "不明"
+
+msgid "(JASP Team, %1$s)"
+msgstr ""
+
+#, fuzzy
+msgid "(%1$s, %2$s)"
+msgstr "%1$s: %2$s"
+
+#, fuzzy
+msgid ""
+"The design calculation used JASP version %1$s %2$s with the jaspPower module "
+"version %3$s and the bfpwr R package version %4$s %5$s."
+msgstr ""
+"このデザイン分析には、JASP の jaspPower モジュール バージョン %1$s と bfpwr "
+"R パッケージ バージョン %2$s を使いました。"
 
 msgid "not available"
 msgstr "利用できません"
@@ -635,7 +666,8 @@ msgstr "Rコード"
 msgid "Unable to generate R code: %1$s"
 msgstr "Rコードを生成できません: %1$s"
 
-msgid "Decision Probabilities by Sample Size"
+#, fuzzy
+msgid "Evidence Probabilities by Sample Size"
 msgstr "サンプルサイズごとの判定確率"
 
 msgid ""
@@ -651,13 +683,12 @@ msgstr "サンプルサイズ"
 msgid "Probability"
 msgstr "確率"
 
-msgid "Outcome"
-msgstr "アウトカム"
-
-msgid "Decision Probabilities by Proportion"
+#, fuzzy
+msgid "Evidence Probabilities by Proportion"
 msgstr "比率ごとの判定確率"
 
-msgid "Decision Probabilities by Effect Size"
+#, fuzzy
+msgid "Evidence Probabilities by Effect Size"
 msgstr "効果量ごとの判定確率"
 
 msgid ""
@@ -754,25 +785,32 @@ msgid ""
 msgstr ""
 "サンプルサイズの比により、2つ目の群のサンプルサイズが 2 未満になります。"
 
-msgid "independent samples t-test"
+#, fuzzy
+msgid "independent-samples $t$-test"
 msgstr "対応のないt検定"
 
-msgid "paired samples t-test"
+#, fuzzy
+msgid "paired-samples $t$-test"
 msgstr "対応のあるt検定"
 
-msgid "one sample t-test"
+#, fuzzy
+msgid "one-sample $t$-test"
 msgstr "1標本t検定"
 
-msgid "independent samples z-test"
+#, fuzzy
+msgid "independent-samples $z$-test"
 msgstr "対応のないz検定"
 
-msgid "paired samples z-test"
+#, fuzzy
+msgid "paired-samples $z$-test"
 msgstr "対応のあるz検定"
 
-msgid "one sample z-test"
+#, fuzzy
+msgid "one-sample $z$-test"
 msgstr "1標本z検定"
 
-msgid "one sample proportion test"
+#, fuzzy
+msgid "one-sample proportion test"
 msgstr "1標本の比率の検定"
 
 msgid "general z-approximation"
@@ -795,27 +833,6 @@ msgstr "H₁ のもとでのデザイン事前分布"
 
 msgid "Design Prior Under H₀"
 msgstr "H₀ のもとでのデザイン事前分布"
-
-msgid "Directional"
-msgstr "方向つき"
-
-msgid "Point null"
-msgstr "点帰無仮説"
-
-msgid "θ ≥ θ₀, θ₀ = %1$s"
-msgstr "θ ≥ θ₀, θ₀ = %1$s"
-
-msgid "θ ≤ θ₀, θ₀ = %1$s"
-msgstr "θ ≤ θ₀, θ₀ = %1$s"
-
-msgid "θ₀ = %1$s"
-msgstr "θ₀ = %1$s"
-
-msgid "p ≤ p₀, p₀ = %1$s"
-msgstr "p ≤ p₀, p₀ = %1$s"
-
-msgid "p₀ = %1$s"
-msgstr "p₀ = %1$s"
 
 msgid "Beta"
 msgstr "ベータ"
@@ -856,11 +873,24 @@ msgstr "広がり = %1$s, %2$s"
 msgid "mode = %1$s"
 msgstr "最頻値 = %1$s"
 
-msgid "modes = %1$s and %2$s"
+#, fuzzy
+msgid "modes = (%1$s, %2$s)"
 msgstr "最頻値 = %1$s と %2$s"
 
 msgid "p = %1$s"
 msgstr "p = %1$s"
+
+#, fuzzy
+msgid "p ≤ %1$s"
+msgstr "p = %1$s"
+
+#, fuzzy
+msgid "θ ≥ %1$s"
+msgstr "θ₀ = %1$s"
+
+#, fuzzy
+msgid "θ ≤ %1$s"
+msgstr "θ₀ = %1$s"
 
 msgid "Analysis Prior Under H₀"
 msgstr "H₀ のもとでの分析事前分布"
@@ -874,10 +904,12 @@ msgstr "ベイズファクター逐次デザイン"
 msgid "Sample Size Operating Characteristics"
 msgstr "サンプルサイズの運用特性"
 
-msgid "Cumulative Decision Probabilities by Look"
+#, fuzzy
+msgid "Cumulative Evidence Probabilities by Look"
 msgstr "中間解析ごとの累積判定確率"
 
-msgid "New Stop Probabilities by Look"
+#, fuzzy
+msgid "Incremental Stopping Probabilities by Look"
 msgstr "中間解析ごとの新規中止確率"
 
 msgid "Stopping Boundaries"
@@ -1110,10 +1142,11 @@ msgstr ""
 "累積確率は、各中間解析までに研究が中止されている確率を示します。「決定的でな"
 "い」の列は、まだどの中止規則も越えていない確率です。"
 
+#, fuzzy
 msgid ""
-"New stop probabilities isolate decisions first made at a given look. Summing "
-"them over looks gives the cumulative stopping probability for the "
-"corresponding decision."
+"Each row gives the probability of first reaching an evidence threshold at "
+"that look. Summing these probabilities over looks gives the cumulative "
+"probability of stopping at that threshold."
 msgstr ""
 "新規中止確率は、ある中間解析ではじめて下された判定だけを取り出したものです。"
 "中間解析にわたって足し合わせると、対応する判定の累積中止確率になります。"
@@ -1211,7 +1244,8 @@ msgstr ""
 "確率は、選択した最終の中間解析 N = %1$s までの累積値です。各行は H₁ または "
 "H₀ のもとでの対応するデザイン事前分布を使っています。"
 
-msgid "Unable to compute cumulative decision probabilities: %1$s"
+#, fuzzy
+msgid "Unable to compute cumulative evidence probabilities: %1$s"
 msgstr "累積の判定確率を計算できません: %1$s"
 
 msgid "Unable to compute incremental stagewise stops: %1$s"
@@ -1223,15 +1257,22 @@ msgstr "デザイン事前分布: %1$s"
 msgid "Look"
 msgstr "中間解析"
 
+msgid "Evidence for H₁"
+msgstr "H₁ の証拠"
+
+msgid "Evidence for H₀"
+msgstr "H₀ の証拠"
+
 msgid "Any Stop"
 msgstr "いずれかで中止"
 
 msgid "Unable to compute stopping boundaries: %1$s"
 msgstr "中止境界を計算できません: %1$s"
 
+#, fuzzy
 msgid ""
 "Boundaries are shown on the test-statistic scale. Empty cells mean no finite "
-"statistic reaches the decision rule at that look."
+"statistic reaches that evidence threshold at that look."
 msgstr ""
 "境界は検定統計量のスケールで示されています。空欄のセルは、その中間解析では有"
 "限の統計量が判定規則に到達しないことを意味します。"
@@ -1258,7 +1299,8 @@ msgstr "H₀ で中止: %1$s"
 msgid ""
 "Sequential bfpwr t-test calculations are performed on the effect-size scale "
 "centered at the null value."
-msgstr "bfpwr の逐次t検定の計算は、帰無値を中心とした効果量のスケールで行われます。"
+msgstr ""
+"bfpwr の逐次t検定の計算は、帰無値を中心とした効果量のスケールで行われます。"
 
 msgid ""
 "The report could not be generated because the Bayes factor sequential design "
@@ -1267,84 +1309,124 @@ msgstr ""
 "現在の設定ではベイズファクター逐次デザインを完了できなかったため、レポートを"
 "生成できませんでした。"
 
-msgid "sequential"
-msgstr "逐次"
-
 msgid ""
-"The design targeted conclusive evidence probabilities of %1$s under H₁ and "
-"%2$s under H₀."
+"We performed a sequential Bayes factor design calculation to determine the "
+"required maximum sample size for %1$s."
 msgstr ""
-"このデザインでは、H₁ のもとで %1$s、H₀ のもとで %2$s の決定的な証拠の確率を目"
-"標としました。"
 
-msgid ""
-"The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and "
-"stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+msgid "We performed a sequential Bayes factor design calculation for %1$s."
 msgstr ""
-"このデザインは n_min,1 = %1$s、n_min,2 = %2$s から始まり、%3$s を使って、"
-"n_max,1 = %4$s、n_max,2 = %5$s で終了しました。"
 
 msgid ""
-"The design started at n_min = %1$s, used %2$s, and stopped at n_max = %3$s."
+"Sample sizes and batch sizes count participants (each participant providing "
+"two paired observations)."
 msgstr ""
-"このデザインは n_min = %1$s から始まり、%2$s を使って、n_max = %3$s で終了し"
-"ました。"
 
-msgid ""
-"The requested BF target was not reached within the upper search bound for "
-"%1$s; the corresponding results are evaluated at that bound."
+msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
 msgstr ""
-"%1$s について、探索の上限の範囲では目標とするBFに到達しませんでした。対応する"
-"結果は、その上限で評価しています。"
 
 msgid ""
-"Under the %1$s design prior, the design started at n_min,1 = %2$s and "
-"n_min,2 = %3$s, used %4$s, and stopped at n_max,1 = %5$s and n_max,2 = %6$s."
+"Sample sizes and batch sizes are expressed in the units used to define the "
+"unit information SD."
+msgstr ""
+
+msgid "Sample sizes and batch sizes count observations in the single sample."
+msgstr ""
+
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)"
+msgstr ""
+
+msgid ""
+"The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, "
+"using %4$s."
+msgstr ""
+
+msgid ""
+"The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The search did not reach the target probability of conclusive evidence for "
+"%1$s within the specified sample-size range."
+msgstr ""
+"この表は、計画された中間解析で目標とする決定的な証拠の確率に到達するのに必要"
+"な、最大サンプルサイズの予定を示しています。"
+
+#, fuzzy
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
+msgstr "平均 = %1$s, sd = %2$s"
+
+#, fuzzy
+msgid "$n_max = %1$s$"
+msgstr "最頻値 = %1$s"
+
+msgid "The selected maximum sample size of %1$s did not meet both targets."
+msgstr ""
+
+msgid ""
+"The smallest planned maximum sample size that met both targets was %1$s."
+msgstr ""
+
+msgid "Both targets were met at the selected maximum sample size of %1$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ "
+"and $n_min,2 = %3$s$ to %4$s, using %5$s."
 msgstr ""
 "%1$s のデザイン事前分布のもとで、このデザインは n_min,1 = %2$s、n_min,2 = "
-"%3$s から始まり、%4$s を使って、n_max,1 = %5$s、n_max,2 = %6$s で終了しました"
-"。"
+"%3$s から始まり、%4$s を使って、n_max,1 = %5$s、n_max,2 = %6$s で終了しまし"
+"た。"
 
+#, fuzzy
 msgid ""
-"Under the %1$s design prior, the design started at n_min = %2$s, used %3$s, "
-"and stopped at n_max = %4$s."
+"Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to "
+"$n_max = %4$s$, using %3$s."
 msgstr ""
-"%1$s のデザイン事前分布のもとで、このデザインは n_min = %2$s から始まり"
-"、%3$s を使って、n_max = %4$s で終了しました。"
+"%1$s のデザイン事前分布のもとで、このデザインは n_min = %2$s から始まり、"
+"%3$s を使って、n_max = %4$s で終了しました。"
 
 msgid "a single planned look"
 msgstr "1回の計画された中間解析"
 
-msgid "batches of %1$s for n₁ and %2$s for n₂"
+#, fuzzy
+msgid "batches of %1$s in group 1 and %2$s in group 2"
 msgstr "n₁ について %1$s、n₂ について %2$s のバッチ"
 
-msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
-msgstr "n₁ について %1$s、n₂ について %2$s のバッチサイズの増分"
+#, fuzzy
+msgid ""
+"group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive "
+"looks"
+msgstr "群ごとのサンプルサイズがそれぞれ %1$s と %2$s、"
 
 msgid "batches of %1$s"
 msgstr "%1$s のバッチ"
 
-msgid "batch-size increments of %1$s"
-msgstr "%1$s のバッチサイズの増分"
+#, fuzzy
+msgid "sample sizes of %1$s at successive looks"
+msgstr "%s 以上のサンプルサイズ"
 
+#, fuzzy
 msgid ""
-"Under the H₁ design prior, the expected sample sizes were n₁ = %1$s (SD = "
-"%2$s) and n₂ = %3$s (SD = %4$s); under the H₀ design prior, the expected "
-"sample sizes were n₁ = %5$s (SD = %6$s) and n₂ = %7$s (SD = %8$s)."
+"Under the H₁ design prior, the expected sample sizes were $E(n₁) = %1$s$ "
+"($SD(n₁) = %2$s$) and $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under the H₀ design "
+"prior, they were $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) and $E(n₂) = %7$s$ "
+"($SD(n₂) = %8$s$)."
 msgstr ""
 "H₁ のデザイン事前分布のもとでの期待サンプルサイズは n₁ = %1$s (SD = %2$s)、"
 "n₂ = %3$s (SD = %4$s) でした。H₀ のデザイン事前分布のもとでは n₁ = %5$s (SD "
 "= %6$s)、n₂ = %7$s (SD = %8$s) でした。"
 
+#, fuzzy
 msgid ""
-"Under the H₁ design prior, the expected sample size was %1$s (SD = %2$s); "
-"under the H₀ design prior, the expected sample size was %3$s (SD = %4$s)."
+"Under the H₁ design prior, the expected sample size was $E(n) = %1$s$ "
+"($SD(n) = %2$s$). Under the H₀ design prior, it was $E(n) = %3$s$ ($SD(n) = "
+"%4$s$)."
 msgstr ""
 "H₁ のデザイン事前分布のもとでの期待サンプルサイズは %1$s (SD = %2$s)、H₀ のデ"
 "ザイン事前分布のもとでは %3$s (SD = %4$s) でした。"
-
-msgid "%1$s to %2$s"
-msgstr "%1$s から %2$s"
 
 msgid ""
 "R code could not be generated because the sequential design could not be "
@@ -1358,13 +1440,10 @@ msgid "Cumulative probability"
 msgstr "累積確率"
 
 msgid ""
-"The curves accumulate over planned looks: conclusive and misleading curves "
-"increase as studies stop for those outcomes, while the inconclusive curve "
-"decreases as decisions are made."
+"The conclusive and misleading curves show the probabilities of having "
+"reached the corresponding evidence threshold by each look. The inconclusive "
+"curve shows the probability of reaching neither threshold by that look."
 msgstr ""
-"曲線は計画された中間解析にわたって累積します。決定的な証拠と誤った方向の証拠"
-"の曲線は、その結果で研究が中止されるにつれて増加し、決定的でないの曲線は判定"
-"が下されるにつれて減少します。"
 
 msgid "No finite stopping boundaries are available for the current settings."
 msgstr "現在の設定では、有限の中止境界が得られません。"
@@ -1379,8 +1458,8 @@ msgid ""
 "Each curve gives the %1$s that corresponds to a Bayes factor stopping "
 "threshold at a look. Crossing a boundary triggers stopping for H₁ or H₀."
 msgstr ""
-"各曲線は、ある中間解析でのベイズファクターの中止閾値に対応する%1$sを示します"
-"。境界を越えると H₁ または H₀ による中止となります。"
+"各曲線は、ある中間解析でのベイズファクターの中止閾値に対応する%1$sを示しま"
+"す。境界を越えると H₁ または H₀ による中止となります。"
 
 msgid "critical t-value"
 msgstr "t の臨界値"
@@ -2177,25 +2256,11 @@ msgstr "BF₀₁ ≥ %1$s"
 msgid "The analysis prior '%1$s' is not available for z-tests."
 msgstr "分析事前分布 '%1$s' はz検定では利用できません。"
 
-msgid ""
-"A one-sided point analysis prior must lie strictly on the H₁ side of the "
-"null value."
-msgstr "片側の点の分析事前分布は、帰無値に対して厳密に H₁ の側にある必要があります。"
-
 msgid "Point proportion"
 msgstr "点比率"
 
 msgid "a = %1$s, b = %2$s, lower = %3$s, upper = %4$s"
 msgstr "a = %1$s, b = %2$s, 下限 = %3$s, 上限 = %4$s"
-
-msgid "Bayes Factor Evidence"
-msgstr "ベイズファクターによる証拠"
-
-msgid "Null"
-msgstr "帰無"
-
-msgid "Alternative"
-msgstr "対立"
 
 msgid "Explanation:"
 msgstr "説明:"
@@ -2984,6 +3049,206 @@ msgid ""
 msgstr ""
 "ペアの数の丸めにより、実際の検出力が目標の検出力からずれることがあります。"
 
+#, fuzzy
+msgid "%1$s trial"
+msgid_plural "%1$s trials"
+msgstr[0] "%1$s ペア"
+
+#, fuzzy
+msgid "%1$s information unit"
+msgid_plural "%1$s information units"
+msgstr[0] "情報量"
+
+msgid "%1$s observation in total"
+msgid_plural "%1$s observations in total"
+msgstr[0] ""
+
+msgid "%1$s participant (providing two paired observations)"
+msgid_plural ""
+"%1$s participants (each participant providing two paired observations)"
+msgstr[0] ""
+
+#~ msgid "Decision Rule"
+#~ msgstr "判定規則"
+
+#~ msgid "Bayes Factor Decision"
+#~ msgstr "ベイズファクターによる判定"
+
+#~ msgid ""
+#~ "The observed-data analysis applies the planned sequential decision rule "
+#~ "to the current data. It is an interim or final decision for the observed "
+#~ "study, not an operating characteristic of the design."
+#~ msgstr ""
+#~ "観測データの分析は、計画した逐次的な判定規則を現在のデータに当てはめたもの"
+#~ "です。これは観測された研究についての中間または最終の判定であり、デザインの"
+#~ "運用特性ではありません。"
+
+#~ msgid ""
+#~ "The observed-data analysis applies the planned fixed-design Bayes factor "
+#~ "rule to the current data. It is the decision for this observed study, not "
+#~ "an operating characteristic of the design."
+#~ msgstr ""
+#~ "観測データの分析は、計画した固定デザインのベイズファクターの規則を現在の"
+#~ "データに当てはめたものです。これは観測されたこの研究についての判定であり、"
+#~ "デザインの運用特性ではありません。"
+
+#~ msgid ""
+#~ "Sequential decisions use the configured BF thresholds for the current "
+#~ "observed data."
+#~ msgstr ""
+#~ "逐次的な判定には、現在の観測データに対して設定済みのBFの閾値を使います。"
+
+#~ msgid "Decision"
+#~ msgstr "判定"
+
+#~ msgid "N₁ = %1$s and N₂ = %2$s"
+#~ msgstr "N₁ = %1$s、N₂ = %2$s"
+
+#~ msgid "fixed-sample"
+#~ msgstr "固定標本"
+
+#~ msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
+#~ msgstr "%1$s のベイズファクターデザインで、%3$s %4$s %5$s を %2$s。"
+
+#~ msgid "specified"
+#~ msgstr "指定しました"
+
+#~ msgid "evaluated"
+#~ msgstr "評価しました"
+
+#~ msgid "used %1$s"
+#~ msgstr "%1$s を使用"
+
+#~ msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
+#~ msgstr "%1$s ~ Normal(平均 = %2$s, SD = %3$s) を使用"
+
+#~ msgid "placed all mass at %1$s = %2$s"
+#~ msgstr "確率質量のすべてを %1$s = %2$s に置く"
+
+#~ msgid "%1$s > %2$s"
+#~ msgstr "%1$s > %2$s"
+
+#~ msgid "%1$s ≤ %2$s"
+#~ msgstr "%1$s ≤ %2$s"
+
+#~ msgid "%1$s < %2$s"
+#~ msgstr "%1$s < %2$s"
+
+#~ msgid "%1$s ≥ %2$s"
+#~ msgstr "%1$s ≥ %2$s"
+
+#~ msgid "The design evaluated %1$s."
+#~ msgstr "このデザインでは %1$s を評価しました。"
+
+#~ msgid ""
+#~ "The design selected %1$s, the smallest sample size that reaches target "
+#~ "conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
+#~ msgstr ""
+#~ "このデザインでは、H₁ のもとで %2$s、H₀ のもとで %3$s という決定的な証拠の"
+#~ "目標確率に到達する最小のサンプルサイズとして、%1$s を選びました。"
+
+#~ msgid ""
+#~ "The design selected %1$s to target a conclusive evidence probability of "
+#~ "%2$s under %3$s; both design priors were evaluated at this sample size."
+#~ msgstr ""
+#~ "このデザインでは、%3$s のもとで %2$s の決定的な証拠の確率を目標として "
+#~ "%1$s を選びました。両方のデザイン事前分布を、このサンプルサイズで評価して"
+#~ "います。"
+
+#~ msgid ""
+#~ "The design selected %1$s to target conclusive evidence probabilities of "
+#~ "%2$s under H₁ and %3$s under H₀."
+#~ msgstr ""
+#~ "このデザインでは、H₁ のもとで %2$s、H₀ のもとで %3$s の決定的な証拠の確率"
+#~ "を目標として %1$s を選びました。"
+
+#~ msgid ""
+#~ "The design selected %1$s for the H₁ planning target and %2$s for the H₀ "
+#~ "planning target, with target conclusive evidence probabilities of %3$s "
+#~ "and %4$s, respectively."
+#~ msgstr ""
+#~ "このデザインでは、H₁ の計画目標に %1$s、H₀ の計画目標に %2$s を選び、決定"
+#~ "的な証拠の目標確率をそれぞれ %3$s、%4$s としました。"
+
+#~ msgid "Outcome"
+#~ msgstr "アウトカム"
+
+#~ msgid "Directional"
+#~ msgstr "方向つき"
+
+#~ msgid "Point null"
+#~ msgstr "点帰無仮説"
+
+#~ msgid "θ ≥ θ₀, θ₀ = %1$s"
+#~ msgstr "θ ≥ θ₀, θ₀ = %1$s"
+
+#~ msgid "θ ≤ θ₀, θ₀ = %1$s"
+#~ msgstr "θ ≤ θ₀, θ₀ = %1$s"
+
+#~ msgid "p ≤ p₀, p₀ = %1$s"
+#~ msgstr "p ≤ p₀, p₀ = %1$s"
+
+#~ msgid "p₀ = %1$s"
+#~ msgstr "p₀ = %1$s"
+
+#~ msgid "sequential"
+#~ msgstr "逐次"
+
+#~ msgid ""
+#~ "The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and "
+#~ "stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+#~ msgstr ""
+#~ "このデザインは n_min,1 = %1$s、n_min,2 = %2$s から始まり、%3$s を使って、"
+#~ "n_max,1 = %4$s、n_max,2 = %5$s で終了しました。"
+
+#~ msgid ""
+#~ "The design started at n_min = %1$s, used %2$s, and stopped at n_max = "
+#~ "%3$s."
+#~ msgstr ""
+#~ "このデザインは n_min = %1$s から始まり、%2$s を使って、n_max = %3$s で終了"
+#~ "しました。"
+
+#~ msgid ""
+#~ "The requested BF target was not reached within the upper search bound for "
+#~ "%1$s; the corresponding results are evaluated at that bound."
+#~ msgstr ""
+#~ "%1$s について、探索の上限の範囲では目標とするBFに到達しませんでした。対応"
+#~ "する結果は、その上限で評価しています。"
+
+#~ msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
+#~ msgstr "n₁ について %1$s、n₂ について %2$s のバッチサイズの増分"
+
+#~ msgid "batch-size increments of %1$s"
+#~ msgstr "%1$s のバッチサイズの増分"
+
+#~ msgid "%1$s to %2$s"
+#~ msgstr "%1$s から %2$s"
+
+#~ msgid ""
+#~ "The curves accumulate over planned looks: conclusive and misleading "
+#~ "curves increase as studies stop for those outcomes, while the "
+#~ "inconclusive curve decreases as decisions are made."
+#~ msgstr ""
+#~ "曲線は計画された中間解析にわたって累積します。決定的な証拠と誤った方向の証"
+#~ "拠の曲線は、その結果で研究が中止されるにつれて増加し、決定的でないの曲線は"
+#~ "判定が下されるにつれて減少します。"
+
+#~ msgid ""
+#~ "A one-sided point analysis prior must lie strictly on the H₁ side of the "
+#~ "null value."
+#~ msgstr ""
+#~ "片側の点の分析事前分布は、帰無値に対して厳密に H₁ の側にある必要がありま"
+#~ "す。"
+
+#~ msgid "Bayes Factor Evidence"
+#~ msgstr "ベイズファクターによる証拠"
+
+#~ msgid "Null"
+#~ msgstr "帰無"
+
+#~ msgid "Alternative"
+#~ msgstr "対立"
+
 #~ msgid "%1$s ~ Normal-moment(spread = %2$s, modes = ±%3$s)"
 #~ msgstr "%1$s ~ Normal-moment(広がり = %2$s, 最頻値 = ±%3$s)"
 
@@ -3091,9 +3356,6 @@ msgstr ""
 
 #~ msgid "sample sizes of %s"
 #~ msgstr "サンプルサイズ %s"
-
-#~ msgid "sample sizes of at least %s"
-#~ msgstr "%s 以上のサンプルサイズ"
 
 #~ msgid "Cohen's"
 #~ msgstr "コーエンの"

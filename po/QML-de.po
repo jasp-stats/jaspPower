@@ -403,10 +403,6 @@ msgstr ""
 "Evidenz."
 
 msgctxt "BayesFactorDesign|"
-msgid "Decision probabilities"
-msgstr "Entscheidungswahrscheinlichkeiten"
-
-msgctxt "BayesFactorDesign|"
 msgid ""
 "Show probabilities of evidence for H₁, evidence for H₀, and inconclusive "
 "evidence under each design prior."
@@ -429,34 +425,6 @@ msgstr ""
 msgctxt "BayesFactorDesign|"
 msgid "Plots"
 msgstr "Diagramme"
-
-msgctxt "BayesFactorDesign|"
-msgid "Decision Probability"
-msgstr "Entscheidungswahrscheinlichkeit"
-
-msgctxt "BayesFactorDesign|"
-msgid "Decision probabilities by effect size"
-msgstr "Entscheidungswahrscheinlichkeiten nach Effektstärke"
-
-msgctxt "BayesFactorDesign|"
-msgid ""
-"Plot how conclusive, misleading, and inconclusive evidence probabilities "
-"change across design-prior effect sizes."
-msgstr ""
-"Zeichnet wie sich aussagekräftige, irreführende und unschlüssige Evidenz-"
-"Wahrscheinlichkeiten über Design-Prior-Effektstärken ändern."
-
-msgctxt "BayesFactorDesign|"
-msgid "Decision probabilities by sample size"
-msgstr "Entscheidungswahrscheinlichkeiten nach Stichprobenumfang"
-
-msgctxt "BayesFactorDesign|"
-msgid ""
-"Plot how conclusive, misleading, and inconclusive evidence probabilities "
-"change as the fixed sample size increases."
-msgstr ""
-"Zeichnet wie sich aussagekräftige, irreführende und unschlüssige Evidenz-"
-"Wahrscheinlichkeiten je nach fixiertem Stichprobenumfang ändern."
 
 msgctxt "BayesFactorDesign|"
 msgid "Log sample-size axis"
@@ -663,10 +631,6 @@ msgstr ""
 "Design-Prior."
 
 msgctxt "BayesFactorSequentialDesign|"
-msgid "Decision probabilities"
-msgstr "Entscheidungswahrscheinlichkeiten"
-
-msgctxt "BayesFactorSequentialDesign|"
 msgid ""
 "Show final probabilities of evidence for H₁, evidence for H₀, and "
 "inconclusive evidence under each design prior."
@@ -691,29 +655,6 @@ msgid "Look-by-Look Results"
 msgstr "Einblick-nach-Einblick Ergebnisse"
 
 msgctxt "BayesFactorSequentialDesign|"
-msgid "Cumulative decision probabilities"
-msgstr "Kumulierte Entscheidungswahrscheinlichkeiten"
-
-msgctxt "BayesFactorSequentialDesign|"
-msgid ""
-"Show the probability that the study has stopped for each decision by each "
-"planned look."
-msgstr ""
-"Anzeigen der Wahrscheinlichkeit, dass die Studie gestoppt wurde, für jede "
-"Entscheidung durch jeden geplanten Einblick."
-
-msgctxt "BayesFactorSequentialDesign|"
-msgid "Incremental decision probabilities"
-msgstr "Inkrementelle Entscheidungswahrscheinlichkeiten"
-
-msgctxt "BayesFactorSequentialDesign|"
-msgid ""
-"Show the probability that each decision is first reached at a given look."
-msgstr ""
-"Anzeigen der Wahrscheinlichkeit, dass jede Entscheidung zuerst bei einem "
-"bestimmten Einblick erreicht wird."
-
-msgctxt "BayesFactorSequentialDesign|"
 msgid "Stopping boundaries"
 msgstr "Stop-Grenzen"
 
@@ -728,18 +669,6 @@ msgstr ""
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Plots"
 msgstr "Diagramme"
-
-msgctxt "BayesFactorSequentialDesign|"
-msgid "Decision Probability"
-msgstr "Entscheidungswahrscheinlichkeit"
-
-msgctxt "BayesFactorSequentialDesign|"
-msgid ""
-"Plot how stopping probabilities for conclusive, misleading, and inconclusive "
-"evidence accumulate across looks."
-msgstr ""
-"Zeichne, wie sich Stoppwahrscheinlichkeiten für aussagekräftige, "
-"irreführende und unschlüssige Evidenz über die Einblicke hinweg akkumulieren."
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -1044,30 +973,6 @@ msgid "Distribution:"
 msgstr "Verteilung:"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Point null (p = p₀)"
-msgstr "Punkt-Nullhypothese (p = p₀)"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Directional (p ≤ p₀)"
-msgstr "Gerichtet (p ≤ p₀)"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Directional (θ ≥ θ₀)"
-msgstr "Gerichtet (θ ≥ θ₀)"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Directional (θ ≤ θ₀)"
-msgstr "Gerichtet (θ ≤ θ₀)"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Point null (θ = θ₀)"
-msgstr "Punkt-Nullhypothese (θ = θ₀)"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Null value:"
-msgstr "Nullwert:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Parameter value specified by the null hypothesis."
 msgstr "Parameterwert, der durch die Nullhypothese festgelegt wird."
 
@@ -1083,17 +988,6 @@ msgstr ""
 msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Prior Under H₁"
 msgstr "Prior unter H₁"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid ""
-"Prior distribution under H₁ used to compute the Bayes factor from the data."
-msgstr ""
-"Prior-Verteilung unter H₁, die zur Berechnung des Bayesfaktors aus den Daten "
-"verwendet wird."
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Beta prior"
-msgstr "Beta-Prior"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Normal"
@@ -1120,10 +1014,6 @@ msgid "Student-t"
 msgstr "Student-t"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior direction:"
-msgstr "Prior-Richtung:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Two-sided"
 msgstr "Zweiseitig"
 
@@ -1136,44 +1026,16 @@ msgid "Greater"
 msgstr "Größer"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior location:"
-msgstr "Prior-Lage:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior mean:"
-msgstr "Prior-Mittelwert:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Mean of the normal H₁ analysis prior."
 msgstr "Mittelwert des normalen H₁-Analyse-Priors."
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior scale:"
-msgstr "Prior-Skala:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Scale of the normal H₁ analysis prior."
-msgstr "Skala des normalen H₁-Analyse-Priors."
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior spread:"
-msgstr "Prior-Streuung:"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Spread parameter of the non-local moment prior under H₁."
 msgstr "Streuungsparameter des nicht-lokalen Moment-Priors unter H₁."
 
 msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior mode:"
-msgstr "Prior-Modus:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Mode of the non-local moment prior under H₁."
 msgstr "Modus des nicht-lokalen Moment-Priors unter H₁."
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior modes:"
-msgstr "Prior-Modi:"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Back-computed spread:"
@@ -1188,28 +1050,8 @@ msgid "Scale of the Cauchy or Student-t analysis prior under H₁."
 msgstr "Skala des Cauchy- oder Student-t-Analyse-Priors unter H₁."
 
 msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Prior degrees of freedom:"
-msgstr "Prior-Freiheitsgrade:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Degrees of freedom of the Student-t analysis prior under H₁."
 msgstr "Freiheitsgrade des Student-t-Analyse-Priors unter H₁."
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Beta prior successes:"
-msgstr "Erfolge des Beta-Priors:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Success parameter of the beta analysis prior under H₁."
-msgstr "Erfolgsparameter des Beta-Analyse-Priors unter H₁."
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Beta prior failures:"
-msgstr "Fehlschläge des Beta-Priors:"
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid "Failure parameter of the beta analysis prior under H₁."
-msgstr "Fehlschlagparameter des Beta-Analyse-Priors unter H₁."
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "Observed Data Analysis"
@@ -1583,28 +1425,6 @@ msgid "Maximum sample size based on:"
 msgstr "Maximaler Stichprobenumfang basierend auf:"
 
 msgctxt "BayesFactorCalculationControls|"
-msgid "Design sample size based on:"
-msgstr "Design-Stichprobenumfang basierend auf:"
-
-msgctxt "BayesFactorCalculationControls|"
-msgid ""
-"Controls whether output is evaluated at the sample size required for each "
-"design hypothesis, for both design hypotheses, or for one selected design "
-"hypothesis."
-msgstr ""
-"Steuert, ob die Ausgabe bei dem Stichprobenumfang ausgewertet wird, der für "
-"jede Design-Hypothese, für beide Design-Hypothesen oder für eine ausgewählte "
-"Design-Hypothese erforderlich ist."
-
-msgctxt "BayesFactorCalculationControls|"
-msgid "Each design hypothesis"
-msgstr "Jede Design-Hypothese"
-
-msgctxt "BayesFactorCalculationControls|"
-msgid "Both design hypotheses"
-msgstr "Beide Design-Hypothesen"
-
-msgctxt "BayesFactorCalculationControls|"
 msgid "Alternative hypothesis"
 msgstr "Alternativhypothese"
 
@@ -1763,14 +1583,6 @@ msgstr "Oberer Kappungspunkt für den Beta-H₁-Design-Prior."
 msgctxt "BayesFactorPlotSettings|"
 msgid "Settings"
 msgstr "Einstellungen"
-
-msgctxt "BayesFactorPlotSettings|"
-msgid ""
-"Choose the color palette used for evidence outcomes and design priors in "
-"plots."
-msgstr ""
-"Wählen Sie die Farbpalette, die für Evidenzergebnisse und Design-Prioren in "
-"Diagrammen verwendet wird."
 
 msgctxt "BayesFactorPlotSettings|"
 msgid "Legend position"
@@ -2840,14 +2652,6 @@ msgctxt "Power|"
 msgid "N₂/N₁"
 msgstr "N₂/N₁"
 
-msgctxt "BayesFactorSequentialDesign|"
-msgid ""
-"Use exact integration over all decision regions when computing sequential "
-"design characteristics. Only two-sided analysis priors with a spread have "
-"more than one decision region per look; for other priors the option has no "
-"effect."
-msgstr ""
-
 #, fuzzy
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Integration grid points:"
@@ -2870,29 +2674,6 @@ msgid ""
 "Integer from 1 to 80 controlling the numerical integration grid. Default is "
 "%1; larger values can improve accuracy but slow computation. Group "
 "sequential survival accrual designs always use gsDesign's default grid of 18."
-msgstr ""
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid ""
-"Prior specification for H₀ used to compute the Bayes factor from the "
-"observed data. A point null fixes the parameter at the null value. A "
-"directional null places the opposite half of the analysis prior on H₀ "
-"(available for one-sided normal priors in sequential z-test designs and for "
-"the proportion test)."
-msgstr ""
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid ""
-"Direction of the analysis prior under H₁. One-sided directions truncate the "
-"analysis prior to values below (less) or above (greater) the null value and "
-"renormalize it; the prior parameters describe the distribution before "
-"truncation."
-msgstr ""
-
-msgctxt "BayesFactorAnalysisPriorSection|"
-msgid ""
-"Point location of the H₁ analysis prior. For a one-sided direction, it must "
-"lie strictly on the H₁ side of the null value."
 msgstr ""
 
 msgctxt "BayesFactorAnalysisSection|"
@@ -3010,4 +2791,202 @@ msgid ""
 "Enrollment-rate pattern. With fixed accrual duration and minimum follow-up, "
 "the calculation rescales this value to the required accrual rate; the "
 "default scalar 1 gives constant accrual."
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid "Evidence probabilities"
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid "Evidence Probabilities"
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid "Evidence probabilities by proportion"
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid "Evidence probabilities by effect size"
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid ""
+"Plot how the probabilities of conclusive and misleading evidence change "
+"across design-prior effect sizes."
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid "Evidence probabilities by sample size"
+msgstr ""
+
+msgctxt "BayesFactorDesign|"
+msgid ""
+"Plot how the probabilities of conclusive and misleading evidence change as "
+"the fixed sample size increases."
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid "Evidence probabilities"
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid "Cumulative evidence probabilities"
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid ""
+"Show the probability of having reached each evidence threshold by a planned "
+"look or of still having inconclusive evidence."
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid "Incremental stopping probabilities"
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid ""
+"Show the probability that the study first reaches each evidence threshold at "
+"a given look."
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid "Evidence Probabilities"
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid ""
+"Plot the cumulative probabilities of conclusive and misleading evidence and "
+"the probability that evidence is still inconclusive at each look."
+msgstr ""
+
+msgctxt "BayesFactorSequentialDesign|"
+msgid ""
+"Integrate over all stopping and continuation regions when computing "
+"sequential design characteristics. This option affects only two-sided "
+"analysis priors with a spread."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid ""
+"Point fixes the parameter at the null value. Normal is available for a one-"
+"sided sequential z-test with a normal analysis prior. Beta is available for "
+"the fixed one-sample proportion test. Choosing Normal or Beta splits the "
+"shared distribution at the null value and renormalizes each side."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Beta"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Direction:"
+msgstr ""
+
+#, fuzzy
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Mean:"
+msgstr "Mittelwert:"
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Scale:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Restriction:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Cutoff:"
+msgstr ""
+
+#, fuzzy
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Location:"
+msgstr "Lage:"
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Value that separates the two directional hypotheses."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Shared Prior"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid ""
+"Analysis prior used to compute the Bayes factor. With a directional null, "
+"the same distribution supplies the priors for both hypotheses before "
+"truncation."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid ""
+"For a one-sided alternative, H₁ uses values below (less) or above (greater) "
+"the null value. With a directional null, H₀ uses the opposite side. "
+"Distribution parameters refer to the prior before truncation."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Point location of the H₁ analysis prior."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Scale of the normal analysis prior before truncation."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Spread:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Mode:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Modes:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Degrees of freedom:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Successes:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Success parameter of the beta analysis prior before truncation."
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Failures:"
+msgstr ""
+
+msgctxt "BayesFactorAnalysisPriorSection|"
+msgid "Failure parameter of the beta analysis prior before truncation."
+msgstr ""
+
+msgctxt "BayesFactorCalculationControls|"
+msgid "Sample size based on:"
+msgstr ""
+
+msgctxt "BayesFactorCalculationControls|"
+msgid ""
+"Select whether to evaluate each hypothesis at its own required sample size "
+"or use a common sample size based on both hypotheses or one selected "
+"hypothesis."
+msgstr ""
+
+msgctxt "BayesFactorCalculationControls|"
+msgid "Each hypothesis"
+msgstr ""
+
+msgctxt "BayesFactorCalculationControls|"
+msgid "Both hypotheses"
+msgstr ""
+
+msgctxt "BayesFactorPlotSettings|"
+msgid ""
+"Choose the color palette used for evidence categories and design priors in "
+"plots."
 msgstr ""

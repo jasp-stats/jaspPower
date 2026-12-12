@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspPower 0.97.1\n"
-"POT-Creation-Date: 2026-11-14 03:35\n"
+"POT-Creation-Date: 2026-12-12 03:40\n"
 "PO-Revision-Date: 2026-11-12 10:39+0000\n"
 "Last-Translator: Fahad Mahfouz Al-Subhi "
 "<fahadalsubhi@users.noreply.hosted.weblate.org>\n"
@@ -18,7 +18,8 @@ msgstr ""
 msgid "Bayes Factor Design"
 msgstr "التصميم القائم على عامل بايز"
 
-msgid "Bayes Factor Decision Probabilities"
+#, fuzzy
+msgid "Bayes Factor Evidence Probabilities"
 msgstr "احتمالات القرار وفق عامل بايز"
 
 msgid "Design Specification"
@@ -65,8 +66,8 @@ msgstr "يحدّده المستخدم"
 msgid "Design Prior"
 msgstr "التوزيع القبلي للتصميم"
 
-msgid "Decision Rule"
-msgstr "قاعدة القرار"
+msgid "Evidence Threshold"
+msgstr ""
 
 msgid "Target Probability"
 msgstr "الاحتمال المستهدف"
@@ -74,16 +75,8 @@ msgstr "الاحتمال المستهدف"
 msgid "Achieved Probability"
 msgstr "الاحتمال المحقق"
 
-msgid "Bayes Factor Decision"
-msgstr "قرار عامل بايز"
-
-msgid "Evidence for H₀"
-msgstr "الدليل لصالح H₀"
-
-msgid "Evidence for H₁"
-msgstr "الدليل لصالح H₁"
-
-msgid "Unable to compute Bayes factor decision probabilities: %1$s"
+#, fuzzy
+msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
 msgstr "تعذر حساب احتمالات قرارات عامل بايز: %1$s"
 
 msgid ""
@@ -162,9 +155,10 @@ msgstr "%1$s: %2$s"
 msgid "Error:"
 msgstr "خطأ:"
 
+#, fuzzy
 msgid ""
-"This table reports the smallest fixed-design sample size that reaches the "
-"target probability of conclusive evidence for each design prior."
+"This table reports the selected sample size and the target and achieved "
+"probabilities of conclusive evidence under each design prior."
 msgstr ""
 "يعرض هذا الجدول أصغر حجم عينة للتصميم الثابت يحقق الاحتمال المستهدف للدليل "
 "الحاسم لكل توزيع قبلي للتصميم."
@@ -205,21 +199,15 @@ msgstr ""
 "الإحصاءات الملخصة هي ملخصات البيانات المستخدمة لحساب عامل بايز المشاهَد."
 
 msgid ""
-"The observed-data analysis applies the planned sequential decision rule to "
-"the current data. It is an interim or final decision for the observed study, "
-"not an operating characteristic of the design."
+"The observed Bayes factor is compared with the planned evidence thresholds "
+"to determine whether to stop for either hypothesis or continue sampling."
 msgstr ""
-"يطبق تحليل البيانات المشاهَدة قاعدة القرار التتابعي المخططة على البيانات "
-"الحالية. وهو قرار مرحلي أو نهائي للدراسة المشاهَدة، وليس خاصية تشغيلية "
-"للتصميم."
 
 msgid ""
-"The observed-data analysis applies the planned fixed-design Bayes factor "
-"rule to the current data. It is the decision for this observed study, not an "
-"operating characteristic of the design."
+"The observed Bayes factor is compared with the planned evidence thresholds "
+"to determine whether the data provide evidence for either hypothesis or "
+"remain inconclusive."
 msgstr ""
-"يطبق تحليل البيانات المشاهَدة قاعدة عامل بايز المخططة للتصميم الثابت على "
-"البيانات الحالية. وهو قرار لهذه الدراسة المشاهَدة، وليس خاصية تشغيلية للتصميم."
 
 msgid "Observed Data Analysis"
 msgstr "تحليل البيانات المشاهدة"
@@ -242,16 +230,20 @@ msgid ""
 msgstr "في اختبارات t، يمثّل التقدير فرق المتوسطات المعياري على مقياس التحليل."
 
 msgid ""
-"Sequential decisions use the configured BF thresholds for the current "
-"observed data."
+"The stopping action is based on the observed Bayes factor and the specified "
+"evidence thresholds."
 msgstr ""
-"تستخدم القرارات المتتابعة عتبات عامل بايز المضبوطة للبيانات المشاهدة الحالية."
 
 msgid "Statistical Test"
 msgstr "الاختبار الإحصائي"
 
-msgid "Decision"
-msgstr "قرار"
+#, fuzzy
+msgid "Stopping Action"
+msgstr "حدود التوقف"
+
+#, fuzzy
+msgid "Evidence"
+msgstr "الدليل لصالح H₀"
 
 msgid "Independent Samples T-Test"
 msgstr "اختبار t لعينتين مستقلتين"
@@ -456,10 +448,13 @@ msgid ""
 "standardized mean difference (Cohen's d)."
 msgstr "في اختبارات t، يمثّل التقدير فرق المتوسطات المعياري على مقياس التحليل."
 
-msgid "N₁ = %1$s and N₂ = %2$s"
-msgstr "N₁ = %1$s وN₂ = %2$s"
+msgid ""
+"$n₁ = %1$s$ in group 1 and $n₂ = %2$s$ in group 2 (%3$s observations in "
+"total)"
+msgstr ""
 
-msgid "N = %1$s"
+#, fuzzy
+msgid "$n = %1$s$"
 msgstr "N = %1$s"
 
 msgid "Report"
@@ -478,31 +473,19 @@ msgstr ""
 "تعذر إنشاء التقرير لعدم اكتمال تصميم عامل بايز لجميع التوزيعات القبلية "
 "للتصميم."
 
-msgid "fixed-sample"
-msgstr "ذو حجم عينة ثابت"
-
 msgid "Unable to generate report: %1$s"
 msgstr "تعذّر إنشاء التقرير: %1$s"
 
-msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
-msgstr "جرى %2$s تصميم %1$s قائم على عامل بايز للاختبار الآتي %4$s، %3$s %5$s."
-
-msgid "general z-test (with UISD = %1$s)"
-msgstr "اختبار z العام (مع UISD = %1$s)"
-
 msgid ""
-"%1$s on the standardized mean difference (Cohen's d) scale, treating the "
-"standard deviation as known"
+"We performed a fixed Bayes factor design calculation to determine the "
+"required sample size for %1$s."
 msgstr ""
 
-msgid "%1$s on the raw scale (with known σ = %2$s)"
+msgid "We performed a fixed Bayes factor design calculation for %1$s."
 msgstr ""
 
-msgid "specified"
-msgstr "تحديد"
-
-msgid "evaluated"
-msgstr "تقييم"
+msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
+msgstr ""
 
 msgid "one-sided"
 msgstr "أحادي الطرف"
@@ -510,115 +493,158 @@ msgstr "أحادي الطرف"
 msgid "two-sided"
 msgstr "ثنائي الطرف"
 
-msgid "(H₁: %1$s %2$s %3$s)"
-msgstr "(H₁: %1$s %2$s %3$s)"
+msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
+msgstr ""
 
-msgid "The analysis prior for H₀ %1$s, and the analysis prior for H₁ %2$s."
+#, fuzzy
+msgid "general $z$-test (with $UISD = %1$s$)"
+msgstr "اختبار z العام (مع UISD = %1$s)"
+
+#, fuzzy
+msgid "%1$s of the standardized mean difference $δ$"
+msgstr "فرق المتوسطات المعياري"
+
+msgid ""
+"%1$s on the standardized mean difference scale (Cohen's $d$, with the "
+"standard deviation treated as known)"
+msgstr ""
+
+msgid "%1$s on the raw scale (with known $σ = %2$s$)"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ "
+"assumed %2$s. [analysis prior justification]"
 msgstr ""
 "التوزيع القبلي للتحليل تحت H₀ %1$s، والتوزيع القبلي للتحليل تحت H₁ %2$s."
 
-msgid "The design prior for H₀ %1$s, and the design prior for H₁ %2$s."
+#, fuzzy
+msgid ""
+"The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed "
+"%2$s. [design prior justification]"
 msgstr ""
 "التوزيع القبلي للتصميم تحت H₀ %1$s، والتوزيع القبلي للتصميم تحت H₁ %2$s."
 
-msgid "used %1$s, truncated to %2$s"
+#, fuzzy
+msgid "%1$s truncated to $%2$s$"
 msgstr "استُخدم %1$s، مقتطعًا إلى %2$s"
 
-msgid "%1$s ~ Cauchy(location = %2$s, scale = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
 msgstr "%1$s ~ Cauchy(location = %2$s, scale = %3$s)"
 
-msgid "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)"
+#, fuzzy
+msgid "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$"
 msgstr "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)"
 
 #, fuzzy
-msgid "%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)"
+msgid "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$"
 msgstr "%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)"
 
-msgid "used %1$s"
-msgstr "استُخدم %1$s"
-
-msgid "%1$s ~ Normal(mean = %2$s, SD = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$"
 msgstr "%1$s ~ Normal(mean = %2$s, SD = %3$s)"
 
-msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
-msgstr "استُخدم %1$s ~ Normal(mean = %2$s, SD = %3$s)"
-
-msgid "used %1$s, truncated to %2$s ≤ p ≤ %3$s"
+#, fuzzy
+msgid "%1$s truncated to $%2$s ≤ p ≤ %3$s$"
 msgstr "استُخدم %1$s، مقتطعًا إلى %2$s ≤ p ≤ %3$s"
 
-msgid "placed all mass at %1$s = %2$s"
-msgstr "وضع الكتلة الاحتمالية كلها عند %1$s = %2$s"
+#, fuzzy
+msgid "$%1$s = %2$s$"
+msgstr "%1$s - %2$s"
 
-msgid "%1$s ~ Beta(a = %2$s, b = %3$s)"
+#, fuzzy
+msgid "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
 msgstr "%1$s ~ Beta(a = %2$s, b = %3$s)"
 
-msgid "%1$s > %2$s"
-msgstr "%1$s > %2$s"
-
-msgid "%1$s ≤ %2$s"
-msgstr "%1$s ≤ %2$s"
-
-msgid "%1$s < %2$s"
-msgstr "%1$s < %2$s"
-
-msgid "%1$s ≥ %2$s"
-msgstr "%1$s ≥ %2$s"
-
+#, fuzzy
 msgid ""
-"The design used evidence thresholds of BF₁₀ ≥ %1$s for H₁ and BF₀₁ ≥ %2$s "
-"for H₀ (equivalently, BF₁₀ ≤ %3$s)."
+"The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the "
+"threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
 msgstr ""
 "استخدم التصميم عتبات دليل BF₁₀ ≥ %1$s لصالح H₁ وBF₀₁ ≥ %2$s لصالح H₀ (أي "
 "BF₁₀ ≤ %3$s)."
 
-msgid "The design evaluated %1$s."
-msgstr "قيّم التصميم %1$s."
+#, fuzzy
+msgid "The prespecified sample size was %1$s."
+msgstr "حجم عينة مقداره %1$s"
+
+msgid ""
+"The required sample size was %1$s. We evaluated both design priors at this "
+"sample size."
+msgstr ""
+
+#, fuzzy
+msgid "The selected sample size was %1$s."
+msgstr "حجم عينة مقداره %1$s"
+
+msgid "The selected sample size of %1$s did not meet both targets."
+msgstr ""
+
+msgid "Both targets were met at the selected sample size of %1$s."
+msgstr ""
+
+#, fuzzy
+msgid "The smallest sample size that met both targets was %1$s."
+msgstr "يجب أن تكون الزيادة في حجم العينة على الأقل 1."
+
+msgid "The required sample size was %1$s under each hypothesis."
+msgstr ""
+
+#, fuzzy
+msgid "The required sample size was %1$s under H₁ and %2$s under H₀."
+msgstr ""
+"استهدف التصميم احتمالًا للوصول إلى دليل حاسم قدره %1$s تحت H₁ و%2$s تحت H₀."
+
+msgid "The target probability of conclusive evidence was %1$s."
+msgstr ""
+
+#, fuzzy
+msgid "The target probabilities of conclusive evidence were %1$s and %2$s."
+msgstr ""
+"استهدف التصميم احتمالًا للوصول إلى دليل حاسم قدره %1$s تحت H₁ و%2$s تحت H₀."
+
+#, fuzzy
+msgid "BF₁₀ ≤ %1$s"
+msgstr "BF₁₀ ≥ %1$s"
+
+#, fuzzy
+msgid "BF₀₁ ≤ %1$s"
+msgstr "BF₀₁ ≥ %1$s"
+
+#, fuzzy
+msgid "$Pr(%1$s | %2$s) %3$s$"
+msgstr "(H₁: %1$s %2$s %3$s)"
 
 #, fuzzy
 msgid ""
-"The design selected %1$s, the smallest sample size that reaches target "
-"conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
-msgstr ""
-"اختار التصميم %1$s لاستهداف احتمال دليل حاسم قدره %2$s تحت H₁ و%3$s تحت H₀."
-
-#, fuzzy
-msgid ""
-"The design selected %1$s to target a conclusive evidence probability of %2$s "
-"under %3$s; both design priors were evaluated at this sample size."
-msgstr ""
-"اختار التصميم %1$s لاستهداف احتمال دليل حاسم قدره %2$s تحت H₁ و%3$s تحت H₀."
-
-msgid ""
-"The design selected %1$s to target conclusive evidence probabilities of %2$s "
-"under H₁ and %3$s under H₀."
-msgstr ""
-"اختار التصميم %1$s لاستهداف احتمال دليل حاسم قدره %2$s تحت H₁ و%3$s تحت H₀."
-
-msgid ""
-"The design selected %1$s for the H₁ planning target and %2$s for the H₀ "
-"planning target, with target conclusive evidence probabilities of %3$s and "
-"%4$s, respectively."
-msgstr ""
-"اختار التصميم %1$s لهدف التخطيط تحت H₁ و%2$s لهدف التخطيط تحت H₀، مع "
-"احتمالين مستهدفين للدليل الحاسم مقدارهما %3$s و%4$s على الترتيب."
-
-msgid ""
-"The achieved probability of conclusive evidence was %1$s under H₁ and %2$s "
-"under H₀; the probability of misleading evidence was %3$s under H₁ and %4$s "
-"under H₀."
+"The achieved probabilities of conclusive evidence were %1$s and %2$s. The "
+"probabilities of misleading evidence were %3$s and %4$s."
 msgstr ""
 "بلغ الاحتمال المتحقق للدليل الحاسم %1$s تحت H₁ و%2$s تحت H₀؛ وبلغ احتمال "
 "الدليل المضلل %3$s تحت H₁ و%4$s تحت H₀."
 
-msgid ""
-"The design analysis used JASP with the jaspPower module version %1$s and the "
-"bfpwr R package version %2$s."
+msgid "n.d."
 msgstr ""
-"استخدم تحليل التصميم JASP مع وحدة jaspPower بالإصدار %1$s وحزمة R المسماة "
-"bfpwr بالإصدار %2$s."
 
 msgid "unknown"
 msgstr "مجهول"
+
+msgid "(JASP Team, %1$s)"
+msgstr ""
+
+#, fuzzy
+msgid "(%1$s, %2$s)"
+msgstr "%1$s: %2$s"
+
+#, fuzzy
+msgid ""
+"The design calculation used JASP version %1$s %2$s with the jaspPower module "
+"version %3$s and the bfpwr R package version %4$s %5$s."
+msgstr ""
+"استخدم تحليل التصميم JASP مع وحدة jaspPower بالإصدار %1$s وحزمة R المسماة "
+"bfpwr بالإصدار %2$s."
 
 msgid "not available"
 msgstr "غير متاح"
@@ -632,7 +658,8 @@ msgstr "شيفرة R"
 msgid "Unable to generate R code: %1$s"
 msgstr "تعذّر إنشاء شيفرة R: %1$s"
 
-msgid "Decision Probabilities by Sample Size"
+#, fuzzy
+msgid "Evidence Probabilities by Sample Size"
 msgstr "احتمالات القرار حسب حجم العينة"
 
 msgid ""
@@ -648,13 +675,12 @@ msgstr "حجم العينة"
 msgid "Probability"
 msgstr "الاحتمال"
 
-msgid "Outcome"
-msgstr "النتيجة"
-
-msgid "Decision Probabilities by Proportion"
+#, fuzzy
+msgid "Evidence Probabilities by Proportion"
 msgstr "احتمالات القرار حسب النسبة"
 
-msgid "Decision Probabilities by Effect Size"
+#, fuzzy
+msgid "Evidence Probabilities by Effect Size"
 msgstr "احتمالات القرار حسب حجم الأثر"
 
 msgid ""
@@ -746,25 +772,32 @@ msgid ""
 "The sample-size ratio leads to a second-group sample size smaller than 2."
 msgstr "تؤدي نسبة حجمي العينتين إلى حجم عينة للمجموعة الثانية يقل عن 2."
 
-msgid "independent samples t-test"
+#, fuzzy
+msgid "independent-samples $t$-test"
 msgstr "اختبار t لعينتين مستقلتين"
 
-msgid "paired samples t-test"
+#, fuzzy
+msgid "paired-samples $t$-test"
 msgstr "اختبار t لعينتين مرتبطتين"
 
-msgid "one sample t-test"
+#, fuzzy
+msgid "one-sample $t$-test"
 msgstr "اختبار t لعينة واحدة"
 
-msgid "independent samples z-test"
+#, fuzzy
+msgid "independent-samples $z$-test"
 msgstr "اختبار z لعينتين مستقلتين"
 
-msgid "paired samples z-test"
+#, fuzzy
+msgid "paired-samples $z$-test"
 msgstr "اختبار z لعينتين مترابطتين"
 
-msgid "one sample z-test"
+#, fuzzy
+msgid "one-sample $z$-test"
 msgstr "اختبار z لعينة واحدة"
 
-msgid "one sample proportion test"
+#, fuzzy
+msgid "one-sample proportion test"
 msgstr "اختبار النسبة لعينة واحدة"
 
 msgid "general z-approximation"
@@ -787,30 +820,6 @@ msgstr "التوزيع القبلي للتصميم في ظل H₁"
 
 msgid "Design Prior Under H₀"
 msgstr "التوزيع القبلي للتصميم في ظل H₀"
-
-msgid "Directional"
-msgstr "اتجاهي"
-
-msgid "Point null"
-msgstr "الفرضية الصفرية النقطية"
-
-#, fuzzy
-msgid "θ ≥ θ₀, θ₀ = %1$s"
-msgstr "θ >= θ₀, θ₀ = %1$s"
-
-#, fuzzy
-msgid "θ ≤ θ₀, θ₀ = %1$s"
-msgstr "θ >= θ₀, θ₀ = %1$s"
-
-msgid "θ₀ = %1$s"
-msgstr "θ₀ = %1$s"
-
-#, fuzzy
-msgid "p ≤ p₀, p₀ = %1$s"
-msgstr "p <= p₀, p₀ = %1$s"
-
-msgid "p₀ = %1$s"
-msgstr "p₀ = %1$s"
 
 msgid "Beta"
 msgstr "بيتا"
@@ -854,11 +863,23 @@ msgid "mode = %1$s"
 msgstr "N = %1$s"
 
 #, fuzzy
-msgid "modes = %1$s and %2$s"
+msgid "modes = (%1$s, %2$s)"
 msgstr "المتوسط = %1$s، الانحراف المعياري = %2$s"
 
 msgid "p = %1$s"
 msgstr "p = %1$s"
+
+#, fuzzy
+msgid "p ≤ %1$s"
+msgstr "p = %1$s"
+
+#, fuzzy
+msgid "θ ≥ %1$s"
+msgstr "θ₀ = %1$s"
+
+#, fuzzy
+msgid "θ ≤ %1$s"
+msgstr "θ₀ = %1$s"
 
 msgid "Analysis Prior Under H₀"
 msgstr "التوزيع القبلي للتحليل في ظل H₀"
@@ -872,10 +893,12 @@ msgstr "التصميم التتابعي القائم على عامل بايز"
 msgid "Sample Size Operating Characteristics"
 msgstr "خصائص التشغيل لحجم العينة"
 
-msgid "Cumulative Decision Probabilities by Look"
+#, fuzzy
+msgid "Cumulative Evidence Probabilities by Look"
 msgstr "احتمالات القرار التراكمية حسب التحليل المرحلي"
 
-msgid "New Stop Probabilities by Look"
+#, fuzzy
+msgid "Incremental Stopping Probabilities by Look"
 msgstr "احتمالات التوقف لأول مرة بحسب التحليل المرحلي"
 
 msgid "Stopping Boundaries"
@@ -1099,10 +1122,11 @@ msgstr ""
 "توضح الاحتمالات التراكمية احتمال توقف الدراسة بحلول كل تحليل مرحلي. يمثل "
 "عمود الدليل غير الحاسم احتمال عدم تجاوز أي قاعدة توقف بعد."
 
+#, fuzzy
 msgid ""
-"New stop probabilities isolate decisions first made at a given look. Summing "
-"them over looks gives the cumulative stopping probability for the "
-"corresponding decision."
+"Each row gives the probability of first reaching an evidence threshold at "
+"that look. Summing these probabilities over looks gives the cumulative "
+"probability of stopping at that threshold."
 msgstr ""
 "توضح احتمالات التوقف لأول مرة احتمال اتخاذ القرار عند تحليل مرحلي محدد. يعطي "
 "جمعها عبر التحليلات المرحلية احتمال التوقف التراكمي للقرار المقابل."
@@ -1200,7 +1224,8 @@ msgstr ""
 "الاحتمالات تراكمية حتى التحليل المرحلي الأخير المحدد: N = %1$s. تستخدم "
 "الصفوف التوزيع القبلي المقابل للتصميم تحت H₁ أو H₀."
 
-msgid "Unable to compute cumulative decision probabilities: %1$s"
+#, fuzzy
+msgid "Unable to compute cumulative evidence probabilities: %1$s"
 msgstr "تعذر حساب الاحتمالات التراكمية للقرارات: %1$s"
 
 msgid "Unable to compute incremental stagewise stops: %1$s"
@@ -1212,15 +1237,22 @@ msgstr "التوزيع القبلي للتصميم: %1$s"
 msgid "Look"
 msgstr "التحليل المرحلي"
 
+msgid "Evidence for H₁"
+msgstr "الدليل لصالح H₁"
+
+msgid "Evidence for H₀"
+msgstr "الدليل لصالح H₀"
+
 msgid "Any Stop"
 msgstr "أيّ توقّف"
 
 msgid "Unable to compute stopping boundaries: %1$s"
 msgstr "تعذّر حساب حدود التوقف: %1$s"
 
+#, fuzzy
 msgid ""
 "Boundaries are shown on the test-statistic scale. Empty cells mean no finite "
-"statistic reaches the decision rule at that look."
+"statistic reaches that evidence threshold at that look."
 msgstr ""
 "تُعرض الحدود على مقياس إحصاء الاختبار. تعني الخلايا الفارغة أنه لا توجد قيمة "
 "إحصاء منتهية تحقق قاعدة القرار عند ذلك التحليل المرحلي."
@@ -1257,81 +1289,121 @@ msgstr ""
 "تعذر إنشاء التقرير لعدم اكتمال التصميم التتابعي القائم على عامل بايز "
 "بالإعدادات الحالية."
 
-msgid "sequential"
-msgstr "تتابعي"
-
 msgid ""
-"The design targeted conclusive evidence probabilities of %1$s under H₁ and "
-"%2$s under H₀."
+"We performed a sequential Bayes factor design calculation to determine the "
+"required maximum sample size for %1$s."
 msgstr ""
-"استهدف التصميم احتمالًا للوصول إلى دليل حاسم قدره %1$s تحت H₁ و%2$s تحت H₀."
+
+msgid "We performed a sequential Bayes factor design calculation for %1$s."
+msgstr ""
 
 msgid ""
-"The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and "
-"stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+"Sample sizes and batch sizes count participants (each participant providing "
+"two paired observations)."
+msgstr ""
+
+msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
+msgstr ""
+
+msgid ""
+"Sample sizes and batch sizes are expressed in the units used to define the "
+"unit information SD."
+msgstr ""
+
+msgid "Sample sizes and batch sizes count observations in the single sample."
+msgstr ""
+
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)"
+msgstr ""
+
+msgid ""
+"The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, "
+"using %4$s."
+msgstr ""
+
+msgid ""
+"The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The search did not reach the target probability of conclusive evidence for "
+"%1$s within the specified sample-size range."
+msgstr ""
+"يعرض هذا الجدول جدول أحجام العينات القصوى اللازمة لبلوغ الاحتمال المستهدف "
+"للدليل الحاسم عند التحليلات المرحلية المخططة."
+
+#, fuzzy
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
+msgstr "المتوسط = %1$s، الانحراف المعياري = %2$s"
+
+#, fuzzy
+msgid "$n_max = %1$s$"
+msgstr "N = %1$s"
+
+msgid "The selected maximum sample size of %1$s did not meet both targets."
+msgstr ""
+
+msgid ""
+"The smallest planned maximum sample size that met both targets was %1$s."
+msgstr ""
+
+msgid "Both targets were met at the selected maximum sample size of %1$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ "
+"and $n_min,2 = %3$s$ to %4$s, using %5$s."
 msgstr ""
 "بدأ التصميم عند n_min,1 = %1$s وn_min,2 = %2$s، واستخدم %3$s، وتوقف عند "
 "n_max,1 = %4$s وn_max,2 = %5$s."
 
-msgid ""
-"The design started at n_min = %1$s, used %2$s, and stopped at n_max = %3$s."
-msgstr "بدأ التصميم عند n_min = %1$s، واستخدم %2$s، وتوقف عند n_max = %3$s."
-
 #, fuzzy
 msgid ""
-"The requested BF target was not reached within the upper search bound for "
-"%1$s; the corresponding results are evaluated at that bound."
-msgstr ""
-"تعذّر بلوغ الهدف المطلوب لعامل بايز ضمن الحد الأقصى المحدد لحجم العينة "
-"لـ%1$s؛ تُترك الخانات التي تعتمد على بلوغ الهدف فارغة."
-
-#, fuzzy
-msgid ""
-"Under the %1$s design prior, the design started at n_min,1 = %2$s and "
-"n_min,2 = %3$s, used %4$s, and stopped at n_max,1 = %5$s and n_max,2 = %6$s."
-msgstr ""
-"بدأ التصميم عند n_min,1 = %1$s وn_min,2 = %2$s، واستخدم %3$s، وتوقف عند "
-"n_max,1 = %4$s وn_max,2 = %5$s."
-
-#, fuzzy
-msgid ""
-"Under the %1$s design prior, the design started at n_min = %2$s, used %3$s, "
-"and stopped at n_max = %4$s."
+"Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to "
+"$n_max = %4$s$, using %3$s."
 msgstr "بدأ التصميم عند n_min = %1$s، واستخدم %2$s، وتوقف عند n_max = %3$s."
 
 msgid "a single planned look"
 msgstr "تحليل مرحلي واحد مخطط له"
 
-msgid "batches of %1$s for n₁ and %2$s for n₂"
+#, fuzzy
+msgid "batches of %1$s in group 1 and %2$s in group 2"
 msgstr "دفعات بحجم %1$s لـn₁ وبحجم %2$s لـn₂"
 
-msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
-msgstr "زيادات دفعية مقدارها %1$s في n₁ و%2$s في n₂"
+#, fuzzy
+msgid ""
+"group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive "
+"looks"
+msgstr "حجمي عينة للمجموعتين مقدارهما %1$s و%2$s على الترتيب،"
 
 msgid "batches of %1$s"
 msgstr "دفعات بحجم %1$s"
 
-msgid "batch-size increments of %1$s"
-msgstr "زيادات تعادل دفعات بحجم %1$s"
+#, fuzzy
+msgid "sample sizes of %1$s at successive looks"
+msgstr "أحجام عينات مقدارها %1$s في كل مجموعة"
 
+#, fuzzy
 msgid ""
-"Under the H₁ design prior, the expected sample sizes were n₁ = %1$s (SD = "
-"%2$s) and n₂ = %3$s (SD = %4$s); under the H₀ design prior, the expected "
-"sample sizes were n₁ = %5$s (SD = %6$s) and n₂ = %7$s (SD = %8$s)."
+"Under the H₁ design prior, the expected sample sizes were $E(n₁) = %1$s$ "
+"($SD(n₁) = %2$s$) and $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under the H₀ design "
+"prior, they were $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) and $E(n₂) = %7$s$ "
+"($SD(n₂) = %8$s$)."
 msgstr ""
 "تحت توزيع التصميم القبلي لـH₁، بلغ حجما العينة المتوقعان n₁ = %1$s (SD = "
 "%2$s) وn₂ = %3$s (SD = %4$s)؛ وتحت توزيع التصميم القبلي لـH₀، بلغا n₁ = %5$s "
 "(SD = %6$s) وn₂ = %7$s (SD = %8$s)."
 
+#, fuzzy
 msgid ""
-"Under the H₁ design prior, the expected sample size was %1$s (SD = %2$s); "
-"under the H₀ design prior, the expected sample size was %3$s (SD = %4$s)."
+"Under the H₁ design prior, the expected sample size was $E(n) = %1$s$ "
+"($SD(n) = %2$s$). Under the H₀ design prior, it was $E(n) = %3$s$ ($SD(n) = "
+"%4$s$)."
 msgstr ""
 "في ظل التوزيع القبلي للتصميم تحت H₁، بلغ حجم العينة المتوقع %1$s (SD = "
 "%2$s). وفي ظل التوزيع القبلي للتصميم تحت H₀، بلغ %3$s (SD = %4$s)."
-
-msgid "%1$s to %2$s"
-msgstr "من %1$s إلى %2$s"
 
 msgid ""
 "R code could not be generated because the sequential design could not be "
@@ -1345,13 +1417,10 @@ msgid "Cumulative probability"
 msgstr "الاحتمال التراكمي"
 
 msgid ""
-"The curves accumulate over planned looks: conclusive and misleading curves "
-"increase as studies stop for those outcomes, while the inconclusive curve "
-"decreases as decisions are made."
+"The conclusive and misleading curves show the probabilities of having "
+"reached the corresponding evidence threshold by each look. The inconclusive "
+"curve shows the probability of reaching neither threshold by that look."
 msgstr ""
-"تتراكم المنحنيات عبر مراحل الفحص المخططة: يرتفع منحنيَا الدليل الحاسم والمضلل "
-"مع توقف الدراسات لهذه النتائج، بينما ينخفض منحنى الدليل غير الحاسم مع اتخاذ "
-"القرارات."
 
 msgid "No finite stopping boundaries are available for the current settings."
 msgstr "لا تتوفر حدود توقف منتهية للإعدادات الحالية."
@@ -2158,25 +2227,11 @@ msgstr "BF₀₁ ≥ %1$s"
 msgid "The analysis prior '%1$s' is not available for z-tests."
 msgstr ""
 
-msgid ""
-"A one-sided point analysis prior must lie strictly on the H₁ side of the "
-"null value."
-msgstr ""
-
 msgid "Point proportion"
 msgstr "قيمة نقطية للنسبة"
 
 msgid "a = %1$s, b = %2$s, lower = %3$s, upper = %4$s"
 msgstr "a = %1$s، b = %2$s، الحد السفلي = %3$s، الحد العلوي = %4$s"
-
-msgid "Bayes Factor Evidence"
-msgstr "دليل عامل بايز"
-
-msgid "Null"
-msgstr "الصفري"
-
-msgid "Alternative"
-msgstr "البديل"
 
 msgid "Explanation:"
 msgstr "الشرح:"
@@ -2959,6 +3014,224 @@ msgid ""
 "Due to the rounding of the number of pairs, the actual power can deviate "
 "from the target power."
 msgstr "بسبب تقريب عدد الأزواج، قد تختلف القوة الإحصائية الفعلية عن المستهدفة."
+
+#, fuzzy
+msgid "%1$s trial"
+msgid_plural "%1$s trials"
+msgstr[0] "عدد الأزواج: %1$s"
+msgstr[1] "عدد الأزواج: %1$s"
+msgstr[2] "عدد الأزواج: %1$s"
+msgstr[3] "عدد الأزواج: %1$s"
+msgstr[4] "عدد الأزواج: %1$s"
+msgstr[5] "عدد الأزواج: %1$s"
+
+#, fuzzy
+msgid "%1$s information unit"
+msgid_plural "%1$s information units"
+msgstr[0] "وحدات المعلومات"
+msgstr[1] "وحدات المعلومات"
+msgstr[2] "وحدات المعلومات"
+msgstr[3] "وحدات المعلومات"
+msgstr[4] "وحدات المعلومات"
+msgstr[5] "وحدات المعلومات"
+
+msgid "%1$s observation in total"
+msgid_plural "%1$s observations in total"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "%1$s participant (providing two paired observations)"
+msgid_plural ""
+"%1$s participants (each participant providing two paired observations)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#~ msgid "Decision Rule"
+#~ msgstr "قاعدة القرار"
+
+#~ msgid "Bayes Factor Decision"
+#~ msgstr "قرار عامل بايز"
+
+#~ msgid ""
+#~ "The observed-data analysis applies the planned sequential decision rule "
+#~ "to the current data. It is an interim or final decision for the observed "
+#~ "study, not an operating characteristic of the design."
+#~ msgstr ""
+#~ "يطبق تحليل البيانات المشاهَدة قاعدة القرار التتابعي المخططة على البيانات "
+#~ "الحالية. وهو قرار مرحلي أو نهائي للدراسة المشاهَدة، وليس خاصية تشغيلية "
+#~ "للتصميم."
+
+#~ msgid ""
+#~ "The observed-data analysis applies the planned fixed-design Bayes factor "
+#~ "rule to the current data. It is the decision for this observed study, not "
+#~ "an operating characteristic of the design."
+#~ msgstr ""
+#~ "يطبق تحليل البيانات المشاهَدة قاعدة عامل بايز المخططة للتصميم الثابت على "
+#~ "البيانات الحالية. وهو قرار لهذه الدراسة المشاهَدة، وليس خاصية تشغيلية "
+#~ "للتصميم."
+
+#~ msgid ""
+#~ "Sequential decisions use the configured BF thresholds for the current "
+#~ "observed data."
+#~ msgstr ""
+#~ "تستخدم القرارات المتتابعة عتبات عامل بايز المضبوطة للبيانات المشاهدة "
+#~ "الحالية."
+
+#~ msgid "Decision"
+#~ msgstr "قرار"
+
+#~ msgid "N₁ = %1$s and N₂ = %2$s"
+#~ msgstr "N₁ = %1$s وN₂ = %2$s"
+
+#~ msgid "fixed-sample"
+#~ msgstr "ذو حجم عينة ثابت"
+
+#~ msgid "A %1$s Bayes factor design %2$s a %3$s %4$s %5$s."
+#~ msgstr ""
+#~ "جرى %2$s تصميم %1$s قائم على عامل بايز للاختبار الآتي %4$s، %3$s %5$s."
+
+#~ msgid "specified"
+#~ msgstr "تحديد"
+
+#~ msgid "evaluated"
+#~ msgstr "تقييم"
+
+#~ msgid "used %1$s"
+#~ msgstr "استُخدم %1$s"
+
+#~ msgid "used %1$s ~ Normal(mean = %2$s, SD = %3$s)"
+#~ msgstr "استُخدم %1$s ~ Normal(mean = %2$s, SD = %3$s)"
+
+#~ msgid "placed all mass at %1$s = %2$s"
+#~ msgstr "وضع الكتلة الاحتمالية كلها عند %1$s = %2$s"
+
+#~ msgid "%1$s > %2$s"
+#~ msgstr "%1$s > %2$s"
+
+#~ msgid "%1$s ≤ %2$s"
+#~ msgstr "%1$s ≤ %2$s"
+
+#~ msgid "%1$s < %2$s"
+#~ msgstr "%1$s < %2$s"
+
+#~ msgid "%1$s ≥ %2$s"
+#~ msgstr "%1$s ≥ %2$s"
+
+#~ msgid "The design evaluated %1$s."
+#~ msgstr "قيّم التصميم %1$s."
+
+#, fuzzy
+#~ msgid ""
+#~ "The design selected %1$s, the smallest sample size that reaches target "
+#~ "conclusive evidence probabilities of %2$s under H₁ and %3$s under H₀."
+#~ msgstr ""
+#~ "اختار التصميم %1$s لاستهداف احتمال دليل حاسم قدره %2$s تحت H₁ و%3$s تحت "
+#~ "H₀."
+
+#, fuzzy
+#~ msgid ""
+#~ "The design selected %1$s to target a conclusive evidence probability of "
+#~ "%2$s under %3$s; both design priors were evaluated at this sample size."
+#~ msgstr ""
+#~ "اختار التصميم %1$s لاستهداف احتمال دليل حاسم قدره %2$s تحت H₁ و%3$s تحت "
+#~ "H₀."
+
+#~ msgid ""
+#~ "The design selected %1$s to target conclusive evidence probabilities of "
+#~ "%2$s under H₁ and %3$s under H₀."
+#~ msgstr ""
+#~ "اختار التصميم %1$s لاستهداف احتمال دليل حاسم قدره %2$s تحت H₁ و%3$s تحت "
+#~ "H₀."
+
+#~ msgid ""
+#~ "The design selected %1$s for the H₁ planning target and %2$s for the H₀ "
+#~ "planning target, with target conclusive evidence probabilities of %3$s "
+#~ "and %4$s, respectively."
+#~ msgstr ""
+#~ "اختار التصميم %1$s لهدف التخطيط تحت H₁ و%2$s لهدف التخطيط تحت H₀، مع "
+#~ "احتمالين مستهدفين للدليل الحاسم مقدارهما %3$s و%4$s على الترتيب."
+
+#~ msgid "Outcome"
+#~ msgstr "النتيجة"
+
+#~ msgid "Directional"
+#~ msgstr "اتجاهي"
+
+#~ msgid "Point null"
+#~ msgstr "الفرضية الصفرية النقطية"
+
+#, fuzzy
+#~ msgid "θ ≥ θ₀, θ₀ = %1$s"
+#~ msgstr "θ >= θ₀, θ₀ = %1$s"
+
+#, fuzzy
+#~ msgid "θ ≤ θ₀, θ₀ = %1$s"
+#~ msgstr "θ >= θ₀, θ₀ = %1$s"
+
+#, fuzzy
+#~ msgid "p ≤ p₀, p₀ = %1$s"
+#~ msgstr "p <= p₀, p₀ = %1$s"
+
+#~ msgid "p₀ = %1$s"
+#~ msgstr "p₀ = %1$s"
+
+#~ msgid "sequential"
+#~ msgstr "تتابعي"
+
+#~ msgid ""
+#~ "The design started at n_min,1 = %1$s and n_min,2 = %2$s, used %3$s, and "
+#~ "stopped at n_max,1 = %4$s and n_max,2 = %5$s."
+#~ msgstr ""
+#~ "بدأ التصميم عند n_min,1 = %1$s وn_min,2 = %2$s، واستخدم %3$s، وتوقف عند "
+#~ "n_max,1 = %4$s وn_max,2 = %5$s."
+
+#~ msgid ""
+#~ "The design started at n_min = %1$s, used %2$s, and stopped at n_max = "
+#~ "%3$s."
+#~ msgstr "بدأ التصميم عند n_min = %1$s، واستخدم %2$s، وتوقف عند n_max = %3$s."
+
+#, fuzzy
+#~ msgid ""
+#~ "The requested BF target was not reached within the upper search bound for "
+#~ "%1$s; the corresponding results are evaluated at that bound."
+#~ msgstr ""
+#~ "تعذّر بلوغ الهدف المطلوب لعامل بايز ضمن الحد الأقصى المحدد لحجم العينة "
+#~ "لـ%1$s؛ تُترك الخانات التي تعتمد على بلوغ الهدف فارغة."
+
+#~ msgid "batch-size increments of %1$s for n₁ and %2$s for n₂"
+#~ msgstr "زيادات دفعية مقدارها %1$s في n₁ و%2$s في n₂"
+
+#~ msgid "batch-size increments of %1$s"
+#~ msgstr "زيادات تعادل دفعات بحجم %1$s"
+
+#~ msgid "%1$s to %2$s"
+#~ msgstr "من %1$s إلى %2$s"
+
+#~ msgid ""
+#~ "The curves accumulate over planned looks: conclusive and misleading "
+#~ "curves increase as studies stop for those outcomes, while the "
+#~ "inconclusive curve decreases as decisions are made."
+#~ msgstr ""
+#~ "تتراكم المنحنيات عبر مراحل الفحص المخططة: يرتفع منحنيَا الدليل الحاسم "
+#~ "والمضلل مع توقف الدراسات لهذه النتائج، بينما ينخفض منحنى الدليل غير "
+#~ "الحاسم مع اتخاذ القرارات."
+
+#~ msgid "Bayes Factor Evidence"
+#~ msgstr "دليل عامل بايز"
+
+#~ msgid "Null"
+#~ msgstr "الصفري"
+
+#~ msgid "Alternative"
+#~ msgstr "البديل"
 
 #~ msgid "%1$s ~ Normal-moment(spread = %2$s, modes = ±%3$s)"
 #~ msgstr "%1$s ~ Normal-moment(spread = %2$s, modes = ±%3$s)"
