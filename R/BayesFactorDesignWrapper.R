@@ -140,6 +140,7 @@
 #' @param zTestScale, Scale of the effect, the analysis priors and the design priors. Standardized: the standardized mean difference (Cohen's d), like the t-tests, with the standard deviation treated as known. Raw: the mean (difference) in the units of the outcome, with the known standard deviation specified below.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 BayesFactorDesign <- function(
           data = NULL,
           version = "1",
