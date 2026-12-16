@@ -3,7 +3,7 @@ context("Group sequential designs: checks beyond the worked examples")
 # The options of this analysis live in QML components that jaspTools::analysisOptions() cannot parse,
 # so the worked example analyses serve as complete option sets that each test modifies.
 .gsdRun <- function(example, index, ...) {
-  jaspFile <- testthat::test_path("jaspfiles", "other", paste0("GroupSequential-", example, ".jasp"))
+  jaspFile <- jaspTools::examplePath(paste0("GroupSequential-", example, ".jasp"), source = "other")
   options  <- jaspTools::analysisOptions(jaspFile)[[index]]
   changes  <- list(...)
   options[names(changes)] <- changes
