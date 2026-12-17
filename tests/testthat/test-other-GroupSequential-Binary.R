@@ -6,7 +6,7 @@ context("Other: GroupSequential-Binary")
 test_that("GroupSequentialDesign (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "GroupSequential-Binary.jasp")
+  jaspFile <- jaspTools::examplePath("GroupSequential-Binary.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -63,7 +63,7 @@ test_that("GroupSequentialDesign (analysis 1) results match", {
 test_that("GroupSequentialDesign (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "GroupSequential-Binary.jasp")
+  jaspFile <- jaspTools::examplePath("GroupSequential-Binary.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -120,7 +120,7 @@ test_that("GroupSequentialDesign (analysis 2) results match", {
 test_that("GroupSequentialDesign (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "GroupSequential-Binary.jasp")
+  jaspFile <- jaspTools::examplePath("GroupSequential-Binary.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

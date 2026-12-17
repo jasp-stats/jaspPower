@@ -3,7 +3,7 @@ context("Bayes factor designs: bfpwr one-sided priors and API")
 # The options of the Bayes factor analyses live in QML components that jaspTools::analysisOptions() cannot parse,
 # so the tutorial analyses serve as complete option sets that each test modifies.
 .bfTutorialOptions <- function(index) {
-  jaspFile <- testthat::test_path("jaspfiles", "other", "BayesFactor-Tutorial.jasp")
+  jaspFile <- jaspTools::examplePath("BayesFactor-Tutorial.jasp", source = "other")
   return(jaspTools::analysisOptions(jaspFile)[[index]])
 }
 

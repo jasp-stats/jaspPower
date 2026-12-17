@@ -123,7 +123,7 @@ test_that("a common binomial sample size is described using its achieved probabi
 })
 
 test_that("a common paired sample size can miss the null target even after both searches succeed", {
-  file <- testthat::test_path("jaspfiles", "other", "BayesFactor-Tutorial.jasp")
+  file <- jaspTools::examplePath("BayesFactor-Tutorial.jasp", source = "other")
   options <- jaspTools::analysisOptions(file)[[2]]
   options$designNullPriorDistribution <- "normal"
   options$designNullPriorStandardDeviation <- 0.07
@@ -140,7 +140,7 @@ test_that("a common paired sample size can miss the null target even after both 
 })
 
 test_that("both prior justifications can be filled in after copying either report format", {
-  file <- testthat::test_path("jaspfiles", "other", "BayesFactor-Tutorial.jasp")
+  file <- jaspTools::examplePath("BayesFactor-Tutorial.jasp", source = "other")
   options <- jaspTools::analysisOptions(file)
   binomial <- options[[1]]
   binomial$statisticalTest <- "oneSampleProportion"
