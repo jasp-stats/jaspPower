@@ -629,3 +629,68 @@ test_that("high-power explanation thresholds respect comma decimal marks", {
     expect_false(grepl(">0.999", host[["distText"]][["text"]], fixed = TRUE))
   }
 })
+
+
+test_that("shared power table footnotes respect both decimal marks", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  suffixes <- c("ZtestOneS", "TtestOneS", "TtestPS", "TtestIS", "Test1Var", "Test2Var", "Test1P", "Test2P")
+  for (i in seq_along(suffixes)) for (alternative in c("two.sided", "greater")) {
+    compute <- get(paste0(".compute", suffixes[[i]]), envir = asNamespace("jaspPower"))
+    populate <- get(paste0(".populatePowerTab", suffixes[[i]]), envir = asNamespace("jaspPower"))
+    inputs <- list(n = 40, n1 = 40, n2 = 60, n_ratio = 1.5,
+                   es = if (i %in% c(5, 6) && alternative == "greater") 2 else .5,
+                   p0 = .5, p1 = .8, pow = .9999, alpha = .05, alt = alternative)
+    opts <- list(calculation = "sampleSize", alternative = alternative, effectDirection = "greater")
+    result <- compute(NULL, opts, inputs)
+    for (decimal in c(".", ",")) {
+      options(OutDec = decimal)
+      host <- new.env()
+      table <- new.env()
+      table$notes <- character()
+      table$addColumns <- function(columns) NULL
+      table$addFootnote <- function(text) table$notes <- c(table$notes, text)
+      host[["powertab"]] <- table
+      populate(host, opts, result, inputs)
+      expect_length(table$notes, 1L)
+      expect_match(table$notes, paste0(">0", decimal, "999"), fixed = TRUE)
+    }
+  }
+})
+
+test_that("shared half-power captions describe approximate points and retain vector shape", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  suffixes <- c("ZtestOneS", "TtestOneS", "TtestPS", "Test1Var", "Test2Var", "Test1P", "Test2P")
+  for (i in seq_along(suffixes)) for (alternative in c("two.sided", "greater")) {
+    compute <- get(paste0(".compute", suffixes[[i]]), envir = asNamespace("jaspPower"))
+    captionSuffix <- if (i == 6) "Test1PTest1P" else suffixes[[i]]
+    populate <- get(paste0(".populatePowerCurveESText", captionSuffix), envir = asNamespace("jaspPower"))
+    lookup <- new.env(parent = environment(populate))
+    caption <- key <- NULL
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) {
+      if (startsWith(fmt, "An approximate") || startsWith(fmt, "We would be more than likely to miss")) {
+        key <<- fmt
+        caption <<- list(...)[[1]]
+      }
+      sprintf(fmt, ...)
+    }
+    environment(populate) <- lookup
+    inputs <- list(n = 40, n1 = 40, n2 = 60, n_ratio = 1.5,
+                   es = if (i %in% c(4, 5) && alternative == "greater") 2 else .5,
+                   p0 = .5, p1 = .8, pow = .8, alpha = .05, alt = alternative)
+    opts <- list(calculation = "power", alternative = alternative, effectDirection = "greater")
+    result <- compute(NULL, opts, inputs)
+    for (decimal in c(".", ",")) {
+      options(OutDec = decimal)
+      host <- new.env()
+      host[["curveESText"]] <- new.env()
+      populate(host, opts, result, inputs)
+      expect_match(key, "An approximate", fixed = TRUE)
+      expect_true(all(grepl("=</i>", caption, fixed = TRUE)))
+      expect_true(all(grepl(decimal, sub("^.*</i>", "", caption), fixed = TRUE)))
+      expect_length(host[["curveESText"]][["text"]], if (i >= 6 && alternative == "two.sided") 2L else 1L)
+    }
+  }
+})

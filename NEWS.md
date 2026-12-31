@@ -1,6 +1,8 @@
 # jaspPower (development version)
 
 ## Fixed
+- Describe numerical 50% power points as approximate instead of exact miss-detection intervals.
+- Respect the configured decimal mark in high-power table footnotes.
 - Translate independent-samples t-test explanations as complete sentences and preserve effect direction, actual group sizes and consistent power bounds.
 - Mark numerical 50% effect-size estimates as approximate in independent-samples t-test help.
 - Use locale-aware, conservative high-power bounds in one-sample variance and independent-samples t-test help.

@@ -288,7 +288,7 @@
 
   str <- paste0(
     "<p>", curveText, "</p><p>",
-    gettextf("We would be more than likely to miss (power less than 50%%) variance ratios of %1$s.", interval),
+    gettextf("An approximate variance ratio for 50%% power is %1$s.", paste0("<i>\u03C1=</i>", .powerExactNumberText(as.numeric(d50)))),
     "</p>"
   )
 
@@ -421,7 +421,7 @@
   if (calc == "sampleSize") {
     power_rounded <- round(.pwrVarTest(n = n, rho = d, sig.level = alpha, alternative = alt)$power, 3)
     if (power_rounded == 1) {
-      power_rounded <- ">0.999"
+      power_rounded <- paste0(">", .powerExactNumberText(.999))
     }
     table$addFootnote(paste(
       gettext("Due to the rounding of the sample size, the actual power can deviate from the target power."),

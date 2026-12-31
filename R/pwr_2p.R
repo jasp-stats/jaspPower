@@ -309,7 +309,7 @@
   if (calc == "sampleSize") {
     power_rounded <- round(.pwr2P2NTest(n = n1, n.ratio = n_ratio, p0 = p0, p1 = p1, sig.level = alpha, alternative = alt)$power, 3)
     if (power_rounded == 1) {
-      power_rounded <- ">0.999"
+      power_rounded <- paste0(">", .powerExactNumberText(.999))
     }
     table$addFootnote(paste(
       gettext("Due to the rounding of the sample size, the actual power can deviate from the target power."),
@@ -616,10 +616,7 @@
       n_text, pwr_string, alt_text, d
     ),
     "<p>",
-    gettextf(
-      "We would be more than likely to miss (power less than 50%%) effect sizes less than %1$s%2$s.",
-      "<i>|h|=</i>", round(d50, 3)
-    )
+    gettextf("An approximate effect size for 50%% power is %1$s.", paste0("<i>|h|=</i>", vapply(as.numeric(d50), .powerExactNumberText, character(1))))
   )
 
   html[["text"]] <- str

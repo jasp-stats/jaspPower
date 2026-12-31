@@ -253,8 +253,8 @@
   str <- paste0(
     "<p>", curveText, "</p><p>",
     gettextf(
-      "We would be more than likely to miss (power less than 50%%) effect sizes of %1$s.",
-      paste0("<i>", effectSymbol, "\u003C</i>", round(d50, 3))
+      "An approximate effect size for 50%% power is %1$s.",
+      paste0("<i>", effectSymbol, "=</i>", .powerExactNumberText(d50))
     ),
     "</p>"
   )
@@ -379,7 +379,7 @@
   if (calc == "sampleSize") {
     power_rounded <- round(pwr::pwr.norm.test(n = n, d = d, sig.level = alpha, alternative = alt)$power, 3)
     if (power_rounded == 1) {
-      power_rounded <- ">0.999"
+      power_rounded <- paste0(">", .powerExactNumberText(.999))
     }
     table$addFootnote(paste(
       gettext("Due to the rounding of the sample size, the actual power can deviate from the target power."),

@@ -572,10 +572,7 @@
       n_text, pwr_string, alt_text, d
     ),
     "</p>", "<p>",
-    gettextf(
-      "We would be more than likely to miss (power less than 50%%) effect sizes less than %1$s%2$s.",
-      "<i>\u03BB\u2081/\u03BB\u2082=</i>", round(d50, 3)
-    ),
+    gettextf("An approximate effect size for 50%% power is %1$s.", paste0("<i>\u03BB\u2081/\u03BB\u2082=</i>", vapply(as.numeric(d50), .powerExactNumberText, character(1)))),
     "</p>"
   )
 
