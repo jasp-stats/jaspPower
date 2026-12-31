@@ -243,3 +243,82 @@ test_that("z and one-sample and paired t-test summaries translate complete desig
     }
   }
 })
+
+test_that("z and one-sample and paired t-test distributions translate complete explanations", {
+  functions <- list(jaspPower:::.populateDistTextZtestOneS,
+                    jaspPower:::.populateDistTextTtestOneS,
+                    jaspPower:::.populateDistTextTtestPS)
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    keys <- fragments <- character()
+    lookup$gettext <- function(message) {
+      keys <<- c(keys, message)
+      message
+    }
+    lookup$gettextf <- function(fmt, ...) {
+      values <- list(...)
+      fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+      sprintf(lookup$gettext(fmt), ...)
+    }
+    environment(explain) <- lookup
+    for (calculation in c("sampleSize", "effectSize", "power")) {
+      for (alternative in c("two.sided", "greater")) {
+        keys <- fragments <- character()
+        host <- new.env()
+        host[["distText"]] <- new.env()
+        result <- list(n = 21, es = .54321, power = .82)
+        inputs <- list(n = 20, es = .43219, pow = .8, alpha = .05, alt = alternative)
+        explain(host, list(calculation = calculation), result, inputs)
+        expect_length(keys, 7L)
+        expect_false("estimated" %in% keys)
+        expect_false(any(grepl("one-sided|two-sided|criterion|criteria|a sample size|pairs", fragments)))
+        expect_true(any(grepl(if (alternative == "two.sided") "two-sided test" else "one-sided test", keys, fixed = TRUE)))
+        expect_match(host[["distText"]][["text"]], if (i == 3) "pairs" else "a sample size", fixed = TRUE)
+      }
+    }
+  }
+})
+
+test_that("one-sided z and t-test explanations preserve the effect direction", {
+  functions <- list(
+    jaspPower:::.populatePowerESTabZtestOneS, jaspPower:::.populateDistTextZtestOneS,
+    jaspPower:::.populatePowerCurveESTextZtestOneS, jaspPower:::.populatePowerCurveNTextZtestOneS,
+    jaspPower:::.populatePowerESTabTtestOneS, jaspPower:::.populateDistTextTtestOneS,
+    jaspPower:::.populatePowerCurveESTextTtestOneS, jaspPower:::.populatePowerCurveNTextTtestOneS,
+    jaspPower:::.populatePowerESTabTtestPS, jaspPower:::.populateDistTextTtestPS,
+    jaspPower:::.populatePowerCurveESTextTtestPS, jaspPower:::.populatePowerCurveNTextTtestPS
+  )
+  elements <- rep(c("tabText", "distText", "curveESText", "curveNText"), 3)
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+    environment(explain) <- lookup
+    for (alternative in c("two.sided", "greater")) {
+      host <- new.env()
+      html <- new.env()
+      captured <- new.env()
+      makeActiveBinding("text", function(value) {
+        captured$text <- value
+        stop(structure(list(message = "Captured HTML", call = NULL),
+                       class = c("capturedDirectionalText", "error", "condition")))
+      }, html)
+      host[[elements[[i]]]] <- html
+      if (i <= 4) {
+        power <- pwr::pwr.norm.test(n = 20, d = .5, sig.level = .05, alternative = alternative)$power
+      } else {
+        power <- pwr::pwr.t.test(n = 20, d = .5, sig.level = .05, alternative = alternative,
+                                type = if (i <= 8) "one.sample" else "paired")$power
+      }
+      inputs <- list(n = 20, es = .5, pow = .8, alpha = .05, alt = alternative)
+      tryCatch(explain(host, list(calculation = "power"), list(power = power), inputs),
+               capturedDirectionalText = function(e) NULL)
+      expect_match(captured$text, "\u03B4", fixed = TRUE)
+      expect_identical(grepl("|\u03B4|", captured$text, fixed = TRUE), alternative == "two.sided")
+      if (alternative == "greater")
+        expect_false(grepl("\u2260", captured$text, fixed = TRUE))
+    }
+  }
+})

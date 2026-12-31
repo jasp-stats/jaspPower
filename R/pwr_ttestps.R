@@ -222,6 +222,7 @@
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
   d <- ifelse(calc == "effectSize",
     r$es,
     ifelse(calc == "sampleSize",
@@ -235,11 +236,11 @@
 
   if (alt == "two.sided") {
     tail_text <- "two-sided"
-    alt_text <- "<i>|\u03B4|\u003E</i>"
+    alt_text <- paste0("<i>", effectSymbol, "\u003E</i>")
     crit_text <- "criteria"
   } else {
     tail_text <- "one-sided"
-    alt_text <- "<i>|\u03B4|\u003E</i>"
+    alt_text <- paste0("<i>", effectSymbol, "\u003E</i>")
     crit_text <- "criterion"
   }
 
@@ -263,7 +264,7 @@
     "</p>", "<p>",
     gettextf(
       "We would be more than likely to miss (power less than 50%%) effect sizes less than %1$s%2$s.",
-      "<i>|\u03B4|=</i>", round(d50, 3)
+      paste0("<i>", effectSymbol, "=</i>"), round(d50, 3)
     ),
     "</p>"
   )
@@ -286,18 +287,19 @@
   d <- round(d, 3)
   power <- ifelse(calc == "power", r$power, lst$pow)
   alt <- lst$alt
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
 
   n_text <- gettextf("at least %1$s pairs", n)
 
   if (alt == "two.sided") {
     tail_text <- "two-sided"
-    null_text <- "<i>|\u03B4|\u2264</i>0,"
-    alt_text <- "<i>|\u03B4|\u003E</i>0,"
+    null_text <- paste0("<i>", effectSymbol, "\u2264</i>0,")
+    alt_text <- paste0("<i>", effectSymbol, "\u003E</i>0,")
     crit_text <- "criteria"
   } else {
     tail_text <- "one-sided"
-    null_text <- "<i>|\u03B4|=</i>0,"
-    alt_text <- "<i>|\u03B4|\u2260</i>0,"
+    null_text <- paste0("<i>", effectSymbol, "=</i>0,")
+    alt_text <- "<i>\u03B4\u003E</i>0,"
     crit_text <- "criterion"
   }
 
@@ -318,13 +320,14 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   d <- ifelse(calc == "effectSize", r$es, lst$es)
   d <- round(d, 2)
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
   power <- ifelse(calc == "power",
     r$power,
     ifelse(calc == "sampleSize",
@@ -333,55 +336,50 @@
     )
   )
 
-  n_text <- gettextf("%1$s pairs", n)
-
   if (alt == "two.sided") {
-    tail_text <- "two-sided"
-    null_text <- "<i>|\u03B4|=</i>0,"
-    alt_text <- "<i>|\u03B4|\u2265</i>"
-    crit_text <- "criteria"
+    null_text <- paste0("<i>", effectSymbol, "=</i>0,")
+    alt_text <- paste0("<i>", effectSymbol, "\u2265</i>")
+    criterionText <- gettextf(
+      "The vertical dashed lines show the criteria we would set for a two-sided test with %1$s.",
+      paste0("<i>\u03B1=</i>", alpha)
+    )
+    rejectionText <- gettext("When the observed effect size is far enough away from 0 to be more extreme than the criteria we say we 'reject' the null hypothesis.")
   } else {
-    tail_text <- "one-sided"
-    null_text <- "<i>|\u03B4|\u2264</i>0,"
-    alt_text <- "<i>|\u03B4|\u2265</i>"
-    crit_text <- "criterion"
+    null_text <- paste0("<i>", effectSymbol, "\u2264</i>0,")
+    alt_text <- paste0("<i>", effectSymbol, "\u2265</i>")
+    criterionText <- gettextf(
+      "The vertical dashed lines show the criterion we would set for a one-sided test with %1$s.",
+      paste0("<i>\u03B1=</i>", alpha)
+    )
+    rejectionText <- gettext("When the observed effect size is far enough above 0 to exceed the criterion we say we 'reject' the null hypothesis.")
   }
 
-  str <- paste(
+  str <- paste0(
     "<p>",
     gettextf(
-      "The figure above shows two sampling distributions: the sampling distribution of the %1$s effect size when %2$s (left), and when %3$s%4$s (right).",
-      paste0("<i>", gettext("estimated"), "</i>"), "<i>|\u03B4|=</i>0", "<i>|\u03B4|=</i>", d
+      "The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> effect size when %1$s (left), and when %2$s (right).",
+      paste0("<i>", effectSymbol, "=</i>0"), paste0("<i>", effectSymbol, "=</i>", d)
     ),
-    gettextf(
-      "Both assume %1$s.",
-      n_text
-    ),
+    " ",
+    gettextf("Both assume %1$s pairs.", n),
     "</p><p>",
-    gettextf(
-      "The vertical dashed lines show the %1$s we would set for a %2$s test with %3$s.",
-      crit_text, tail_text, paste0("<i>\u03B1=</i>", alpha)
-    ),
-    gettextf(
-      "When the observed effect size is far enough away from 0 to be more extreme than the %1$s we say we 'reject' the null hypothesis.",
-      crit_text
-    ),
+    criterionText, " ", rejectionText, " ",
     gettextf(
       "If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.",
       null_text, 100 * alpha
     ),
     "</p><p>",
     gettextf(
-      "On the other hand, if %1$s%2$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %3$s &mdash; at least %4$s%% of the time.",
-      "<i>|\u03B4|\u2265</i>", d, "<i>|\u03B4|></i>0", 100 * round(power, 3)
+      "On the other hand, if %1$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time.",
+      paste0("<i>", effectSymbol, "\u2265</i>", d), paste0("<i>", effectSymbol, "></i>0"), 100 * round(power, 3)
     ),
+    " ",
     gettextf(
-      "The design's power for detecting effects of %1$s%2$s is thus %3$s.",
-      alt_text, d, round(power, 3)
+      "The design's power for detecting effects of %1$s is thus %2$s.",
+      paste0(alt_text, d), round(power, 3)
     ),
     "</p>"
   )
-
 
   html[["text"]] <- str
 }
@@ -431,46 +429,47 @@
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
 
   if (calc == "sampleSize") {
     if (alt == "two.sided") {
       str <- gettextf(
         "We would need %1$s pairs to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-        n, power, paste0("<i>|\u03B4|\u2265</i>", d), paste0("<i>\u03B1=</i>", alpha)
+        n, power, paste0("<i>", effectSymbol, "\u2265</i>", d), paste0("<i>\u03B1=</i>", alpha)
       )
     } else {
       str <- gettextf(
         "We would need %1$s pairs to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-        n, power, paste0("<i>|\u03B4|\u2265</i>", d), paste0("<i>\u03B1=</i>", alpha)
+        n, power, paste0("<i>", effectSymbol, "\u2265</i>", d), paste0("<i>\u03B1=</i>", alpha)
       )
     }
   } else if (calc == "effectSize") {
     if (alt == "two.sided") {
       str <- gettextf(
         "A design with %1$s pairs will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-        n, power, paste0("<i>|\u03B4|\u2265</i>", round(d, 3)), paste0("<i>\u03B1=</i>", alpha)
+        n, power, paste0("<i>", effectSymbol, "\u2265</i>", round(d, 3)), paste0("<i>\u03B1=</i>", alpha)
       )
     } else {
       str <- gettextf(
         "A design with %1$s pairs will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-        n, power, paste0("<i>|\u03B4|\u2265</i>", round(d, 3)), paste0("<i>\u03B1=</i>", alpha)
+        n, power, paste0("<i>", effectSymbol, "\u2265</i>", round(d, 3)), paste0("<i>\u03B1=</i>", alpha)
       )
     }
   } else if (calc == "power") {
     if (alt == "two.sided") {
       str <- gettextf(
         "A design with %1$s pairs can detect effect sizes of %2$s with a probability of at least %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-        n, paste0("<i>|\u03B4|\u2265</i>", d), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
+        n, paste0("<i>", effectSymbol, "\u2265</i>", d), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
       )
     } else {
       str <- gettextf(
         "A design with %1$s pairs can detect effect sizes of %2$s with a probability of at least %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-        n, paste0("<i>|\u03B4|\u2265</i>", d), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
+        n, paste0("<i>", effectSymbol, "\u2265</i>", d), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
       )
     }
   }
 
-  hypo_text <- "<i>|\u03B4|>0</i>"
+  hypo_text <- paste0("<i>", effectSymbol, ">0</i>")
 
 
   str <- paste0(
