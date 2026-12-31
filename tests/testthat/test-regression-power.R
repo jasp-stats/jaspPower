@@ -161,3 +161,85 @@ test_that("two-variance effect-size curves translate sensitivity and group sizes
     }
   }
 })
+
+test_that("power introductions translate complete purpose and test-specific explanations", {
+  explain <- jaspPower:::.populateIntro
+  lookup <- new.env(parent = environment(explain))
+  keys <- character()
+  lookup$gettext <- function(message) {
+    keys <<- c(keys, message)
+    message
+  }
+  lookup$gettextf <- function(fmt, ...) sprintf(lookup$gettext(fmt), ...)
+  environment(explain) <- lookup
+  tests <- c("independentSamplesTTest", "pairedSamplesTTest", "oneSampleTTest", "oneSampleZTest",
+             "oneSampleProportion", "twoSamplesProportion", "oneSampleVarianceRatio",
+             "twoSamplesVarianceRatio", "oneSamplePoisson", "twoSamplesPoisson")
+  for (test in tests) {
+    for (calculation in c("sampleSize", "effectSize", "power")) {
+      keys <- character()
+      host <- new.env()
+      host[["intro"]] <- new.env()
+      explain(host, list(test = test, calculation = calculation, text = TRUE))
+      expect_length(keys, 2L)
+      expect_false(any(keys %in% c("power analysis", "when using")))
+      expect_true(any(grepl("The purpose of a <i>power analysis</i>", keys, fixed = TRUE)))
+      expect_true(any(grepl("You have chosen", keys, fixed = TRUE) & grepl("when using <i>", keys, fixed = TRUE)))
+      expect_match(host[["intro"]][["text"]], "</i>.", fixed = TRUE)
+    }
+  }
+})
+
+test_that("disabled power introductions do not create or translate output", {
+  explain <- jaspPower:::.populateIntro
+  lookup <- new.env(parent = environment(explain))
+  lookup$gettext <- lookup$gettextf <- function(...) stop("No text should be translated")
+  lookup$createJaspHtml <- function(...) stop("No HTML should be created")
+  environment(explain) <- lookup
+  host <- new.env()
+  expect_null(explain(host, list(test = "oneSampleProportion", calculation = "power", text = FALSE)))
+  expect_null(host[["intro"]])
+})
+
+test_that("z and one-sample and paired t-test summaries translate complete design statements", {
+  functions <- list(jaspPower:::.populatePowerESTabZtestOneS,
+                    jaspPower:::.populatePowerESTabTtestOneS,
+                    jaspPower:::.populatePowerESTabTtestPS)
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    keys <- fragments <- character()
+    lookup$gettext <- function(message) {
+      keys <<- c(keys, message)
+      message
+    }
+    lookup$gettextf <- function(fmt, ...) {
+      values <- list(...)
+      fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+      sprintf(lookup$gettext(fmt), ...)
+    }
+    environment(explain) <- lookup
+    for (calculation in c("sampleSize", "effectSize", "power")) {
+      for (alternative in c("two.sided", "greater")) {
+        keys <- fragments <- character()
+        host <- new.env()
+        html <- new.env()
+        captured <- new.env()
+        makeActiveBinding("text", function(value) {
+          captured$text <- value
+          stop(structure(list(message = "Captured HTML", call = NULL),
+                         class = c("capturedMeanSummary", "error", "condition")))
+        }, html)
+        host[["tabText"]] <- html
+        result <- list(n = 21, es = .54321, power = .82)
+        inputs <- list(n = 20, es = .43219, pow = .8, alpha = .05, alt = alternative)
+        tryCatch(explain(host, list(calculation = calculation), result, inputs),
+                 capturedMeanSummary = function(e) NULL)
+        expect_length(keys, 2L)
+        expect_match(keys[[1]], if (alternative == "two.sided") "two-sided" else "one-sided", fixed = TRUE)
+        expect_false(any(grepl("one-sided|two-sided|a sample size|pairs", fragments)))
+        expect_match(captured$text, if (i == 3) "pairs" else "a sample size", fixed = TRUE)
+      }
+    }
+  }
+})

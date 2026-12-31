@@ -425,35 +425,49 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   d <- ifelse(calc == "effectSize", r$es, lst$es)
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
 
-  n_text <- gettextf("%1$s pairs", n)
-
-  tail_text <- ifelse(alt == "two.sided",
-    gettext("two-sided"),
-    gettext("one-sided")
-  )
-
   if (calc == "sampleSize") {
-    str <- gettextf(
-      "We would need %1$s to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, power, "<i>|\u03B4|\u2265</i>", d, tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "We would need %1$s pairs to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>|\u03B4|\u2265</i>", d), paste0("<i>\u03B1=</i>", alpha)
+      )
+    } else {
+      str <- gettextf(
+        "We would need %1$s pairs to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>|\u03B4|\u2265</i>", d), paste0("<i>\u03B1=</i>", alpha)
+      )
+    }
   } else if (calc == "effectSize") {
-    str <- gettextf(
-      "A design with %1$s will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, power, "<i>|\u03B4|\u2265</i>", round(d, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "A design with %1$s pairs will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>|\u03B4|\u2265</i>", round(d, 3)), paste0("<i>\u03B1=</i>", alpha)
+      )
+    } else {
+      str <- gettextf(
+        "A design with %1$s pairs will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>|\u03B4|\u2265</i>", round(d, 3)), paste0("<i>\u03B1=</i>", alpha)
+      )
+    }
   } else if (calc == "power") {
-    str <- gettextf(
-      "A design with %1$s can detect effect sizes of %2$s%3$s with a probability of at least %4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, "<i>|\u03B4|\u2265</i>", d, round(power, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "A design with %1$s pairs can detect effect sizes of %2$s with a probability of at least %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, paste0("<i>|\u03B4|\u2265</i>", d), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
+      )
+    } else {
+      str <- gettextf(
+        "A design with %1$s pairs can detect effect sizes of %2$s with a probability of at least %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, paste0("<i>|\u03B4|\u2265</i>", d), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
+      )
+    }
   }
 
   hypo_text <- "<i>|\u03B4|>0</i>"

@@ -64,11 +64,11 @@
 
 # Helper to populate the initial text that is shown
 .populateIntro <- function(jaspResults, options) {
-  if (!options$text) {
+  if (!options[["text"]]) {
     return()
   }
 
-  calc <- options$calculation
+  calc <- options[["calculation"]]
 
   html <- jaspResults[["intro"]]
   if (is.null(html)) {
@@ -78,44 +78,122 @@
     jaspResults[["intro"]] <- html
   }
 
-  str <- gettextf(
-    "The purpose of a %s is to evaluate the sensitivity of a design and test. ",
-    paste0("<i>", gettext("power analysis"), "</i>")
+  explanation <- switch(options[["test"]],
+    independentSamplesTTest = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>an independent samples t-test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>an independent samples t-test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>an independent samples t-test</i>."
+      )
+    ),
+    pairedSamplesTTest = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a paired samples t-test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a paired samples t-test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a paired samples t-test</i>."
+      )
+    ),
+    oneSampleTTest = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a one sample t-test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a one sample t-test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a one sample t-test</i>."
+      )
+    ),
+    oneSampleZTest = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a one sample z-test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a one sample z-test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a one sample z-test</i>."
+      )
+    ),
+    oneSampleProportion = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a one sample proportions test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a one sample proportions test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a one sample proportions test</i>."
+      )
+    ),
+    twoSamplesProportion = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a two samples proportions test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a two samples proportions test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a two samples proportions test</i>."
+      )
+    ),
+    oneSampleVarianceRatio = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a one sample variance test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a one sample variance test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a one sample variance test</i>."
+      )
+    ),
+    twoSamplesVarianceRatio = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a two samples variance test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a two samples variance test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a two samples variance test</i>."
+      )
+    ),
+    oneSamplePoisson = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a one sample Poisson rate test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a one sample Poisson rate test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a one sample Poisson rate test</i>."
+      )
+    ),
+    twoSamplesPoisson = switch(calc,
+      sampleSize = gettext(
+        "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size when using <i>a two samples Poisson rate test</i>."
+      ),
+      effectSize = gettext(
+        "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity when using <i>a two samples Poisson rate test</i>."
+      ),
+      power = gettext(
+        "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size when using <i>a two samples Poisson rate test</i>."
+      )
+    )
   )
 
-  test_names <- c(
-    independentSamplesTTest = gettext("an independent samples t-test"),
-    pairedSamplesTTest = gettext("a paired samples t-test"),
-    oneSampleTTest = gettext("a one sample t-test"),
-    oneSampleZTest = gettext("a one sample z-test"),
-    oneSampleProportion = gettext("a one sample proportions test"),
-    twoSamplesProportion = gettext("a two samples proportions test"),
-    oneSampleVarianceRatio = gettext("a one sample variance test"),
-    twoSamplesVarianceRatio = gettext("a two samples variance test"),
-    oneSamplePoisson = gettext("a one sample Poisson rate test"),
-    twoSamplesPoisson = gettext("a two samples Poisson rate test")
-  )
-  test_sentence_end <- paste0(
-    " ", gettext("when using"), " ", "<i>", test_names[[options$test]], "</i>."
-  )
-
-  mid_sentence <- switch(calc,
-    sampleSize = gettext(
-      "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size"
-    ),
-    effectSize = gettext(
-      "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity"
-    ),
-    power = gettext(
-      "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size"
-    ),
-    ""
-  )
-
-  str <- paste0(
-    str,
-    mid_sentence,
-    test_sentence_end
+  str <- paste(
+    gettext("The purpose of a <i>power analysis</i> is to evaluate the sensitivity of a design and test."),
+    explanation
   )
 
   html[["text"]] <- str
