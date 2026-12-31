@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Preserve near-null variance-ratio directions and unrounded values in two-sample variance explanations, and report conservative power bounds for the actual group sizes.
 - Describe numerical 50% power points as approximate instead of exact miss-detection intervals.
 - Respect the configured decimal mark in high-power table footnotes.
 - Translate independent-samples t-test explanations as complete sentences and preserve effect direction, actual group sizes and consistent power bounds.

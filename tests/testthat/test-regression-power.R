@@ -1,5 +1,5 @@
-# These tests stop at the HTML boundary and do not construct jaspResults objects
-# or run the numerical power-table calculations.
+# These tests use plain HTML/table hosts, not real jaspResults objects.
+# Some cases call the production compute functions and numerical power helpers.
 .powerVarianceSummary <- function(calculation, equalGroups, alternative, effectDirection) {
   explain <- jaspPower:::.populatePowerESTabTest2Var
   lookup <- new.env(parent = environment(explain))
@@ -691,6 +691,77 @@ test_that("shared half-power captions describe approximate points and retain vec
       expect_true(all(grepl("=</i>", caption, fixed = TRUE)))
       expect_true(all(grepl(decimal, sub("^.*</i>", "", caption), fixed = TRUE)))
       expect_length(host[["curveESText"]][["text"]], if (i >= 6 && alternative == "two.sided") 2L else 1L)
+    }
+  }
+})
+
+
+test_that("two-variance curve text preserves near-null directions and selected ratios", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  for (ratio in c(.9999, 1.0001)) for (alternative in c("two.sided", if (ratio < 1) "less" else "greater")) {
+    inputs <- list(n = 40, n1 = 40, n2 = 60, n_ratio = 1.5, es = ratio, pow = .8, alpha = .05, alt = alternative)
+    opts <- list(calculation = "power", effectDirection = if (ratio < 1) "less" else "greater")
+    result <- jaspPower:::.computeTest2Var(NULL, opts, inputs)
+    for (i in 1:2) {
+      explain <- if (i == 1) jaspPower:::.populatePowerCurveNTextTest2Var else jaspPower:::.populatePowerCurveESTextTest2Var
+      lookup <- new.env(parent = environment(explain))
+      shown <- NULL
+      lookup$gettextf <- function(fmt, ...) {
+        if (startsWith(fmt, "The power curve")) shown <<- list(...)
+        sprintf(fmt, ...)
+      }
+      environment(explain) <- lookup
+      host <- new.env()
+      host[[if (i == 1) "curveNText" else "curveESText"]] <- new.env()
+      explain(host, opts, result, inputs)
+      if (i == 1) {
+        expect_identical(as.numeric(shown[[3]]), ratio)
+        if (alternative != "two.sided") expect_match(shown[[2]], if (ratio > 1) "\u03C1>" else "\u03C1<", fixed = TRUE)
+      } else {
+        label <- tail(shown, 1)[[1]]
+        expect_identical(as.numeric(sub("^.*</i>", "", label)), ratio)
+        expect_match(label, if (ratio > 1) "\u03C1>" else "\u03C1<", fixed = TRUE)
+      }
+    }
+  }
+})
+
+test_that("two-variance distribution claims match the raw ratio and integer group sizes", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  explain <- jaspPower:::.populateDistTextTest2Var
+  lookup <- new.env(parent = environment(explain))
+  displayedRatio <- minimumPercent <- reported <- NULL
+  lookup$gettext <- function(message) message
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    if (startsWith(fmt, "The figure")) displayedRatio <<- as.numeric(sub("^.*</i>", "", values[[2]]))
+    if (startsWith(fmt, "On the other hand")) minimumPercent <<- values[[3]]
+    if (startsWith(fmt, "The design's power")) reported <<- values[[2]]
+    sprintf(fmt, ...)
+  }
+  environment(explain) <- lookup
+  for (groupRatio in c(1, 1.3, 1.5)) for (ratio in c(.45678, .999, 1.001, 2.12345)) {
+    for (alternative in c("two.sided", if (ratio < 1) "less" else "greater")) {
+      inputs <- list(n = 40, n1 = 40, n2 = ceiling(40 * groupRatio), n_ratio = groupRatio,
+                     es = ratio, pow = .8, alpha = .05, alt = alternative)
+      opts <- list(calculation = "sampleSize", effectDirection = if (ratio < 1) "less" else "greater")
+      result <- jaspPower:::.computeTest2Var(NULL, opts, inputs)
+      df1 <- result$n1 - 1
+      df2 <- result$n2 - 1
+      expected <- switch(alternative,
+                         less = stats::pf(stats::qf(.05, df1, df2) / ratio, df1, df2),
+                         greater = stats::pf(stats::qf(.95, df1, df2) / ratio, df1, df2, lower.tail = FALSE),
+                         two.sided = stats::pf(stats::qf(.025, df1, df2) / ratio, df1, df2) +
+                                     stats::pf(stats::qf(.975, df1, df2) / ratio, df1, df2, lower.tail = FALSE))
+      host <- new.env()
+      host[["distText"]] <- new.env()
+      explain(host, opts, result, inputs)
+      expect_identical(displayedRatio, if (ratio < 1) 1 / ratio else ratio)
+      expect_lte(minimumPercent / 100, expected + 1e-14)
+      expect_equal(reported, round(expected, 3))
+      expect_identical(grepl("inverse", host[["distText"]][["text"]], fixed = TRUE), ratio < 1)
     }
   }
 })
