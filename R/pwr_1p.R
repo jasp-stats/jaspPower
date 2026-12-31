@@ -255,13 +255,13 @@
   n_text <- gettextf("a sample size of %1$s", n)
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     alt_text <- "<i>|h|\u003E</i>"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     alt_text <- "<i>|h|\u003E</i>"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   if (calc == "power") {
@@ -317,13 +317,13 @@
 
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     alt_text <- "<i>|h|\u003E</i>0,"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     alt_text <- "<i>|h|\u003E</i>0,"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   str <- paste(
@@ -367,15 +367,15 @@
   n_text <- gettextf("a sample size of %1$s", n)
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     null_text <- "<i>h=</i>0,"
     alt_text <- "<i>|h|\u2265</i>"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     null_text <- "<i>h\u2264</i>0,"
     alt_text <- "<i>|h|\u2265</i>"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   str <- paste(

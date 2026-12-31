@@ -29,14 +29,14 @@ Form
 		indexDefaultValue: 0
 		label: qsTr("Statistical test:")
 		values: [
-			{ label: "Independent Samples T-Test", value: "independentSamplesTTest" },
-			{ label: "Paired Samples T-Test",  value: "pairedSamplesTTest"          },
-			{ label: "One Sample T-Test",  value: "oneSampleTTest"           },
-			{ label: "One Sample Z-Test",  value: "oneSampleZTest"           },
-			{ label: "One Sample Proportion Test",  value: "oneSampleProportion"     },
-			{ label: "Two Samples Proportion Test",  value: "twoSamplesProportion"    },
-			{ label: "One Sample Variance Ratio Test",  value: "oneSampleVarianceRatio" },
-			{ label: "Two Samples Variance Ratio Test",  value: "twoSamplesVarianceRatio"}
+			{ label: qsTr("Independent Samples T-Test"), value: "independentSamplesTTest" },
+			{ label: qsTr("Paired Samples T-Test"),  value: "pairedSamplesTTest"          },
+			{ label: qsTr("One Sample T-Test"),  value: "oneSampleTTest"           },
+			{ label: qsTr("One Sample Z-Test"),  value: "oneSampleZTest"           },
+			{ label: qsTr("One Sample Proportion Test"),  value: "oneSampleProportion"     },
+			{ label: qsTr("Two Samples Proportion Test"),  value: "twoSamplesProportion"    },
+			{ label: qsTr("One Sample Variance Ratio Test"),  value: "oneSampleVarianceRatio" },
+			{ label: qsTr("Two Samples Variance Ratio Test"),  value: "twoSamplesVarianceRatio"}
 			//{ label: "One Sample Poisson Rate Test",  value: "oneSamplePoisson"   },
 			//{ label: "Two Samples Poisson Rate Test",  value: "twoSamplesPoisson"  }
 			//{ label: "ANOVA",  value: "anova" }
@@ -62,9 +62,9 @@ Form
 				indexDefaultValue: 0
 				label: ""
 				values: [
-					{ label: "Sample size",		value: "sampleSize"},
-					{ label: "Power",  			value: "power" },
-					{ label: "Effect size",  	value: "effectSize"}
+					{ label: qsTr("Sample size"),		value: "sampleSize"},
+					{ label: qsTr("Power"),  			value: "power" },
+					{ label: qsTr("Effect size"),  	value: "effectSize"}
 				]
 			}
 
@@ -279,13 +279,13 @@ Form
 				indexDefaultValue: 0
 				values: (test.currentIndex == 0 || test.currentIndex == 1 || test.currentIndex == 2 || test.currentIndex == 3) ?
 				[
-					{ label: "Two-sided", value: "twoSided"},
-					{ label: "One-sided",  value: "greater" }
+					{ label: qsTr("Two-sided"), value: "twoSided"},
+					{ label: qsTr("One-sided"),  value: "greater" }
 				] :
 				[
-					{ label: "Two-sided", value: "twoSided"},
-					{ label: "Less (One-sided)",  value: "less" },
-					{ label: "Greater (One-sided)",  value: "greater"}
+					{ label: qsTr("Two-sided"), value: "twoSided"},
+					{ label: qsTr("Less (One-sided)"),  value: "less" },
+					{ label: qsTr("Greater (One-sided)"),  value: "greater"}
 				]
 			}
 		}

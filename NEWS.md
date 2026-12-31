@@ -1,3 +1,9 @@
+# jaspPower (development version)
+
+## Fixed
+- Localize power-analysis selector and result captions.
+- Repair the variance-ratio plot note and its placeholder arguments.
+
 # jaspPower Changelog
 
 > **HOW TO READ AND UPDATE THIS CHANGELOG:**

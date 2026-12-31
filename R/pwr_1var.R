@@ -367,9 +367,9 @@
   n_text <- gettextf("a sample size of %1$s", n)
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     null_text <- "<i>\u03C1=</i>1,"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
     hypo_text <- "\u03C1\u2260"
     if (d > 1) {
       alt_text <- "<i>\u03C1\u2265</i>"
@@ -378,8 +378,8 @@
       alt_text <- "<i>\u03C1\u2264</i>"
     }
   } else {
-    tail_text <- gettext("one-sided")
-    crit_text <- gettext("criterion")
+    tail_text <- "one-sided"
+    crit_text <- "criterion"
     if (d > 1) {
       alt_text <- "<i>\u03C1\u2265</i>"
       hypo_text <- "\u03C1>"

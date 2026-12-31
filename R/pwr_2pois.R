@@ -584,7 +584,7 @@
 .preparePowerCurveNTest2Pois <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerCurveN"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Curve by N", width = 400, height = 350)
+    image <- createJaspPlot(title = gettext("Power Curve by N"), width = 400, height = 350)
     image$dependOn(c(
       "test",
       "p0",
@@ -668,7 +668,7 @@
 .preparePowerDistTest2Pois <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerDist"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Demonstration", width = 400, height = 300)
+    image <- createJaspPlot(title = gettext("Power Demonstration"), width = 400, height = 300)
     image$dependOn(c(
       "test",
       "p0",
@@ -826,15 +826,15 @@
   )
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     null_text <- "<i>\u03BB\u2081/\u03BB\u2082=</i>0,"
     alt_text <- "|<i>\u03BB\u2081/\u03BB\u2082</i>|<i>\u2265</i>"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     null_text <- "<i>\u03BB\u2081/\u03BB\u2082\u2264</i>0,"
     alt_text <- "<i>\u03BB\u2081/\u03BB\u2082\u2265</i"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   str <- paste(

@@ -539,13 +539,13 @@
   )
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   if (calc == "power") {
@@ -578,7 +578,7 @@
 .preparePowerCurveNTtestIS <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerCurveN"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Curve by N", width = 400, height = 350)
+    image <- createJaspPlot(title = gettext("Power Curve by N"), width = 400, height = 350)
     image$dependOn(c(
       "test",
       "effectSize",
@@ -659,7 +659,7 @@
 .preparePowerDistTtestIS <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerDist"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Demonstration", width = 400, height = 300)
+    image <- createJaspPlot(title = gettext("Power Demonstration"), width = 400, height = 300)
     image$dependOn(c(
       "test",
       "effectSize",
@@ -761,13 +761,13 @@
   )
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>0,"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>0,"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   str <- gettextf(
@@ -809,15 +809,15 @@
   )
 
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     null_text <- "<i>|\u03B4|=</i>0,"
     alt_text <- "<i>|\u03B4|\u2265</i>"
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     null_text <- "<i>|\u03B4|\u2264</i>0,"
     alt_text <- "<i>|\u03B4|\u2265</i>"
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
   str <- paste(

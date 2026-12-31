@@ -651,7 +651,7 @@
 .preparePowerCurveNTest2Var <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerCurveN"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Curve by N", width = 400, height = 350)
+    image <- createJaspPlot(title = gettext("Power Curve by N"), width = 400, height = 350)
     image$dependOn(c(
       "test",
       "effectSize",
@@ -735,7 +735,7 @@
 .preparePowerDistTest2Var <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerDist"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Demonstration", width = 400, height = 300)
+    image <- createJaspPlot(title = gettext("Power Demonstration"), width = 400, height = 300)
     image$dependOn(c(
       "test",
       "effectSize",
@@ -916,8 +916,9 @@
     gettextf("a sample size of %1$s in each group", n1),
     gettextf("group sample sizes of %1$s and %2$s, respectively", n1, n2)
   )
+  note_text <- ""
   if (d < 1) {
-    ratio_text <- paste(
+    note_text <- paste(
       "<i>",
       gettext("Note."),
       "</i>",
@@ -925,35 +926,32 @@
       "\n\n"
     )
   }
-  if (d > 1) {
-    ratio_text <- ""
-  }
 
   es_text <- ifelse(d < 1, sprintf("1/%1$s", "\u03C1"), sprintf("%1$s", "\u03C1"))
   d <- ifelse(d < 1, round(1 / d, 2), d)
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    tail_text <- "two-sided"
     null_text <- paste0("<i>", es_text, "=</i>1,")
     alt_text <- paste0("<i>", es_text, "</i><i>\u2260</i>")
-    crit_text <- gettext("criteria")
+    crit_text <- "criteria"
   } else if (alt == "less") {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     null_text <- paste0("<i>", es_text, "\u2264</i>1,")
     alt_text <- paste0("<i>", es_text, "\u003E</i")
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   } else {
-    tail_text <- gettext("one-sided")
+    tail_text <- "one-sided"
     null_text <- paste0("<i>", es_text, "\u2264</i>1,")
     alt_text <- paste0("<i>", es_text, "\u003E</i")
-    crit_text <- gettext("criterion")
+    crit_text <- "criterion"
   }
 
 
   str <- paste(
     "<p>",
     gettextf(
-      "%1$sThe figure above shows two sampling distributions: the sampling distribution of the %1$s variance ratio when %2$s (left), and when %3$s%4$s (right).",
-      paste0("<i>", gettext("estimated"), "</i>"), paste0("<i>", ratio_text, "=</i>1"), paste0("<i>", es_text, "=</i>"), d
+      "%1$sThe figure above shows two sampling distributions: the sampling distribution of the %2$s variance ratio when %3$s (left), and when %4$s%5$s (right).",
+      note_text, paste0("<i>", gettext("estimated"), "</i>"), paste0("<i>", es_text, "=</i>1"), paste0("<i>", es_text, "=</i>"), d
     ),
     gettextf(
       "Both assume %1$s.",
