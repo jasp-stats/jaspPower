@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Translate z-test and t-test power curves as complete explanations and describe increasing sample sizes in the sample-size curve.
 - Correct one-sided z-test and t-test explanation formulas to use directional effects instead of absolute effect sizes; numerical calculations are unchanged.
 - Translate z-test, one-sample t-test and paired t-test sampling-distribution explanations as complete sentences.
 - Translate the shared power introduction and the one-sample z-test, one-sample t-test and paired t-test design summaries as complete sentences.

@@ -216,7 +216,7 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
@@ -231,39 +231,30 @@
   )
   d <- round(d, 3)
 
-  n_text <- gettextf("a sample size of %1$s", n)
-
-  if (alt == "two.sided") {
-    tail_text <- "two-sided"
-    alt_text <- paste0("<i>", effectSymbol, "\u003E</i>")
-    crit_text <- "criteria"
-  } else {
-    tail_text <- "one-sided"
-    alt_text <- paste0("<i>", effectSymbol, "\u003E</i>")
-    crit_text <- "criterion"
-  }
-
-  if (calc == "power") {
-    pwr_string <- gettextf("have power of at least %1$s", round(power, 3))
-  } else {
-    pwr_string <- gettextf("only be sufficiently sensitive (power >%1$s)", round(power, 3))
-  }
+  alt_text <- paste0("<i>", effectSymbol, "\u003E</i>")
 
   d50 <- try(pwr::pwr.norm.test(n = n, sig.level = alpha, power = .5, alternative = alt)$d)
   if (jaspBase::isTryError(d50)) {
     return()
   }
 
-  str <- paste(
-    "<p>",
+  if (calc == "power") {
+    curveText <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained a sample size of %1$s our test and design would have power of at least %2$s for detecting effect sizes of %3$s.",
+      n, round(power, 3), paste0(alt_text, d)
+    )
+  } else {
+    curveText <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained a sample size of %1$s our test and design would only be sufficiently sensitive (power > %2$s) to effect sizes of %3$s.",
+      n, round(power, 3), paste0(alt_text, d)
+    )
+  }
+
+  str <- paste0(
+    "<p>", curveText, "</p><p>",
     gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained %1$s our test and design would %2$s to effect sizes of %3$s%4$s.",
-      n_text, pwr_string, alt_text, d
-    ),
-    "</p>", "<p>",
-    gettextf(
-      "We would be more than likely to miss (power less than 50%%) effect sizes less than %1$s%2$s.",
-      paste0("<i>", effectSymbol, "=</i>"), round(d50, 3)
+      "We would be more than likely to miss (power less than 50%%) effect sizes of %1$s.",
+      paste0("<i>", effectSymbol, "\u003C</i>", round(d50, 3))
     ),
     "</p>"
   )
@@ -280,7 +271,7 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   d <- ifelse(calc == "effectSize", r$es, lst$es)
   d <- round(d, 3)
@@ -288,23 +279,11 @@
   alt <- lst$alt
   effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
 
-  n_text <- gettextf("a sample size of at least %1$s", n)
-
-  if (alt == "two.sided") {
-    tail_text <- "two-sided"
-    null_text <- paste0("<i>", effectSymbol, "\u2264</i>0,")
-    alt_text <- paste0("<i>", effectSymbol, "\u003E</i>0,")
-    crit_text <- "criteria"
-  } else {
-    tail_text <- "one-sided"
-    null_text <- paste0("<i>", effectSymbol, "=</i>0,")
-    alt_text <- "<i>\u03B4\u003E</i>0,"
-    crit_text <- "criterion"
-  }
+  alt_text <- paste0("<i>", effectSymbol, "\u003E</i>0")
 
   str <- gettextf(
-    "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need %4$s.",
-    round(power, 3), alt_text, d, n_text
+    "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need a sample size of at least %4$s.",
+    round(power, 3), alt_text, d, n
   )
 
   html[["text"]] <- str

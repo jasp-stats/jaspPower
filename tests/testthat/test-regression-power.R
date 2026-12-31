@@ -322,3 +322,43 @@ test_that("one-sided z and t-test explanations preserve the effect direction", {
     }
   }
 })
+
+test_that("z and t-test power curves translate complete explanations and identify sample-size axes", {
+  functions <- list(
+    jaspPower:::.populatePowerCurveESTextZtestOneS, jaspPower:::.populatePowerCurveNTextZtestOneS,
+    jaspPower:::.populatePowerCurveESTextTtestOneS, jaspPower:::.populatePowerCurveNTextTtestOneS,
+    jaspPower:::.populatePowerCurveESTextTtestPS, jaspPower:::.populatePowerCurveNTextTtestPS
+  )
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    keys <- fragments <- character()
+    lookup$gettext <- function(message) {
+      keys <<- c(keys, message)
+      message
+    }
+    lookup$gettextf <- function(fmt, ...) {
+      values <- list(...)
+      fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+      sprintf(lookup$gettext(fmt), ...)
+    }
+    environment(explain) <- lookup
+    effectSizeCurve <- i %% 2 == 1
+    for (calculation in c("sampleSize", "effectSize", "power")) {
+      for (alternative in c("two.sided", "greater")) {
+        keys <- fragments <- character()
+        host <- new.env()
+        element <- if (effectSizeCurve) "curveESText" else "curveNText"
+        host[[element]] <- new.env()
+        explain(host, list(calculation = calculation), list(n = 21, es = .54321, power = .82),
+                list(n = 20, es = .5, pow = .8, alpha = .05, alt = alternative))
+        expect_length(keys, if (effectSizeCurve) 2L else 1L)
+        expect_match(keys[[1]], "The power curve above shows", fixed = TRUE)
+        expect_false(any(grepl("sample size|pairs|have power|sufficiently sensitive", fragments)))
+        expect_match(host[[element]][["text"]], if (i >= 5) "pairs" else "a sample size", fixed = TRUE)
+        if (!effectSizeCurve)
+          expect_match(keys[[1]], "larger sample sizes", fixed = TRUE)
+      }
+    }
+  }
+})
