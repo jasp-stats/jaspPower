@@ -1,0 +1,128 @@
+# These tests stop at the HTML boundary and do not construct jaspResults objects
+# or run the numerical power-table calculations.
+.powerVarianceSummary <- function(calculation, equalGroups, alternative, effectDirection) {
+  explain <- jaspPower:::.populatePowerESTabTest2Var
+  lookup <- new.env(parent = environment(explain))
+  keys <- character()
+  fragments <- character()
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    keys <<- c(keys, fmt)
+    fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+    sprintf(fmt, ...)
+  }
+  environment(explain) <- lookup
+  host <- new.env()
+  html <- new.env()
+  captured <- new.env()
+  makeActiveBinding("text", function(value) {
+    captured$text <- value
+    stop(structure(list(message = "Captured HTML", call = NULL),
+                   class = c("capturedPowerHtml", "error", "condition")))
+  }, html)
+  host[["tabText"]] <- html
+  host[["powerEStab"]] <- list()
+  options <- list(calculation = calculation, effectDirection = effectDirection)
+  result <- list(n1 = 21, n2 = if (equalGroups) 21 else 31,
+                 es = c(2.12345, .45678), power = .82345, alpha = .04)
+  inputs <- list(n_ratio = if (equalGroups) 1 else 1.5,
+                 n1 = 20, n2 = if (equalGroups) 20 else 30,
+                 es = if (effectDirection == "less") .45678 else 2.12345,
+                 pow = .8, alpha = .05, alt = alternative)
+  tryCatch(explain(host, options, result, inputs), capturedPowerHtml = function(e) NULL)
+  return(list(text = captured$text, keys = keys, fragments = fragments))
+}
+
+test_that("two-variance summaries translate sidedness and group sizes in complete sentences", {
+  for (calculation in c("sampleSize", "effectSize", "power")) {
+    for (equalGroups in c(TRUE, FALSE)) {
+      for (alternative in c("two.sided", "less", "greater")) {
+        direction <- if (alternative == "less") "less" else "greater"
+        output <- .powerVarianceSummary(calculation, equalGroups, alternative, direction)
+        expect_length(output$keys, 2L)
+        expect_match(output$keys[[1]], if (alternative == "two.sided") "two-sided" else "one-sided",
+                     fixed = TRUE)
+        expect_false(any(grepl("one-sided|two-sided|a sample size|group sample sizes", output$fragments)))
+        expect_match(output$text, if (equalGroups) "in each group" else "respectively", fixed = TRUE)
+      }
+    }
+  }
+})
+
+test_that("two-variance sensitivity explanations show a complete alternative hypothesis", {
+  for (alternative in c("two.sided", "less", "greater")) {
+    direction <- if (alternative == "less") "less" else "greater"
+    output <- .powerVarianceSummary("power", TRUE, alternative, direction)
+    hypothesis <- switch(alternative,
+                         two.sided = "<i>\u03C1</i>\u22601",
+                         less = "<i>\u03C1<1</i>",
+                         greater = "<i>\u03C1>1</i>")
+    expect_match(output$text, paste0("conclude that ", hypothesis, " when"), fixed = TRUE)
+  }
+})
+
+test_that("two-variance distribution explanations use complete translation keys", {
+  explain <- jaspPower:::.populateDistTextTest2Var
+  lookup <- new.env(parent = environment(explain))
+  keys <- character()
+  fragments <- character()
+  lookup$gettext <- function(message) {
+    keys <<- c(keys, message)
+    message
+  }
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+    sprintf(lookup$gettext(fmt), ...)
+  }
+  environment(explain) <- lookup
+  for (equalGroups in c(TRUE, FALSE)) {
+    for (alternative in c("two.sided", "less", "greater")) {
+      keys <- fragments <- character()
+      host <- new.env()
+      host[["distText"]] <- new.env()
+      inputs <- list(n_ratio = if (equalGroups) 1 else 1.5,
+                     n1 = 20, n2 = if (equalGroups) 20 else 30,
+                     es = if (alternative == "less") .5 else 2,
+                     pow = .8, alpha = .05, alt = alternative)
+      explain(host, list(calculation = "power", effectDirection = "greater"),
+              list(power = .8), inputs)
+      expect_false("estimated" %in% keys)
+      expect_false(any(grepl("criterion|criteria|one-sided|two-sided|a sample size|group sample sizes|When the variance ratio", fragments)))
+      expect_true(any(grepl(if (alternative == "two.sided") "two-sided test" else "one-sided test", keys, fixed = TRUE)))
+      expect_true(any(grepl(if (equalGroups) "Both assume a sample size" else "Both assume group sample sizes", keys, fixed = TRUE)))
+    }
+  }
+})
+
+test_that("two-variance sample-size curves translate group sizes in complete explanations", {
+  explain <- jaspPower:::.populatePowerCurveNTextTest2Var
+  lookup <- new.env(parent = environment(explain))
+  keys <- fragments <- character()
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    keys <<- c(keys, fmt)
+    fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+    sprintf(fmt, ...)
+  }
+  environment(explain) <- lookup
+  for (equalGroups in c(TRUE, FALSE)) {
+    for (alternative in c("two.sided", "less", "greater")) {
+      keys <- fragments <- character()
+      host <- new.env()
+      host[["curveNText"]] <- new.env()
+      inputs <- list(n_ratio = if (equalGroups) 1 else 1.5,
+                     n1 = 20, n2 = if (equalGroups) 20 else 30,
+                     es = if (alternative == "less") .5 else 2,
+                     pow = .8, alpha = .05, alt = alternative)
+      explain(host, list(calculation = "power", effectDirection = "greater"),
+              list(power = .8), inputs)
+      expect_length(keys, 1L)
+      expect_match(keys[[1]], "The power curve above shows", fixed = TRUE)
+      expect_false(any(grepl("sample sizes", fragments, fixed = TRUE)))
+      expect_match(host[["curveNText"]][["text"]],
+                   if (equalGroups) "at least 20 in each group" else "at least 20 and 30, respectively",
+                   fixed = TRUE)
+    }
+  }
+})
