@@ -1,6 +1,9 @@
 # jaspPower (development version)
 
 ## Fixed
+- Translate independent-samples t-test explanations as complete sentences and preserve effect direction, actual group sizes and consistent power bounds.
+- Mark numerical 50% effect-size estimates as approximate in independent-samples t-test help.
+- Use locale-aware, conservative high-power bounds in one-sample variance and independent-samples t-test help.
 - Report achieved one-sample variance design power using the selected variance ratio, show that same ratio in the text, and round the claimed minimum percentage down.
 - Preserve the direction and visible difference from one for near-null variance ratios in one-sample variance explanations.
 - Translate one-sample variance explanations as complete sentences, show the full two-sided hypothesis, and describe more extreme ratios in either direction.

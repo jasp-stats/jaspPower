@@ -520,3 +520,112 @@ test_that("full-precision variance-ratio labels preserve the selected numeric va
     }
   }
 })
+
+test_that("independent t-test explanations translate whole sentences for both group layouts", {
+  functions <- list(jaspPower:::.populatePowerESTabTtestIS, jaspPower:::.populateDistTextTtestIS,
+                    jaspPower:::.populatePowerCurveESTextTtestIS, jaspPower:::.populatePowerCurveNTextTtestIS)
+  elements <- c("tabText", "distText", "curveESText", "curveNText")
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    keys <- fragments <- character()
+    lookup$gettext <- function(message) {
+      keys <<- c(keys, message)
+      message
+    }
+    lookup$gettextf <- function(fmt, ...) {
+      values <- list(...)
+      fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+      sprintf(lookup$gettext(fmt), ...)
+    }
+    environment(explain) <- lookup
+    for (groupRatio in c(1, 1.5)) for (alternative in c("two.sided", "greater")) {
+      for (calculation in c("sampleSize", "effectSize", "power")) {
+        keys <- fragments <- character()
+        inputs <- list(n1 = 20, n2 = ceiling(20 * groupRatio), n_ratio = groupRatio,
+                       es = .45678, pow = .8, alpha = .05, alt = alternative)
+        options <- list(calculation = calculation)
+        result <- jaspPower:::.computeTtestIS(NULL, options, inputs)
+        n1 <- if (calculation == "sampleSize") result$n1 else inputs$n1
+        n2 <- if (calculation == "sampleSize") result$n2 else inputs$n2
+        host <- new.env()
+        html <- new.env()
+        captured <- new.env()
+        makeActiveBinding("text", function(value) {
+          captured$text <- value
+          stop(structure(list(message = "Captured HTML", call = NULL),
+                         class = c("capturedIndependentText", "error", "condition")))
+        }, html)
+        host[[elements[[i]]]] <- html
+        host[["powerEStab"]] <- list()
+        tryCatch(explain(host, options, result, inputs), capturedIndependentText = function(e) NULL)
+        expect_length(keys, c(2L, 7L, 2L, 1L)[[i]])
+        if (i == 3) expect_true(any(grepl("approximate effect size", keys, fixed = TRUE)))
+        expect_false(any(grepl("sample size|one-sided|two-sided|criterion|criteria|have power|sufficiently sensitive", fragments)))
+        expect_identical(grepl("|\u03B4|", captured$text, fixed = TRUE), alternative == "two.sided")
+        expect_match(captured$text, if (n1 == n2) "in each group" else paste0(n1, " and ", n2), fixed = TRUE)
+      }
+    }
+  }
+})
+
+test_that("independent t-test distribution text reports power for the displayed selected effect", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  explain <- jaspPower:::.populateDistTextTtestIS
+  lookup <- new.env(parent = environment(explain))
+  reported <- minimumPercent <- displayedEffect <- NULL
+  lookup$gettext <- function(message) message
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    if (startsWith(fmt, "On the other hand")) {
+      minimumPercent <<- tail(values, 1)[[1]]
+      displayedEffect <<- if (length(values) == 4) values[[2]] else as.numeric(sub("^.*</i>", "", values[[1]]))
+    }
+    if (startsWith(fmt, "The design's power")) reported <<- tail(values, 1)[[1]]
+    sprintf(fmt, ...)
+  }
+  environment(explain) <- lookup
+  for (groupRatio in c(1, 1.5)) for (alternative in c("two.sided", "greater")) {
+    for (effect in c(.001, .45678)) {
+      reported <- minimumPercent <- displayedEffect <- NULL
+      inputs <- list(n1 = 20, n2 = ceiling(20 * groupRatio), n_ratio = groupRatio,
+                     es = effect, pow = .8, alpha = .05, alt = alternative)
+      options <- list(calculation = "sampleSize")
+      result <- jaspPower:::.computeTtestIS(NULL, options, inputs)
+      df <- result$n1 + result$n2 - 2
+      ncp <- effect * sqrt(result$n1 * result$n2 / (result$n1 + result$n2))
+      critical <- stats::qt(1 - .05 / if (alternative == "two.sided") 2 else 1, df)
+      expected <- stats::pt(critical, df, ncp, lower.tail = FALSE) +
+                  if (alternative == "two.sided") stats::pt(-critical, df, ncp) else 0
+      host <- new.env()
+      host[["distText"]] <- new.env()
+      problem <- tryCatch({explain(host, options, result, inputs); NULL}, error = function(e) conditionMessage(e))
+      expect_null(problem)
+      if (!is.null(problem)) next
+      expect_equal(reported, round(expected, 3))
+      expect_lte(minimumPercent / 100, expected + 1e-12)
+      expect_identical(displayedEffect, effect)
+    }
+  }
+})
+
+test_that("high-power explanation thresholds respect comma decimal marks", {
+  previous <- options(OutDec = ",")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populateDistTextTest1Var, jaspPower:::.populateDistTextTtestIS)
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+    environment(explain) <- lookup
+    host <- new.env()
+    host[["distText"]] <- new.env()
+    inputs <- if (i == 1) list(n = 100, es = 4, pow = .8, alpha = .05, alt = "greater") else
+                         list(n1 = 100, n2 = 150, n_ratio = 1.5, es = 3, pow = .8, alpha = .05, alt = "greater")
+    explain(host, list(calculation = "power", alternative = "greater", effectDirection = "greater"), list(power = 1), inputs)
+    expect_match(host[["distText"]][["text"]], ">0,999", fixed = TRUE)
+    expect_false(grepl(">0.999", host[["distText"]][["text"]], fixed = TRUE))
+  }
+})

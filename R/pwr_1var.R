@@ -389,8 +389,8 @@
     "</p><p>", criterionText, " ", rejectionText, " ",
     gettextf("If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.", null_text, 100 * alpha),
     "</p><p>",
-    gettextf("On the other hand, if %1$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time.", paste0(alt_text, .powerVarianceRatioText(directionRatio)), paste0("<i>", hypo_text, "</i>1"), 100 * floor(power * 1000) / 1000),
-    " ", gettextf("The design's power for detecting effects of %1$s is thus %2$s.", paste0(alt_text, .powerVarianceRatioText(directionRatio)), round(power, 3)),
+    gettextf("On the other hand, if %1$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time.", paste0(alt_text, .powerVarianceRatioText(directionRatio)), paste0("<i>", hypo_text, "</i>1"), 100 * min(.999, floor(power * 1000) / 1000)),
+    " ", gettextf("The design's power for detecting effects of %1$s is thus %2$s.", paste0(alt_text, .powerVarianceRatioText(directionRatio)), if (round(power, 3) == 1) paste0(">", .powerExactNumberText(.999)) else round(power, 3)),
     "</p>"
   )
 
