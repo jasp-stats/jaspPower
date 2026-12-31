@@ -1,9 +1,8 @@
 # jaspPower (development version)
 
 ## Fixed
-- Translate two-variance distribution explanations without interpolated language fragments.
 - Show the complete alternative hypothesis (variance ratio not equal to one) in the two-sided sensitivity explanation.
-- Translate two-variance design summaries as complete sentences for each group-size and test-sidedness combination.
+- Translate two-variance design, sampling-distribution and power-curve explanations as complete sentences.
 - Localize power-analysis selector and result captions.
 - Repair the variance-ratio plot note and its placeholder arguments.
 

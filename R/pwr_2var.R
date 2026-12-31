@@ -618,14 +618,14 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n_ratio <- lst$n_ratio
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-  if (calc == "effectSize") d <- ifelse(lst$alt == "two.sided" && options$effectDirection == "less", r$es[2], r$es[1]) else d <- lst$es
+  if (calc == "effectSize") d <- ifelse(lst$alt == "two.sided" && options[["effectDirection"]] == "less", r$es[2], r$es[1]) else d <- lst$es
   if (alt == "two.sided" && d < 1) {
     d <- ifelse(calc == "effectSize",
       d,
@@ -650,21 +650,10 @@
   }
 
 
-  n_text <- ifelse(n1 == n2,
-    gettextf("sample sizes of %1$s in each group", n1),
-    gettextf("group sample sizes of %1$s and %2$s, respectively", n1, n2)
-  )
-
   if (d > 1) {
     alt_text <- "<i>\u03C1\u003E</i>"
   } else {
     alt_text <- "<i>\u03C1\u003C</i>"
-  }
-
-  if (calc == "power") {
-    pwr_string <- gettextf("have power of at least %1$s", round(power, 3))
-  } else {
-    pwr_string <- gettextf("only be sufficiently sensitive (power > %1$s)", round(power, 3))
   }
 
   if (alt == "two.sided" && d < 1) {
@@ -685,13 +674,34 @@
     }
   }
 
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained %1$s our test and design would %2$s to variance ratios of %3$s%4$s.",
-      n_text, pwr_string, alt_text, d
-    ),
-    "</p>", "<p>",
+  if (n1 == n2) {
+    if (calc == "power") {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained sample sizes of %1$s in each group our test and design would have power of at least %2$s for detecting variance ratios of %3$s.",
+        n1, round(power, 3), paste0(alt_text, d)
+      )
+    } else {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained sample sizes of %1$s in each group our test and design would only be sufficiently sensitive (power > %2$s) to variance ratios of %3$s.",
+        n1, round(power, 3), paste0(alt_text, d)
+      )
+    }
+  } else {
+    if (calc == "power") {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained group sample sizes of %1$s and %2$s, respectively, our test and design would have power of at least %3$s for detecting variance ratios of %4$s.",
+        n1, n2, round(power, 3), paste0(alt_text, d)
+      )
+    } else {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained group sample sizes of %1$s and %2$s, respectively, our test and design would only be sufficiently sensitive (power > %3$s) to variance ratios of %4$s.",
+        n1, n2, round(power, 3), paste0(alt_text, d)
+      )
+    }
+  }
+
+  str <- paste0(
+    "<p>", curveText, "</p><p>",
     gettextf(
       "We would be more than likely to miss (power less than 50%%) variance ratios of %1$s.",
       interval

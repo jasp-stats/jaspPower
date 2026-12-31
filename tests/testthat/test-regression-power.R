@@ -126,3 +126,38 @@ test_that("two-variance sample-size curves translate group sizes in complete exp
     }
   }
 })
+
+test_that("two-variance effect-size curves translate sensitivity and group sizes in complete explanations", {
+  explain <- jaspPower:::.populatePowerCurveESTextTest2Var
+  lookup <- new.env(parent = environment(explain))
+  keys <- fragments <- character()
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    keys <<- c(keys, fmt)
+    fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+    sprintf(fmt, ...)
+  }
+  environment(explain) <- lookup
+  for (calculation in c("sampleSize", "effectSize", "power")) {
+    for (equalGroups in c(TRUE, FALSE)) {
+      for (alternative in c("two.sided", "less", "greater")) {
+        direction <- if (alternative == "less") "less" else "greater"
+        keys <- fragments <- character()
+        host <- new.env()
+        host[["curveESText"]] <- new.env()
+        inputs <- list(n_ratio = if (equalGroups) 1 else 1.5,
+                       n1 = 20, n2 = if (equalGroups) 20 else 30,
+                       es = if (direction == "less") .5 else 2,
+                       pow = .8, alpha = .05, alt = alternative)
+        result <- list(n1 = 24, n2 = if (equalGroups) 24 else 36,
+                       es = c(2, .5), power = .82)
+        explain(host, list(calculation = calculation, effectDirection = direction), result, inputs)
+        expect_length(keys, 2L)
+        expect_match(keys[[1]], "The power curve above shows", fixed = TRUE)
+        expect_match(keys[[1]], if (calculation == "power") "have power of at least" else "only be sufficiently sensitive",
+                     fixed = TRUE)
+        expect_false(any(grepl("sample sizes|have power|sufficiently sensitive", fragments)))
+      }
+    }
+  }
+})
