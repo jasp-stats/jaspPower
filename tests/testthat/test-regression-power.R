@@ -462,3 +462,61 @@ test_that("variance-ratio presentation supports comma decimal marks", {
   expect_identical(jaspPower:::.powerVarianceRatioText(.9999, 3), "0,9999")
   expect_identical(jaspPower:::.powerVarianceRatioText(1.0001, 3), "1,0001")
 })
+
+test_that("variance design explanations report power at the selected unrounded ratio", {
+  explain <- jaspPower:::.populateDistTextTest1Var
+  lookup <- new.env(parent = environment(explain))
+  reported <- minimumPercent <- NULL
+  lookup$gettext <- function(message) message
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    if (startsWith(fmt, "On the other hand"))
+      minimumPercent <<- tail(values, 1)[[1]]
+    if (startsWith(fmt, "The design's power for detecting effects"))
+      reported <<- tail(values, 1)[[1]]
+    sprintf(fmt, ...)
+  }
+  environment(explain) <- lookup
+  for (ratio in c(.45678, .999, 1.001, 2.12345)) {
+    for (alternative in c("two.sided", if (ratio < 1) "less" else "greater")) {
+      reported <- minimumPercent <- NULL
+      inputs <- list(n = 20, es = ratio, pow = .8, alpha = .05, alt = alternative)
+      options <- list(calculation = "sampleSize", alternative = if (alternative == "two.sided") "twoSided" else alternative,
+                      effectDirection = if (ratio < 1) "less" else "greater")
+      result <- jaspPower:::.computeTest1Var(NULL, options, inputs)
+      df <- result$n - 1
+      expected <- switch(alternative,
+        less = stats::pchisq(stats::qchisq(.05, df) / ratio, df),
+        greater = stats::pchisq(stats::qchisq(.95, df) / ratio, df, lower.tail = FALSE),
+        two.sided = stats::pchisq(stats::qchisq(.025, df) / ratio, df) +
+                    stats::pchisq(stats::qchisq(.975, df) / ratio, df, lower.tail = FALSE))
+      host <- new.env()
+      host[["distText"]] <- new.env()
+      problem <- tryCatch({explain(host, options, result, inputs); NULL}, error = function(e) conditionMessage(e))
+      expect_null(problem)
+      if (!is.null(problem)) next
+      expect_equal(reported, round(expected, 3))
+      expect_equal(minimumPercent, 100 * floor(expected * 1000) / 1000)
+      expect_lte(minimumPercent / 100, expected)
+      sign <- if (ratio < 1) "\u2264" else "\u2265"
+      expect_match(host[["distText"]][["text"]],
+                   paste0("On the other hand, if <i>\u03C1", sign, "</i>", as.character(ratio)), fixed = TRUE)
+    }
+  }
+})
+
+test_that("full-precision variance-ratio labels preserve the selected numeric value", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  ratios <- c(5.0958327731407556, .0020623691824495868, .45678, 1.001,
+              1 - .Machine$double.eps, 1 + .Machine$double.eps,
+              .Machine$double.xmin, .Machine$double.xmax)
+  for (decimalMark in c(".", ",")) {
+    options(OutDec = decimalMark)
+    for (ratio in ratios) {
+      label <- jaspPower:::.powerVarianceRatioText(ratio)
+      parsed <- as.numeric(sub(decimalMark, ".", label, fixed = TRUE))
+      expect_identical(parsed, ratio)
+    }
+  }
+})

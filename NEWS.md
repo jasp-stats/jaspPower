@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Report achieved one-sample variance design power using the selected variance ratio, show that same ratio in the text, and round the claimed minimum percentage down.
 - Preserve the direction and visible difference from one for near-null variance ratios in one-sample variance explanations.
 - Translate one-sample variance explanations as complete sentences, show the full two-sided hypothesis, and describe more extreme ratios in either direction.
 - Translate z-test and t-test power curves as complete explanations and describe increasing sample sizes in the sample-size curve.

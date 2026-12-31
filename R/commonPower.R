@@ -201,7 +201,15 @@
 
 # ==== Small Helper Functions ====
 
-.powerVarianceRatioText <- function(ratio, digits) {
+.powerVarianceRatioText <- function(ratio, digits = NULL) {
+  if (is.null(digits)) {
+    for (precision in 15:22) {
+      canonical <- format(ratio, digits = precision, trim = TRUE, decimal.mark = ".")
+      if (as.numeric(canonical) == ratio)
+        return(sub(".", getOption("OutDec"), canonical, fixed = TRUE))
+    }
+    stop(gettext("The variance ratio could not be formatted accurately."))
+  }
   rounded <- round(ratio, digits)
   if (ratio != 1 && rounded == 1) {
     precision <- if (signif(ratio, 15) == 1) 17 else 15
