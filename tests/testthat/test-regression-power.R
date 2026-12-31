@@ -121,7 +121,7 @@ test_that("two-variance sample-size curves translate group sizes in complete exp
       expect_match(keys[[1]], "The power curve above shows", fixed = TRUE)
       expect_false(any(grepl("sample sizes", fragments, fixed = TRUE)))
       expect_match(host[["curveNText"]][["text"]],
-                   if (equalGroups) "at least 20 in each group" else "at least 20 and 30, respectively",
+                   if (equalGroups) "20 in each group" else "20 and 30, respectively",
                    fixed = TRUE)
     }
   }
@@ -154,7 +154,7 @@ test_that("two-variance effect-size curves translate sensitivity and group sizes
         explain(host, list(calculation = calculation, effectDirection = direction), result, inputs)
         expect_length(keys, 2L)
         expect_match(keys[[1]], "The power curve above shows", fixed = TRUE)
-        expect_match(keys[[1]], if (calculation == "power") "have power of at least" else "only be sufficiently sensitive",
+        expect_match(keys[[1]], "approximately",
                      fixed = TRUE)
         expect_false(any(grepl("sample sizes|have power|sufficiently sensitive", fragments)))
       }
@@ -721,7 +721,7 @@ test_that("two-variance curve text preserves near-null directions and selected r
       } else {
         label <- tail(shown, 1)[[1]]
         expect_identical(as.numeric(sub("^.*</i>", "", label)), ratio)
-        expect_match(label, if (ratio > 1) "\u03C1>" else "\u03C1<", fixed = TRUE)
+        expect_match(label, "\u03C1=", fixed = TRUE)
       }
     }
   }
@@ -762,6 +762,69 @@ test_that("two-variance distribution claims match the raw ratio and integer grou
       expect_lte(minimumPercent / 100, expected + 1e-14)
       expect_equal(reported, round(expected, 3))
       expect_identical(grepl("inverse", host[["distText"]][["text"]], fixed = TRUE), ratio < 1)
+    }
+  }
+})
+
+
+test_that("two-variance summaries and curves report approximate power at the displayed point", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populatePowerESTabTest2Var,
+                    jaspPower:::.populatePowerCurveNTextTest2Var,
+                    jaspPower:::.populatePowerCurveESTextTest2Var)
+  elements <- c("tabText", "curveNText", "curveESText")
+  for (calculation in c("sampleSize", "effectSize", "power")) for (groupRatio in c(1, 1.3, 1.5)) {
+    for (ratio in c(.45678, 2.12345)) for (alternative in c("two.sided", if (ratio < 1) "less" else "greater")) {
+      inputs <- list(n = 40, n1 = 40, n2 = ceiling(40 * groupRatio), n_ratio = groupRatio,
+                     es = ratio, pow = .8, alpha = .05, alt = alternative)
+      opts <- list(calculation = calculation, effectDirection = if (ratio < 1) "less" else "greater")
+      result <- jaspPower:::.computeTest2Var(NULL, opts, inputs)
+      n1 <- if (calculation == "sampleSize") result$n1 else inputs$n1
+      n2 <- if (calculation == "sampleSize") result$n2 else inputs$n2
+      for (i in seq_along(functions)) {
+        explain <- functions[[i]]
+        lookup <- new.env(parent = environment(explain))
+        key <- values <- NULL
+        lookup$gettextf <- function(fmt, ...) {
+          if (is.null(key)) { key <<- fmt; values <<- list(...) }
+          sprintf(fmt, ...)
+        }
+        environment(explain) <- lookup
+        host <- new.env()
+        html <- new.env()
+        makeActiveBinding("text", function(value) {
+          stop(structure(list(message = "Captured", call = NULL),
+                         class = c("capturedVariancePoint", "error", "condition")))
+        }, html)
+        host[[elements[[i]]]] <- html
+        host[["powerEStab"]] <- list()
+        tryCatch(explain(host, opts, result, inputs), capturedVariancePoint = function(e) NULL)
+        expect_match(key, "approximately", fixed = TRUE)
+        expect_false(grepl("at least|power >|only be sufficiently|or more extreme|would need|probability greater", key))
+        if (!grepl("approximately", key, fixed = TRUE)) next
+        if (i == 1) {
+          index <- if (n1 == n2) 2L else 3L
+          point <- as.numeric(sub("^.*</i>", "", values[[index]]))
+          reported <- values[[index + 1L]]
+          expect_match(values[[index]], "\u03C1=", fixed = TRUE)
+        } else if (i == 2) {
+          point <- as.numeric(values[[3]])
+          reported <- values[[1]]
+        } else {
+          point <- as.numeric(sub("^.*</i>", "", tail(values, 1)[[1]]))
+          reported <- values[[length(values) - 1L]]
+          expect_match(tail(values, 1)[[1]], "\u03C1=", fixed = TRUE)
+        }
+        df1 <- n1 - 1
+        df2 <- n2 - 1
+        expected <- switch(alternative,
+                           less = stats::pf(stats::qf(.05, df1, df2) / point, df1, df2),
+                           greater = stats::pf(stats::qf(.95, df1, df2) / point, df1, df2, lower.tail = FALSE),
+                           two.sided = stats::pf(stats::qf(.025, df1, df2) / point, df1, df2) +
+                                       stats::pf(stats::qf(.975, df1, df2) / point, df1, df2, lower.tail = FALSE))
+        expect_identical(reported, signif(expected, 3))
+      }
     }
   }
 })

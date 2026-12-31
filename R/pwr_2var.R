@@ -206,89 +206,36 @@
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
   if (calc == "effectSize") d <- ifelse(lst$alt == "two.sided" && options[["effectDirection"]] == "less", r$es[2], r$es[1]) else d <- lst$es
-  power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
 
-  sign <- ifelse(d > 1, "\u2265", "\u2264")
+  power <- .pwr2Var2NTest(n = n1, n.ratio = n2 / n1, rho = d, sig.level = alpha, alternative = alt)$power
+  ratioText <- paste0("<i>\u03C1=</i>", .powerExactNumberText(d))
+  approximatePower <- signif(power, 3)
 
-  if (calc == "sampleSize") {
-    if (n1 == n2) {
-      if (alt == "two.sided") {
-        str <- gettextf(
-          "We would need a sample size of %1$s in each group to reliably (with probability greater than %2$s) detect a variance ratio of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-          n1, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      } else {
-        str <- gettextf(
-          "We would need a sample size of %1$s in each group to reliably (with probability greater than %2$s) detect a variance ratio of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-          n1, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      }
+  if (n1 == n2) {
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "A design with a sample size of %1$s in each group can detect a variance ratio of %2$s with a probability of approximately %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n1, ratioText, approximatePower, paste0("<i>\u03B1=</i>", alpha)
+      )
     } else {
-      if (alt == "two.sided") {
-        str <- gettextf(
-          "We would need group sample sizes of %1$s and %2$s respectively to reliably (with probability greater than %3$s) detect a variance ratio of %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
-          n1, n2, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      } else {
-        str <- gettextf(
-          "We would need group sample sizes of %1$s and %2$s respectively to reliably (with probability greater than %3$s) detect a variance ratio of %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
-          n1, n2, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      }
+      str <- gettextf(
+        "A design with a sample size of %1$s in each group can detect a variance ratio of %2$s with a probability of approximately %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n1, ratioText, approximatePower, paste0("<i>\u03B1=</i>", alpha)
+      )
     }
-  } else if (calc == "effectSize") {
-    if (n1 == n2) {
-      if (alt == "two.sided") {
-        str <- gettextf(
-          "A design with a sample size of %1$s in each group will reliably (with probability greater than %2$s) detect variance ratios of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-          n1, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      } else {
-        str <- gettextf(
-          "A design with a sample size of %1$s in each group will reliably (with probability greater than %2$s) detect variance ratios of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-          n1, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      }
+  } else {
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "A design with group sample sizes of %1$s and %2$s, respectively, can detect a variance ratio of %3$s with a probability of approximately %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+        n1, n2, ratioText, approximatePower, paste0("<i>\u03B1=</i>", alpha)
+      )
     } else {
-      if (alt == "two.sided") {
-        str <- gettextf(
-          "A design with group sample sizes of %1$s and %2$s respectively will reliably (with probability greater than %3$s) detect variance ratios of %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
-          n1, n2, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      } else {
-        str <- gettextf(
-          "A design with group sample sizes of %1$s and %2$s respectively will reliably (with probability greater than %3$s) detect variance ratios of %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
-          n1, n2, power, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), paste0("<i>\u03B1=</i>", alpha)
-        )
-      }
-    }
-  } else if (calc == "power") {
-    if (n1 == n2) {
-      if (alt == "two.sided") {
-        str <- gettextf(
-          "A design with a sample size of %1$s in each group can detect variance ratios of %2$s with a probability of at least %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-          n1, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
-        )
-      } else {
-        str <- gettextf(
-          "A design with a sample size of %1$s in each group can detect variance ratios of %2$s with a probability of at least %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
-          n1, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
-        )
-      }
-    } else {
-      if (alt == "two.sided") {
-        str <- gettextf(
-          "A design with group sample sizes of %1$s and %2$s respectively can detect variance ratios of %3$s with a probability of at least %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
-          n1, n2, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
-        )
-      } else {
-        str <- gettextf(
-          "A design with group sample sizes of %1$s and %2$s respectively can detect variance ratios of %3$s with a probability of at least %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
-          n1, n2, paste0("<i>\u03C1", sign, "</i>", .powerExactNumberText(d)), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
-        )
-      }
+      str <- gettextf(
+        "A design with group sample sizes of %1$s and %2$s, respectively, can detect a variance ratio of %3$s with a probability of approximately %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+        n1, n2, ratioText, approximatePower, paste0("<i>\u03B1=</i>", alpha)
+      )
     }
   }
 
@@ -626,6 +573,7 @@
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
   if (calc == "effectSize") d <- ifelse(lst$alt == "two.sided" && options[["effectDirection"]] == "less", r$es[2], r$es[1]) else d <- lst$es
+  n_ratio <- n2 / n1
   if (alt == "two.sided" && d < 1) {
     d <- ifelse(calc == "effectSize",
       d,
@@ -649,55 +597,30 @@
     d <- as.numeric(d)
   }
 
-
-  if (d > 1) {
-    alt_text <- "<i>\u03C1\u003E</i>"
-  } else {
-    alt_text <- "<i>\u03C1\u003C</i>"
-  }
-
   if (alt == "two.sided" && d < 1) {
     d50 <- try(.pwr2Var2NTest(n = n1, n.ratio = n_ratio, sig.level = alpha, power = .5, alternative = alt)$rho[2])
     if (jaspBase::isTryError(d50)) {
       return()
     }
-    interval <- sprintf("1 > %1$s > %2$s", "\u03C1", round(d50, 3))
   } else {
     d50 <- try(.pwr2Var2NTest(n = n1, n.ratio = n_ratio, sig.level = alpha, power = .5, alternative = alt)$rho[1])
     if (jaspBase::isTryError(d50)) {
       return()
     }
-    if (alt == "less" || alt == "two.sided" && d < 1) {
-      interval <- sprintf("1 > %1$s > %2$s", "\u03C1", round(as.numeric(d50), 3))
-    } else {
-      interval <- sprintf("1 < %1$s < %2$s", "\u03C1", round(as.numeric(d50), 3))
-    }
   }
 
+  approximatePower <- signif(.pwr2Var2NTest(n = n1, n.ratio = n2 / n1, rho = d, sig.level = alpha, alternative = alt)$power, 3)
+  ratioText <- paste0("<i>\u03C1=</i>", .powerExactNumberText(d))
   if (n1 == n2) {
-    if (calc == "power") {
-      curveText <- gettextf(
-        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained sample sizes of %1$s in each group our test and design would have power of at least %2$s for detecting variance ratios of %3$s.",
-        n1, round(power, 3), paste0(alt_text, .powerExactNumberText(d))
-      )
-    } else {
-      curveText <- gettextf(
-        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained sample sizes of %1$s in each group our test and design would only be sufficiently sensitive (power > %2$s) to variance ratios of %3$s.",
-        n1, round(power, 3), paste0(alt_text, .powerExactNumberText(d))
-      )
-    }
+    curveText <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design changes with the variance ratio. With sample sizes of %1$s in each group, the power for a variance ratio of %3$s is approximately %2$s.",
+      n1, approximatePower, ratioText
+    )
   } else {
-    if (calc == "power") {
-      curveText <- gettextf(
-        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained group sample sizes of %1$s and %2$s, respectively, our test and design would have power of at least %3$s for detecting variance ratios of %4$s.",
-        n1, n2, round(power, 3), paste0(alt_text, .powerExactNumberText(d))
-      )
-    } else {
-      curveText <- gettextf(
-        "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained group sample sizes of %1$s and %2$s, respectively, our test and design would only be sufficiently sensitive (power > %3$s) to variance ratios of %4$s.",
-        n1, n2, round(power, 3), paste0(alt_text, .powerExactNumberText(d))
-      )
-    }
+    curveText <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design changes with the variance ratio. With group sample sizes of %1$s and %2$s, respectively, the power for a variance ratio of %4$s is approximately %3$s.",
+      n1, n2, approximatePower, ratioText
+    )
   }
 
   str <- paste0(
@@ -910,11 +833,9 @@
 
   ## Get options from interface
   calc <- options[["calculation"]]
-  n_ratio <- lst$n_ratio
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
   if (calc == "effectSize") d <- ifelse(lst$alt == "two.sided" && options[["effectDirection"]] == "less", r$es[2], r$es[1]) else d <- lst$es
-  power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
 
@@ -928,15 +849,16 @@
     }
   }
 
+  approximatePower <- signif(.pwr2Var2NTest(n = n1, n.ratio = n2 / n1, rho = d, sig.level = alpha, alternative = alt)$power, 3)
   if (n1 == n2) {
     str <- gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the variance ratio is %3$s or more extreme, we would need sample sizes of at least %4$s in each group.",
-      round(power, 3), alt_text, .powerExactNumberText(d), n1
+      "The power curve above shows how the sensitivity of the test and design changes with the sample sizes. For a variance ratio of %3$s, sample sizes of %4$s in each group give power of approximately %1$s for detecting that %2$s.",
+      approximatePower, alt_text, .powerExactNumberText(d), n1
     )
   } else {
     str <- gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the variance ratio is %3$s or more extreme, we would need group sample sizes of at least %4$s and %5$s, respectively.",
-      round(power, 3), alt_text, .powerExactNumberText(d), n1, n2
+      "The power curve above shows how the sensitivity of the test and design changes with the sample sizes. For a variance ratio of %3$s, group sample sizes of %4$s and %5$s, respectively, give power of approximately %1$s for detecting that %2$s.",
+      approximatePower, alt_text, .powerExactNumberText(d), n1, n2
     )
   }
 
