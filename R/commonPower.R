@@ -201,6 +201,16 @@
 
 # ==== Small Helper Functions ====
 
+.powerVarianceRatioText <- function(ratio, digits) {
+  rounded <- round(ratio, digits)
+  if (ratio != 1 && rounded == 1) {
+    precision <- if (signif(ratio, 15) == 1) 17 else 15
+    return(format(ratio, digits = precision, trim = TRUE))
+  }
+  return(as.character(rounded))
+}
+
+
 .checkResults <- function(results) {
   if (jaspBase::isTryError(results)) {
     .quitAnalysis(gettext("Unable to compute the power results. Try to enter less extreme values for the input parameters."))

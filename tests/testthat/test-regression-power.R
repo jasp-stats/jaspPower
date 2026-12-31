@@ -362,3 +362,103 @@ test_that("z and t-test power curves translate complete explanations and identif
     }
   }
 })
+
+test_that("one-variance explanations use complete keys for both effect directions", {
+  functions <- list(jaspPower:::.populatePowerESTabTest1Var, jaspPower:::.populateDistTextTest1Var,
+                    jaspPower:::.populatePowerCurveESTextTest1Var, jaspPower:::.populatePowerCurveNTextTest1Var)
+  elements <- c("tabText", "distText", "curveESText", "curveNText")
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    keys <- fragments <- character()
+    lookup$gettext <- function(message) {
+      keys <<- c(keys, message)
+      message
+    }
+    lookup$gettextf <- function(fmt, ...) {
+      values <- list(...)
+      fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+      sprintf(lookup$gettext(fmt), ...)
+    }
+    environment(explain) <- lookup
+    for (calculation in c("sampleSize", "effectSize", "power")) {
+      for (alternative in c("two.sided", "less", "greater")) {
+        directions <- if (alternative == "two.sided") c("less", "greater") else alternative
+        for (direction in directions) {
+          keys <- fragments <- character()
+          host <- new.env()
+          html <- new.env()
+          captured <- new.env()
+          makeActiveBinding("text", function(value) {
+            captured$text <- value
+            stop(structure(list(message = "Captured HTML", call = NULL),
+                           class = c("capturedVarianceText", "error", "condition")))
+          }, html)
+          host[[elements[[i]]]] <- html
+          ratio <- if (direction == "less") .45678 else 2.12345
+          options <- list(calculation = calculation, alternative = if (alternative == "two.sided") "twoSided" else alternative,
+                          effectDirection = direction)
+          result <- list(n = 21, es = if (alternative == "two.sided") c(2.12345, .45678) else ratio, power = .82)
+          inputs <- list(n = 20, es = ratio, pow = .8, alpha = .05, alt = alternative)
+          tryCatch(explain(host, options, result, inputs), capturedVarianceText = function(e) NULL)
+          expect_length(keys, c(2L, 7L, 2L, 1L)[[i]])
+          expect_false(any(grepl("sample size|one-sided|two-sided|criterion|criteria|have power|sufficiently sensitive", fragments)))
+          expect_true(any(grepl("a sample size", keys, fixed = TRUE)))
+          if (i == 1 && alternative == "two.sided")
+            expect_match(captured$text, "<i>\u03C1</i>\u22601 when", fixed = TRUE)
+          if (i == 3)
+            expect_match(captured$text, "more extreme variance ratios", fixed = TRUE)
+        }
+      }
+    }
+  }
+})
+
+test_that("one-variance text preserves direction and visible near-null ratios", {
+  functions <- list(jaspPower:::.populatePowerESTabTest1Var, jaspPower:::.populateDistTextTest1Var,
+                    jaspPower:::.populatePowerCurveESTextTest1Var, jaspPower:::.populatePowerCurveNTextTest1Var)
+  elements <- c("tabText", "distText", "curveESText", "curveNText")
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+    environment(explain) <- lookup
+    for (ratio in c(.999, 1.001, .9999, 1.0001)) {
+      alternative <- if (ratio < 1) "less" else "greater"
+      host <- new.env()
+      html <- new.env()
+      captured <- new.env()
+      makeActiveBinding("text", function(value) {
+        captured$text <- value
+        stop(structure(list(message = "Captured HTML", call = NULL),
+                       class = c("capturedNearNullText", "error", "condition")))
+      }, html)
+      host[[elements[[i]]]] <- html
+      problem <- tryCatch({
+        tryCatch(explain(host, list(calculation = "power", alternative = alternative, effectDirection = alternative),
+                         list(power = .05), list(n = 20, es = ratio, pow = .8, alpha = .05, alt = alternative)),
+                 capturedNearNullText = function(e) NULL)
+        NULL
+      }, error = function(e) conditionMessage(e))
+      expect_null(problem)
+      if (!is.null(problem)) next
+      expect_match(captured$text, as.character(ratio), fixed = TRUE)
+      direction <- if (i <= 2) {
+        if (ratio < 1) "\u03C1\u2264</i>" else "\u03C1\u2265</i>"
+      } else {
+        if (ratio < 1) "\u03C1<</i>" else "\u03C1></i>"
+      }
+      expect_match(captured$text, direction, fixed = TRUE)
+    }
+  }
+})
+
+test_that("variance-ratio presentation supports comma decimal marks", {
+  previous <- options(OutDec = ",")
+  on.exit(options(previous))
+  expect_identical(jaspPower:::.powerVarianceRatioText(.45678, 3), "0,457")
+  expect_identical(jaspPower:::.powerVarianceRatioText(1.001, 2), "1,001")
+  expect_identical(jaspPower:::.powerVarianceRatioText(.9999, 3), "0,9999")
+  expect_identical(jaspPower:::.powerVarianceRatioText(1.0001, 3), "1,0001")
+})

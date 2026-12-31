@@ -1,6 +1,8 @@
 # jaspPower (development version)
 
 ## Fixed
+- Preserve the direction and visible difference from one for near-null variance ratios in one-sample variance explanations.
+- Translate one-sample variance explanations as complete sentences, show the full two-sided hypothesis, and describe more extreme ratios in either direction.
 - Translate z-test and t-test power curves as complete explanations and describe increasing sample sizes in the sample-size curve.
 - Correct one-sided z-test and t-test explanation formulas to use directional effects instead of absolute effect sizes; numerical calculations are unchanged.
 - Translate z-test, one-sample t-test and paired t-test sampling-distribution explanations as complete sentences.
