@@ -429,11 +429,8 @@
     options$test == "oneSampleTTest" || options$test == "oneSampleZTest") {
     es <- "|\u03B4|"
   }
-  if (options$test == "oneSampleProportion") {
+  if (options$test == "oneSampleProportion" || options$test == "twoSamplesProportion") {
     es <- "h"
-  }
-  if (options$test == "twoSamplesProportion") {
-    es <- "|h|"
   }
   if (options$test == "oneSampleVarianceRatio" || options$test == "twoSamplesVarianceRatio") {
     es <- ifelse(state$d < 1, "1/\u03C1", "\u03C1")

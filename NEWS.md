@@ -1,6 +1,10 @@
 # jaspPower (development version)
 
 ## Fixed
+- Use the selected effect direction for proportion-table boundaries, report unavailable boundaries as a table error, and mark rounded boundaries as approximate.
+- Translate two-sample proportion explanations as complete sentences and preserve signed effects, selected roots and actual integer group sizes.
+- Correct the two-sample proportion demonstration direction, lower-tail criterion and probability-density normalization.
+- Keep proportion explanations available when no finite half-power point exists in the selected direction.
 - Normalize the one-sample proportion demonstration curves as probability densities on the effect-size scale.
 - Translate one-sample proportion explanations as complete sentences, preserve signed effects and selected two-sided direction, and show one approximate half-power point.
 - Plot signed one-sample proportion effects with the correct lower-tail criterion and non-rejection region. Main power calculations are unchanged.

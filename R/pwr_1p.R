@@ -244,16 +244,17 @@
   alt <- lst$alt
   approximatePower <- signif(.pwrPTest(n = n, p0 = p0, p = p1, sig.level = alpha, alternative = alt)$power, 3)
   effectText <- paste0("<i>h=</i>", .powerExactNumberText(h))
-  p50 <- try(.pwrPTest(n = n, p0 = p0, sig.level = alpha, power = .5, alternative = alt)$p)
-  if (jaspBase::isTryError(p50)) return()
-  p50 <- if (alt == "two.sided" && h < 0) p50[2] else p50[1]
-  h50 <- 2 * (asin(sqrt(p50)) - asin(sqrt(p0)))
+  halfPowerText <- gettext("An approximate effect size for 50 percent power is not available in the selected direction.")
+  p50 <- try(.pwrPTest(n = n, p0 = p0, sig.level = alpha, power = .5, alternative = alt)$p, silent = TRUE)
+  if (!jaspBase::isTryError(p50)) {
+    p50 <- if (alt == "two.sided" && h < 0) p50[2] else p50[1]
+    h50 <- 2 * (asin(sqrt(p50)) - asin(sqrt(p0)))
+    if (is.finite(h50)) halfPowerText <- gettextf("An approximate effect size for 50%% power is %1$s.", paste0("<i>h=</i>", .powerExactNumberText(h50)))
+  }
   str <- paste0("<p>", gettextf(
     "The power curve above shows how the sensitivity of the test and design changes with the effect size. With a sample size of %1$s, the power for an effect size of %2$s is approximately %3$s.",
     n, effectText, approximatePower
-  ), "</p><p>", gettextf(
-    "An approximate effect size for 50%% power is %1$s.", paste0("<i>h=</i>", .powerExactNumberText(h50))
-  ), "</p>")
+  ), "</p><p>", halfPowerText, "</p>")
 
   html[["text"]] <- str
 }
@@ -404,14 +405,15 @@
 
   table <- jaspResults[["powerEStab"]]
 
+  selectedRoot <- if (alt == "two.sided" && h < 0) 2L else 1L
   probs <- c(.5, .8, .95)
   probs_es <- try(sapply(probs, function(pr) {
     .pwrPTest(
       n = n, p0 = p0, sig.level = alpha, power = pr,
       alternative = alt
-    )$p[1]
+    )$p[selectedRoot]
   }))
-  if (jaspBase::isTryError(probs_es)) {
+  if (jaspBase::isTryError(probs_es) || any(!is.finite(probs_es))) {
     table$setError(gettext("The specified design leads to (an) unsolvable equation(s) while computing the values for this power table. Try to enter less extreme values for the parameters."))
     return()
   }
@@ -419,17 +421,28 @@
     abs(2 * (asin(sqrt(prob)) - asin(sqrt(p0))))
   })
 
-  d_text <- gettext("|h|")
-
-  esText <- c(
-    sprintf("0 < %1$s %2$s  %3$s", d_text, "\u2264", format(round(probs_es[1], 3), nsmall = 3)),
-    sprintf("%1$s < %2$s %3$s %4$s", format(round(probs_es[1], 3), nsmall = 3), d_text, "\u2264", format(round(probs_es[2], 3), nsmall = 3)),
-    sprintf("%1$s < %2$s %3$s %4$s", format(round(probs_es[2], 3), nsmall = 3), d_text, "\u2264", format(round(probs_es[3], 3), nsmall = 3)),
-    sprintf("%1$s %2$s %3$s", d_text, "\u2265", format(round(probs_es[3], 3), nsmall = 3))
-  )
+  if (alt == "less") {
+    boundaries <- format(-round(probs_es, 3), nsmall = 3)
+    esText <- c(
+      sprintf("%1$s %2$s h < 0", boundaries[1], "\u2264"),
+      sprintf("%1$s %2$s h < %3$s", boundaries[2], "\u2264", boundaries[1]),
+      sprintf("%1$s %2$s h < %3$s", boundaries[3], "\u2264", boundaries[2]),
+      sprintf("h %1$s %2$s", "\u2264", boundaries[3])
+    )
+  } else {
+    symbol <- if (alt == "two.sided") "|h|" else "h"
+    boundaries <- format(round(probs_es, 3), nsmall = 3)
+    esText <- c(
+      sprintf("0 < %1$s %2$s  %3$s", symbol, "\u2264", boundaries[1]),
+      sprintf("%1$s < %2$s %3$s %4$s", boundaries[1], symbol, "\u2264", boundaries[2]),
+      sprintf("%1$s < %2$s %3$s %4$s", boundaries[2], symbol, "\u2264", boundaries[3]),
+      sprintf("%1$s %2$s %3$s", symbol, "\u2265", boundaries[3])
+    )
+  }
 
   cols <- list("es" = esText)
   table$addColumns(cols)
+  table$addFootnote(gettext("Effect-size boundaries in this table are approximate."))
 }
 
 

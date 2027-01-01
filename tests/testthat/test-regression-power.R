@@ -690,7 +690,7 @@ test_that("shared half-power captions describe approximate points and retain vec
       expect_match(key, "An approximate", fixed = TRUE)
       expect_true(all(grepl("=</i>", caption, fixed = TRUE)))
       expect_true(all(grepl(decimal, sub("^.*</i>", "", caption), fixed = TRUE)))
-      expect_length(host[["curveESText"]][["text"]], if (i == 7 && alternative == "two.sided") 2L else 1L)
+      expect_length(host[["curveESText"]][["text"]], 1L)
     }
   }
 })
@@ -925,5 +925,222 @@ test_that("one-proportion distribution plots preserve signed shifts and the corr
       expect_equal(state$rect$x1, -critical)
       expect_equal(state$rect$x2, critical)
     }
+  }
+})
+
+test_that("two-proportion explanations preserve signed effects, power and the selected two-sided branch", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populatePowerESTabTest2P, jaspPower:::.populatePowerCurveNTextTest2P,
+                    jaspPower:::.populatePowerCurveESTextTest2P, jaspPower:::.populateDistTextTest2P)
+  elements <- c("tabText", "curveNText", "curveESText", "distText")
+  for (groupRatio in c(1, 1.3)) for (calculation in c("sampleSize", "effectSize", "power")) for (alternative in c("two.sided", "less", "greater")) {
+    for (direction in if (alternative == "two.sided") c("less", "greater") else alternative) {
+      inputs <- list(n = 40, n1 = 40, n2 = ceiling(40 * groupRatio), n_ratio = groupRatio, es = .5, p0 = .5, p1 = if (direction == "less") .2 else .8,
+                     pow = .8, alpha = .05, alt = alternative)
+      opts <- list(calculation = calculation, effectDirection = direction)
+      result <- jaspPower:::.computeTest2P(NULL, opts, inputs)
+      n1 <- if (calculation == "sampleSize") result$n1 else inputs$n1
+      n2 <- if (calculation == "sampleSize") result$n2 else inputs$n2
+      n <- n1 * n2 / (n1 + n2)
+      p1 <- if (calculation == "effectSize") {
+        if (alternative == "two.sided" && direction == "less") result$p1[2] else result$p1[1]
+      } else inputs$p1
+      h <- 2 * (asin(sqrt(p1)) - asin(sqrt(inputs$p0)))
+      critical <- stats::qnorm(1 - .05 / if (alternative == "two.sided") 2 else 1)
+      expected <- switch(alternative,
+                         two.sided = stats::pnorm(h * sqrt(n) - critical) + stats::pnorm(-h * sqrt(n) - critical),
+                         less = stats::pnorm(-h * sqrt(n) - critical),
+                         greater = stats::pnorm(h * sqrt(n) - critical))
+      for (i in seq_along(functions)) {
+        explain <- functions[[i]]
+        lookup <- new.env(parent = environment(explain))
+        point <- reported <- hypothesis <- null <- caption <- NULL
+        lookup$gettext <- function(message) message
+        lookup$gettextf <- function(fmt, ...) {
+          values <- list(...)
+          if (startsWith(fmt, "A design") || startsWith(fmt, "The power curve") || startsWith(fmt, "If the true effect")) {
+            point <<- values[[if (i == 4) 1 else if (n1 == n2) 2 else 3]]
+            reported <<- values[[if (i == 4) 2 else if (n1 == n2) 3 else 4]]
+          }
+          if (startsWith(fmt, "To evaluate")) hypothesis <<- values[[1]]
+          if (startsWith(fmt, "If the null")) null <<- values[[1]]
+          if (startsWith(fmt, "An approximate")) caption <<- values[[1]]
+          sprintf(fmt, ...)
+        }
+        environment(explain) <- lookup
+        host <- new.env()
+        html <- new.env()
+        makeActiveBinding("text", function(value) {
+          expect_length(value, 1L)
+          stop(structure(list(message = "Captured", call = NULL),
+                         class = c("capturedProportionText", "error", "condition")))
+        }, html)
+        host[[elements[[i]]]] <- html
+        host[["powerEStab"]] <- list()
+        tryCatch(explain(host, opts, result, inputs), capturedProportionText = function(e) NULL)
+        expect_false(is.null(point))
+        if (is.null(point)) next
+        expect_identical(as.numeric(sub("^.*</i>", "", point)), h)
+        expect_identical(reported, signif(expected, 3))
+        if (i == 1) expect_match(hypothesis, switch(alternative, two.sided = "h\u2260", less = "h<", greater = "h>"), fixed = TRUE)
+        if (i == 3) {
+          expect_length(caption, 1L)
+          expect_identical(sign(as.numeric(sub("^.*</i>", "", caption))), if (direction == "less") -1 else 1)
+        }
+        if (i == 4) expect_match(null, switch(alternative, two.sided = "h=", less = "h\u2265", greater = "h\u2264"), fixed = TRUE)
+      }
+    }
+  }
+})
+
+test_that("two-proportion distribution plots preserve signed shifts and the correct rejection tail", {
+  explain <- jaspPower:::.preparePowerDistTest2P
+  lookup <- new.env(parent = environment(explain))
+  state <- NULL
+  lookup$.plotPowerDist <- function(options, state) state
+  environment(explain) <- lookup
+  for (groupRatio in c(1, 1.3)) for (alternative in c("two.sided", "less", "greater")) for (p1 in c(.2, .8)) {
+    inputs <- list(n = 40, n1 = 40, n2 = ceiling(40 * groupRatio), n_ratio = groupRatio, es = .5, p0 = .5, p1 = p1, pow = .8, alpha = .05, alt = alternative)
+    opts <- list(calculation = "power", effectDirection = if (p1 < .5) "less" else "greater")
+    result <- jaspPower:::.computeTest2P(NULL, opts, inputs)
+    host <- new.env()
+    host[["powerDist"]] <- new.env()
+    explain(host, opts, result, inputs)
+    state <- host[["powerDist"]]$plotObject
+    h <- 2 * (asin(sqrt(p1)) - asin(sqrt(.5)))
+    effectiveN <- inputs$n1 * inputs$n2 / (inputs$n1 + inputs$n2)
+    curve <- subset(state$curves, group == "Alt")
+    expect_lt(abs(curve$x[which.max(curve$ymax)] - h), max(diff(curve$x)) * 1.01)
+    expect_equal(curve$ymax, stats::dnorm(curve$x, mean = h, sd = 1 / sqrt(effectiveN)))
+    nullCurve <- subset(state$curves, group == "Null")
+    expect_equal(nullCurve$ymax, stats::dnorm(nullCurve$x, mean = 0, sd = 1 / sqrt(effectiveN)))
+    critical <- stats::qnorm(1 - .05 / if (alternative == "two.sided") 2 else 1) / sqrt(effectiveN)
+    if (alternative == "less") {
+      expect_equal(state$rect$x1, -critical)
+      expect_gt(state$rect$x2, max(state$lims$xlim))
+    } else if (alternative == "greater") {
+      expect_equal(state$rect$x2, critical)
+      expect_lt(state$rect$x1, min(state$lims$xlim))
+    } else {
+      expect_equal(state$rect$x1, -critical)
+      expect_equal(state$rect$x2, critical)
+    }
+  }
+})
+
+
+test_that("unavailable half-power points do not suppress valid proportion explanations", {
+  functions <- list(jaspPower:::.populatePowerCurveESTextTest1PTest1P, jaspPower:::.populatePowerCurveESTextTest2P)
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+    environment(explain) <- lookup
+    inputs <- if (i == 1) list(n = 2, p0 = .001, p1 = .0001, pow = .8, alpha = .05, alt = "less") else
+                            list(n = 2, n1 = 2, n2 = 2, n_ratio = 1, p0 = .5, p1 = .4, pow = .8, alpha = .05, alt = "two.sided")
+    opts <- list(calculation = "power", effectDirection = "less")
+    compute <- if (i == 1) jaspPower:::.computeTest1P else jaspPower:::.computeTest2P
+    result <- compute(NULL, opts, inputs)
+    host <- new.env()
+    host[["curveESText"]] <- new.env()
+    problem <- tryCatch({explain(host, opts, result, inputs); NULL}, error = function(e) conditionMessage(e))
+    expect_null(problem)
+    if (!is.null(problem)) next
+    expect_length(host[["curveESText"]][["text"]], 1L)
+    expect_match(host[["curveESText"]][["text"]], "not available in the selected direction", fixed = TRUE)
+    expect_match(host[["curveESText"]][["text"]], "approximately", fixed = TRUE)
+  }
+})
+
+test_that("proportion tables use the selected direction and explain unavailable or approximate boundaries", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populatePowerESTabTest1PTest1P, jaspPower:::.populatePowerESTabTest2P)
+  for (i in seq_along(functions)) for (unavailable in c(FALSE, TRUE)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+    environment(explain) <- lookup
+    n <- if (unavailable) 5 else 80
+    p0 <- if (unavailable) .001 else .3
+    inputs <- list(n = n, n1 = n, n2 = ceiling(n * 1.3), n_ratio = 1.3,
+                   p0 = p0, p1 = p0 / 2, pow = .8, alpha = .05, alt = "two.sided")
+    opts <- list(calculation = "power", effectDirection = "less")
+    compute <- if (i == 1) jaspPower:::.computeTest1P else jaspPower:::.computeTest2P
+    result <- compute(NULL, opts, inputs)
+    host <- new.env()
+    host[["tabText"]] <- new.env()
+    table <- new.env()
+    table$columns <- list()
+    table$error <- NULL
+    table$notes <- character()
+    table$addColumns <- function(values) table$columns <- values
+    table$setError <- function(message) table$error <- message
+    table$addFootnote <- function(message) table$notes <- c(table$notes, message)
+    host[["powerEStab"]] <- table
+    explain(host, opts, result, inputs)
+    expect_length(host[["tabText"]][["text"]], 1L)
+    if (unavailable) {
+      expect_false(is.null(table$error))
+      expect_length(table$columns, 0L)
+    } else {
+      expect_null(table$error)
+      expect_length(table$columns$es, 4L)
+      expect_false(any(grepl("NA|NaN", table$columns$es)))
+      expect_match(table$notes, "approximate", fixed = TRUE)
+      displayedBoundary <- as.numeric(sub("^.*  ", "", table$columns$es[[1]]))
+      effectiveN <- if (i == 1) n else inputs$n1 * inputs$n2 / (inputs$n1 + inputs$n2)
+      critical <- stats::qnorm(.975)
+      achieved <- stats::pnorm(displayedBoundary * sqrt(effectiveN) - critical) +
+                  stats::pnorm(-displayedBoundary * sqrt(effectiveN) - critical)
+      expect_lt(abs(achieved - .5), .005)
+    }
+  }
+})
+
+test_that("one-sided proportion table intervals exclude equally large effects with the opposite sign", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populatePowerESTabTest1PTest1P, jaspPower:::.populatePowerESTabTest2P)
+  for (i in seq_along(functions)) for (alternative in c("less", "greater")) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    lookup$gettext <- function(message) message
+    lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+    environment(explain) <- lookup
+    inputs <- list(n = 80, n1 = 80, n2 = 104, n_ratio = 1.3, p0 = .5,
+                   p1 = if (alternative == "less") .2 else .8, pow = .8, alpha = .05, alt = alternative)
+    opts <- list(calculation = "power", effectDirection = alternative)
+    compute <- if (i == 1) jaspPower:::.computeTest1P else jaspPower:::.computeTest2P
+    result <- compute(NULL, opts, inputs)
+    host <- new.env()
+    host[["tabText"]] <- new.env()
+    table <- new.env()
+    table$columns <- list()
+    table$addColumns <- function(values) table$columns <- values
+    table$addFootnote <- function(message) NULL
+    table$setError <- function(message) stop(message)
+    host[["powerEStab"]] <- table
+    explain(host, opts, result, inputs)
+    expect_false(any(grepl("|h|", table$columns$es, fixed = TRUE)))
+    tokens <- strsplit(trimws(table$columns$es[[4]]), "[[:space:]]+")[[1]]
+    expect_identical(tokens[[1]], "h")
+    expect_identical(tokens[[2]], if (alternative == "less") "\u2264" else "\u2265")
+    boundary <- as.numeric(tokens[[3]])
+    h <- 2 * (asin(sqrt(inputs$p1)) - asin(sqrt(inputs$p0)))
+    if (alternative == "less") {
+      expect_lte(h, boundary)
+      expect_gt(-h, boundary)
+    } else {
+      expect_gte(h, boundary)
+      expect_lt(-h, boundary)
+    }
+    effectiveN <- if (i == 1) inputs$n else inputs$n1 * inputs$n2 / (inputs$n1 + inputs$n2)
+    ncp <- abs(h) * sqrt(effectiveN)
+    expect_gt(stats::pnorm(ncp - stats::qnorm(.95)), .95)
+    expect_lt(stats::pnorm(-ncp - stats::qnorm(.95)), .05)
   }
 })
