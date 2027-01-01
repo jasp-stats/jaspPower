@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Prepare complete translatable Poisson explanations, correct text-only ratio null values and remove copied proportion wording. The Poisson UI choices remain disabled; numerical implementations and existing dispatch are unchanged.
 - Keep mathematical Bayes-factor notation out of translation lookups while retaining translatable report prose and prior parameter descriptions.
 - Respect the configured decimal mark in the small-probability bound in Bayes-factor reports.
 - Use the selected effect direction for proportion-table boundaries, report unavailable boundaries as a table error, and mark rounded boundaries as approximate.

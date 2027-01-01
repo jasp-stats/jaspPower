@@ -1183,3 +1183,57 @@ test_that("Bayes-factor small-probability bounds respect the configured decimal 
   expect_identical(jaspPower:::.bfdReportProbability(.0001), "< 0,001")
   expect_identical(jaspPower:::.bfdReportProbability(.8), "= 0,80")
 })
+
+test_that("experimental Poisson contour text does not describe proportions", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populateContourTextTest1Pois, jaspPower:::.populateContourTextTest2Pois)
+  for (i in seq_along(functions)) {
+    explain <- functions[[i]]
+    lookup <- new.env(parent = environment(explain))
+    keys <- character()
+    lookup$gettext <- function(message) { keys <<- c(keys, message); message }
+    lookup$gettextf <- function(fmt, ...) sprintf(lookup$gettext(fmt), ...)
+    environment(explain) <- lookup
+    host <- new.env()
+    host[["contourText"]] <- new.env()
+    inputs <- list(n = 20, n1 = 20, n2 = 30, n_ratio = 1.5, t1 = 2, t2 = 3,
+                   p0 = 1, p1 = 2, pow = .8, alpha = .05, alt = "two.sided")
+    explain(host, list(calc = "power", esType = "difference"), list(power = .82345), inputs)
+    expect_length(keys, 1L)
+    expect_match(keys[[1]], "Poisson", fixed = TRUE)
+    expect_false(any(grepl("proportion|absolute difference", keys)))
+    expect_match(host[["contourText"]][["text"]], "0.82345", fixed = TRUE)
+  }
+})
+
+test_that("experimental two-Poisson distribution text uses one as the rate-ratio null", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  explain <- jaspPower:::.populateDistTextTest2Pois
+  lookup <- new.env(parent = environment(explain))
+  keys <- fragments <- character()
+  null <- point <- NULL
+  lookup$gettext <- function(message) { keys <<- c(keys, message); message }
+  lookup$gettextf <- function(fmt, ...) {
+    values <- list(...)
+    fragments <<- c(fragments, unlist(values[vapply(values, is.character, logical(1))]))
+    if (startsWith(fmt, "If the null")) null <<- values[[1]]
+    if (startsWith(fmt, "The figure")) point <<- values[[1]]
+    sprintf(lookup$gettext(fmt), ...)
+  }
+  environment(explain) <- lookup
+  for (alternative in c("two.sided", "less", "greater")) {
+    keys <- fragments <- character()
+    host <- new.env()
+    host[["distText"]] <- new.env()
+    inputs <- list(n1 = 20, n2 = 30, n_ratio = 1.5, t1 = 2, t2 = 3,
+                   p0 = 1, p1 = 1.0001, pow = .8, alpha = .05, alt = alternative)
+    explain(host, list(calc = "power"), list(power = .82345), inputs)
+    expect_match(point, "=</i>1", fixed = TRUE)
+    expect_match(null, paste0(switch(alternative, two.sided = "=", less = "\u2265", greater = "\u2264"), "</i>1"), fixed = TRUE)
+    expect_false(any(grepl("a sample size|group sample sizes|two-sided|one-sided|criterion|criteria|estimated", fragments)))
+    expect_match(host[["distText"]][["text"]], "1.0001", fixed = TRUE)
+    expect_false(grepl("\u03BB\u2081/\u03BB\u2082=</i>0", host[["distText"]][["text"]], fixed = TRUE))
+  }
+})
