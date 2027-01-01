@@ -368,7 +368,7 @@
       alt_text <- "<i>\u03C1\u2264</i>"
     }
   } else {
-    criterionText <- gettextf("The vertical dashed lines show the criterion we would set for a one-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    criterionText <- gettextf("The vertical dashed line shows the criterion we would set for a one-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
     rejectionText <- gettext("When the observed variance ratio is far enough away from 1 to be more extreme than the criterion we say we 'reject' the null hypothesis.")
     if (directionRatio > 1) {
       alt_text <- "<i>\u03C1\u2265</i>"

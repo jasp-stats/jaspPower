@@ -879,7 +879,7 @@
     rejectionText <- gettext("When the observed effect size is far enough away from 0 to be more extreme than the criteria we say we 'reject' the null hypothesis.")
   } else {
     nullText <- "<i>\u03B4\u2264</i>0,"
-    criterionText <- gettextf("The vertical dashed lines show the criterion we would set for a one-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    criterionText <- gettextf("The vertical dashed line shows the criterion we would set for a one-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
     rejectionText <- gettext("When the observed effect size is far enough above 0 to exceed the criterion we say we 'reject' the null hypothesis.")
   }
 

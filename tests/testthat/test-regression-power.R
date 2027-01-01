@@ -1294,3 +1294,23 @@ test_that("mean-test distribution axes describe signed effects", {
     expect_false(grepl("|", plot$labels$x, fixed = TRUE))
   }
 })
+
+test_that("distribution explanations match the number of criteria without fixed spatial claims", {
+  explainers <- list(jaspPower:::.populateDistTextZtestOneS,
+                     jaspPower:::.populateDistTextTtestOneS,
+                     jaspPower:::.populateDistTextTtestPS,
+                     jaspPower:::.populateDistTextTtestIS,
+                     jaspPower:::.populateDistTextTest1Var,
+                     jaspPower:::.populateDistTextTest2Var)
+  for (index in seq_along(explainers)) for (alternative in c("greater", "two.sided")) {
+    host <- new.env(); host$distText <- new.env()
+    explainers[[index]](host, list(calculation = "power", alternative = if (alternative == "two.sided") "twoSided" else "greater"),
+                       list(power = .8), list(n = 40, n1 = 40, n2 = 60, n_ratio = 1.5,
+                                              es = if (index >= 5) .7 else -.5,
+                                              alpha = .05, alt = alternative, pow = .8))
+    text <- host$distText$text
+    expect_match(text, if (alternative == "two.sided") "The vertical dashed lines show the criteria" else "The vertical dashed line shows the criterion", fixed = TRUE)
+    expect_false(grepl("(left)", text, fixed = TRUE))
+    expect_false(grepl("(right)", text, fixed = TRUE))
+  }
+})

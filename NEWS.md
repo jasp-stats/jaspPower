@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Describe one-sided demonstrations with one critical line and avoid fixed left/right claims for the displayed sampling distributions.
 - Normalize t-test demonstration densities on the signed effect-size scale, retain negative alternatives in view and use the selected z-test effect for plot limits.
 - Use the defined baseline-rate variable in the experimental one-Poisson half-power text helper call.
 - Prepare complete translatable Poisson explanations, correct text-only ratio null values and remove copied proportion wording. The Poisson UI choices remain disabled; numerical implementations and existing dispatch are unchanged.

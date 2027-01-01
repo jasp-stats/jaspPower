@@ -325,7 +325,7 @@
     null_text <- paste0("<i>", effectSymbol, "\u2264</i>0,")
     alt_text <- paste0("<i>", effectSymbol, "\u2265</i>")
     criterionText <- gettextf(
-      "The vertical dashed lines show the criterion we would set for a one-sided test with %1$s.",
+      "The vertical dashed line shows the criterion we would set for a one-sided test with %1$s.",
       paste0("<i>\u03B1=</i>", alpha)
     )
     rejectionText <- gettext("When the observed effect size is far enough above 0 to exceed the criterion we say we 'reject' the null hypothesis.")
@@ -334,7 +334,7 @@
   str <- paste0(
     "<p>",
     gettextf(
-      "The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> effect size when %1$s (left), and when %2$s (right).",
+      "The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> effect size when %1$s, and when %2$s.",
       paste0("<i>", effectSymbol, "=</i>0"), paste0("<i>", effectSymbol, "=</i>", d)
     ),
     " ",
