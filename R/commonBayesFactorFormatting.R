@@ -73,7 +73,7 @@
 
 .bfdEvidenceThresholdLabel <- function(settings, target) {
   if (target == "h1")
-    return(gettextf("BF\u2081\u2080 \u2265 %1$s", .bfdFormatNumber(settings[["conclusiveEvidenceThresholdH1"]])))
+    return(sprintf("BF\u2081\u2080 \u2265 %1$s", .bfdFormatNumber(settings[["conclusiveEvidenceThresholdH1"]])))
 
-  return(gettextf("BF\u2080\u2081 \u2265 %1$s", .bfdFormatNumber(settings[["conclusiveEvidenceThresholdH0"]])))
+  return(sprintf("BF\u2080\u2081 \u2265 %1$s", .bfdFormatNumber(settings[["conclusiveEvidenceThresholdH0"]])))
 }

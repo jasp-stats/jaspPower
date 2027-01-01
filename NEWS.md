@@ -1,6 +1,8 @@
 # jaspPower (development version)
 
 ## Fixed
+- Keep mathematical Bayes-factor notation out of translation lookups while retaining translatable report prose and prior parameter descriptions.
+- Respect the configured decimal mark in the small-probability bound in Bayes-factor reports.
 - Use the selected effect direction for proportion-table boundaries, report unavailable boundaries as a table error, and mark rounded boundaries as approximate.
 - Translate two-sample proportion explanations as complete sentences and preserve signed effects, selected roots and actual integer group sizes.
 - Correct the two-sample proportion demonstration direction, lower-tail criterion and probability-density normalization.
