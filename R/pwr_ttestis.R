@@ -197,7 +197,7 @@
   table <- jaspResults[["powerEStab"]]
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n_ratio <- lst$n_ratio
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
@@ -206,33 +206,95 @@
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
 
-  n_text <- ifelse(n1 == n2,
-    gettextf("a sample size of %1$s in each group ", n1),
-    gettextf("group sample sizes of %1$s and %2$s respectively, ", n1, n2)
-  )
-  tail_text <- ifelse(alt == "two.sided",
-    "two-sided",
-    "one-sided"
-  )
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
+  effectMagnitude <- if (alt == "two.sided") abs(d) else d
+  effectText <- paste0("<i>", effectSymbol, "\u2265</i>", .powerExactNumberText(effectMagnitude))
+  powerAtEffect <- .pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power
+  probability <- min(.999, floor(powerAtEffect * 1000) / 1000)
+  if (probability >= powerAtEffect && probability > 0)
+    probability <- max(0, probability - .001)
 
   if (calc == "sampleSize") {
-    str <- gettextf(
-      "We would need %1$s to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, power, "<i>|\u03B4|\u2265</i>", d, tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (n1 == n2) {
+      if (alt == "two.sided") {
+        str <- gettextf(
+          "We would need a sample size of %1$s in each group to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+          n1, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      } else {
+        str <- gettextf(
+          "We would need a sample size of %1$s in each group to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+          n1, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      }
+    } else {
+      if (alt == "two.sided") {
+        str <- gettextf(
+          "We would need group sample sizes of %1$s and %2$s, respectively, to reliably (with probability greater than or equal to %3$s) detect an effect size of %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+          n1, n2, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      } else {
+        str <- gettextf(
+          "We would need group sample sizes of %1$s and %2$s, respectively, to reliably (with probability greater than or equal to %3$s) detect an effect size of %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+          n1, n2, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      }
+    }
   } else if (calc == "effectSize") {
-    str <- gettextf(
-      "A design with %1$s will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, power, "<i>|\u03B4|\u2265</i>", round(d, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (n1 == n2) {
+      if (alt == "two.sided") {
+        str <- gettextf(
+          "A design with a sample size of %1$s in each group will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+          n1, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      } else {
+        str <- gettextf(
+          "A design with a sample size of %1$s in each group will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+          n1, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      }
+    } else {
+      if (alt == "two.sided") {
+        str <- gettextf(
+          "A design with group sample sizes of %1$s and %2$s, respectively, will reliably (with probability greater than or equal to %3$s) detect effect sizes of %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+          n1, n2, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      } else {
+        str <- gettextf(
+          "A design with group sample sizes of %1$s and %2$s, respectively, will reliably (with probability greater than or equal to %3$s) detect effect sizes of %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+          n1, n2, probability, effectText, paste0("<i>\u03B1=</i>", alpha)
+        )
+      }
+    }
   } else if (calc == "power") {
-    str <- gettextf(
-      "A design with %1$s can detect effect sizes of %2$s%3$s with a probability of at least %4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, "<i>|\u03B4|\u2265</i>", d, round(power, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (n1 == n2) {
+      if (alt == "two.sided") {
+        str <- gettextf(
+          "A design with a sample size of %1$s in each group can detect effect sizes of %2$s with a probability of at least %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+          n1, effectText, probability, paste0("<i>\u03B1=</i>", alpha)
+        )
+      } else {
+        str <- gettextf(
+          "A design with a sample size of %1$s in each group can detect effect sizes of %2$s with a probability of at least %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+          n1, effectText, probability, paste0("<i>\u03B1=</i>", alpha)
+        )
+      }
+    } else {
+      if (alt == "two.sided") {
+        str <- gettextf(
+          "A design with group sample sizes of %1$s and %2$s, respectively, can detect effect sizes of %3$s with a probability of at least %4$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+          n1, n2, effectText, probability, paste0("<i>\u03B1=</i>", alpha)
+        )
+      } else {
+        str <- gettextf(
+          "A design with group sample sizes of %1$s and %2$s, respectively, can detect effect sizes of %3$s with a probability of at least %4$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %5$s.",
+          n1, n2, effectText, probability, paste0("<i>\u03B1=</i>", alpha)
+        )
+      }
+    }
   }
 
-  hypo_text <- "|<i>\u03B4</i>|><i>0</i>"
+  hypo_text <- paste0("<i>", effectSymbol, ">0</i>")
 
   str <- paste0(
     str,
@@ -288,7 +350,7 @@
 
     power_rounded <- round(.pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power, 3)
     if (power_rounded == 1) {
-      power_rounded <- ">0.999"
+      power_rounded <- paste0(">", .powerExactNumberText(.999))
     }
     table$addFootnote(paste(
       gettext("Due to the rounding of the sample size, the actual power can deviate from the target power."),
@@ -517,7 +579,7 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n_ratio <- lst$n_ratio
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
@@ -531,45 +593,47 @@
       lst$es
     )
   )
-  d <- round(d, 3)
-
-  n_text <- ifelse(n1 == n2,
-    gettextf("sample sizes of %1$s in each group", n1),
-    gettextf("group sample sizes of %1$s and %2$s, respectively", n1, n2)
-  )
-
-  if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
-    alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>"
-    crit_text <- gettext("criteria")
-  } else {
-    tail_text <- gettext("one-sided")
-    alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>"
-    crit_text <- gettext("criterion")
-  }
-
-  if (calc == "power") {
-    pwr_string <- gettextf("have power of at least %1$s", round(power, 3))
-  } else {
-    pwr_string <- gettextf("only be sufficiently sensitive (power >%1$s)", round(power, 3))
-  }
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
+  effectMagnitude <- if (alt == "two.sided") abs(d) else d
+  powerAtEffect <- .pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power
+  probability <- min(.999, floor(powerAtEffect * 1000) / 1000)
+  if (probability >= powerAtEffect && probability > 0)
+    probability <- max(0, probability - .001)
 
   d50 <- try(.pwrT2NTest(n1 = n1, n2 = n2, sig.level = alpha, power = .5, alternative = alt)$d)
   if (jaspBase::isTryError(d50)) {
     return()
   }
 
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained %1$s our test and design would %2$s to effect sizes of %3$s%4$s.",
-      n_text, pwr_string, alt_text, d
-    ),
-    "</p>", "<p>",
-    gettextf(
-      "We would be more than likely to miss (power less than 50%%) effect sizes less than %1$s%2$s.",
-      "<i>|\u03B4|=</i>", round(d50, 3)
-    ),
+  if (n1 == n2) {
+    if (calc == "power") {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained sample sizes of %1$s in each group our test and design would have power of at least %2$s for detecting effect sizes of %3$s.",
+        n1, probability, paste0("<i>", effectSymbol, "></i>", .powerExactNumberText(effectMagnitude))
+      )
+    } else {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained sample sizes of %1$s in each group our test and design would be sufficiently sensitive (power > %2$s) to effect sizes of %3$s.",
+        n1, probability, paste0("<i>", effectSymbol, "></i>", .powerExactNumberText(effectMagnitude))
+      )
+    }
+  } else {
+    if (calc == "power") {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained group sample sizes of %1$s and %2$s, respectively, our test and design would have power of at least %3$s for detecting effect sizes of %4$s.",
+        n1, n2, probability, paste0("<i>", effectSymbol, "></i>", .powerExactNumberText(effectMagnitude))
+      )
+    } else {
+      curveText <- gettextf(
+        "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained group sample sizes of %1$s and %2$s, respectively, our test and design would be sufficiently sensitive (power > %3$s) to effect sizes of %4$s.",
+        n1, n2, probability, paste0("<i>", effectSymbol, "></i>", .powerExactNumberText(effectMagnitude))
+      )
+    }
+  }
+
+  str <- paste0(
+    "<p>", curveText, "</p><p>",
+    gettextf("An approximate effect size for 50%% power is %1$s.", paste0("<i>", effectSymbol, "=</i>", .powerExactNumberText(if (alt == "two.sided") abs(d50) else d50))),
     "</p>"
   )
 
@@ -578,7 +642,7 @@
 .preparePowerCurveNTtestIS <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerCurveN"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Curve by N", width = 400, height = 350)
+    image <- createJaspPlot(title = gettext("Power Curve by N"), width = 400, height = 350)
     image$dependOn(c(
       "test",
       "effectSize",
@@ -659,7 +723,7 @@
 .preparePowerDistTtestIS <- function(jaspResults, options, r, lst) {
   image <- jaspResults[["powerDist"]]
   if (is.null(image)) {
-    image <- createJaspPlot(title = "Power Demonstration", width = 400, height = 300)
+    image <- createJaspPlot(title = gettext("Power Demonstration"), width = 400, height = 300)
     image$dependOn(c(
       "test",
       "effectSize",
@@ -700,13 +764,18 @@
     crit <- qt(p = 1 - alpha, df = df) / sqrt(effN)
   }
 
-  xlims <- c(qt(.001, df), qt(ifelse(d > 1, .999^(d^2), 0.999), df, ncp)) / sqrt(effN)
+  if (d < 0) {
+    xlims <- c(-qt(0.999, df, -ncp), qt(0.999, df)) / sqrt(effN)
+  } else {
+    xlims <- c(qt(.001, df), qt(ifelse(d > 1, .999^(d^2), 0.999), df, ncp)) / sqrt(effN)
+  }
 
-  y.max <- dt(0, df) / sqrt(effN)
+  y.max <- dt(0, df) * sqrt(effN)
 
   xx <- seq(xlims[1], xlims[2], len = 500)
-  yy.null <- dt(xx * sqrt(effN), df) / sqrt(effN)
-  yy.alt <- dt(xx * sqrt(effN), df, ncp) / sqrt(effN)
+  yy.null <- dt(xx * sqrt(effN), df) * sqrt(effN)
+  # Reflect negative noncentralities to avoid cancellation in the t tails.
+  yy.alt <- dt(if (ncp < 0) -xx * sqrt(effN) else xx * sqrt(effN), df, abs(ncp)) * sqrt(effN)
 
   curves <- data.frame(
     x = rep(xx, 2),
@@ -745,35 +814,35 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n_ratio <- lst$n_ratio
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
   d <- ifelse(calc == "effectSize", r$es, lst$es)
-  d <- round(d, 3)
+  effectMagnitude <- d
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
 
-  n_text <- ifelse(n1 == n2,
-    gettextf("sample sizes of at least %1$s in each group", n1),
-    gettextf("group sample sizes of at least %1$s and %2$s, respectively", n1, n2)
-  )
+  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
+  if (alt == "two.sided") effectMagnitude <- abs(effectMagnitude)
+  alternativeText <- paste0("<i>", effectSymbol, "></i>0")
+  powerAtEffect <- .pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power
+  probability <- min(.999, floor(powerAtEffect * 1000) / 1000)
+  if (probability >= powerAtEffect && probability > 0)
+    probability <- max(0, probability - .001)
 
-  if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
-    alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>0,"
-    crit_text <- gettext("criteria")
+  if (n1 == n2) {
+    str <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need sample sizes of at least %4$s in each group.",
+      probability, alternativeText, .powerExactNumberText(effectMagnitude), n1
+    )
   } else {
-    tail_text <- gettext("one-sided")
-    alt_text <- "|<i>\u03B4</i>|<i>\u003E</i>0,"
-    crit_text <- gettext("criterion")
+    str <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need group sample sizes of at least %4$s and %5$s, respectively.",
+      probability, alternativeText, .powerExactNumberText(effectMagnitude), n1, n2
+    )
   }
-
-  str <- gettextf(
-    "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need %4$s.",
-    round(power, 3), alt_text, d, n_text
-  )
 
   html[["text"]] <- str
 }
@@ -787,71 +856,41 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n_ratio <- lst$n_ratio
   n1 <- ifelse(calc == "sampleSize", r$n1, lst$n1)
   n2 <- ifelse(calc == "sampleSize", r$n2, lst$n2)
   d <- ifelse(calc == "effectSize", r$es, lst$es)
-  d <- round(d, 2)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-  power <- ifelse(calc == "power",
-    r$power,
-    ifelse(calc == "sampleSize",
-      .pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power,
-      lst$pow
-    )
-  )
+  power <- .pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power
+  displayedPower <- if (round(power, 3) == 1) paste0(">", .powerExactNumberText(.999)) else round(power, 3)
 
-  n_text <- ifelse(n1 == n2,
-    gettextf("a sample size of %1$s in each group", n1),
-    gettextf("group sample sizes of %1$s and %2$s, respectively", n1, n2)
-  )
-
-  if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
-    null_text <- "<i>|\u03B4|=</i>0,"
-    alt_text <- "<i>|\u03B4|\u2265</i>"
-    crit_text <- gettext("criteria")
+  if (n1 == n2) {
+    sampleSizeText <- gettextf("Both assume a sample size of %1$s in each group.", n1)
   } else {
-    tail_text <- gettext("one-sided")
-    null_text <- "<i>|\u03B4|\u2264</i>0,"
-    alt_text <- "<i>|\u03B4|\u2265</i>"
-    crit_text <- gettext("criterion")
+    sampleSizeText <- gettextf("Both assume group sample sizes of %1$s and %2$s, respectively.", n1, n2)
   }
 
-  str <- paste(
+  if (alt == "two.sided") {
+    nullText <- "<i>\u03B4=</i>0,"
+    criterionText <- gettextf("The vertical dashed lines show the criteria we would set for a two-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("When the observed effect size is far enough away from 0 to be more extreme than the criteria we say we 'reject' the null hypothesis.")
+  } else {
+    nullText <- "<i>\u03B4\u2264</i>0,"
+    criterionText <- gettextf("The vertical dashed line shows the criterion we would set for a one-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("When the observed effect size is far enough above 0 to exceed the criterion we say we 'reject' the null hypothesis.")
+  }
+
+  str <- paste0(
     "<p>",
-    gettextf(
-      "The figure above shows two sampling distributions: the sampling distribution of the %1$s effect size when %2$s (left), and when %3$s%4$s (right).",
-      paste0("<i>", gettext("estimated"), "</i>"), "<i>|\u03B4|=</i>0", "<i>|\u03B4|=</i>", d
-    ),
-    gettextf(
-      "Both assume %1$s.",
-      n_text
-    ),
+    gettextf("The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> effect size when %1$s, and when %2$s.", "<i>\u03B4=</i>0", paste0("<i>\u03B4=</i>", .powerExactNumberText(d))),
+    " ", sampleSizeText,
+    "</p><p>", criterionText, " ", rejectionText, " ",
+    gettextf("If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.", nullText, 100 * alpha),
     "</p><p>",
-    gettextf(
-      "The vertical dashed lines show the %1$s we would set for a %2$s test with %3$s.",
-      crit_text, tail_text, paste0("<i>\u03B1=</i>", alpha)
-    ),
-    gettextf(
-      "When the observed effect size is far enough away from 0 to be more extreme than the %1$s we say we 'reject' the null hypothesis.",
-      crit_text
-    ),
-    gettextf(
-      "If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.",
-      null_text, 100 * alpha
-    ),
-    "</p><p>",
-    gettextf(
-      "On the other hand, if %1$s%2$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %3$s &mdash; at least %4$s%% of the time.",
-      "<i>|\u03B4|\u2265</i>", d, "<i>|\u03B4|></i>0", 100 * round(power, 3)
-    ),
-    gettextf(
-      "The design's power for detecting effects of %1$s%2$s is thus %3$s.",
-      alt_text, d, round(power, 3)
-    ),
+    gettextf("If the true effect size is %1$s, the probability of rejecting the null hypothesis is approximately %2$s.",
+             paste0("<i>\u03B4=</i>", .powerExactNumberText(d)), displayedPower),
     "</p>"
   )
 

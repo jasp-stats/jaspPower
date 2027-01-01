@@ -736,7 +736,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     if (target != under) {
       targetError <- gettextf(
         "Not available because the planning target under %1$s was not reached.",
-        if (target == "h1") gettext("H\u2081") else gettext("H\u2080")
+        if (target == "h1") "H\u2081" else "H\u2080"
       )
     }
 
@@ -1871,7 +1871,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
     ))
   }
 
-  size <- gettextf("$n = %1$s$", n1)
+  size <- sprintf("$n = %1$s$", n1)
   if (identical(settings[["testType"]], "paired"))
     return(.bfdReportPairedSampleSize(size, n1))
 
@@ -2134,8 +2134,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 }
 
 .bfdReportPointMassPhrase <- function(symbol, value) {
-  gettextf(
-    "$%1$s = %2$s$",
+  sprintf("$%1$s = %2$s$",
     symbol,
     .bfdReportNumber(value)
   )
@@ -2233,11 +2232,11 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   rule <- if (!misleading) {
     .bfdEvidenceThresholdLabel(settings, under)
   } else if (under == "h1") {
-    gettextf("BF\u2081\u2080 \u2264 %1$s", .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH0"]]))
+    sprintf("BF\u2081\u2080 \u2264 %1$s", .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH0"]]))
   } else {
-    gettextf("BF\u2080\u2081 \u2264 %1$s", .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH1"]]))
+    sprintf("BF\u2080\u2081 \u2264 %1$s", .bfdReportReciprocalText(settings[["conclusiveEvidenceThresholdH1"]]))
   }
-  gettextf("$Pr(%1$s | %2$s) %3$s$", rule, if (under == "h1") gettext("H\u2081") else gettext("H\u2080"),
+  sprintf("$Pr(%1$s | %2$s) %3$s$", rule, if (under == "h1") "H\u2081" else "H\u2080",
            .bfdReportProbability(probability))
 }
 
@@ -2349,7 +2348,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
   p <- x[1]
   if (p < 0.001)
-    return("< 0.001")
+    return(paste("<", .bfdFormatNumber(0.001)))
 
   digits <- if (p > 0.999 && p < 1) ceiling(-log10(1 - p)) else 3
   value <- formatC(round(p, digits), format = "f", digits = digits)
@@ -2361,7 +2360,7 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (length(x) == 0 || !isTRUE(is.finite(x[1])))
     return(gettext("not available"))
 
-  return(gettextf("1/%1$s", .bfdReportNumber(x[1])))
+  return(sprintf("1/%1$s", .bfdReportNumber(x[1])))
 }
 
 .bfdReportMomentNumber <- function(x) {
@@ -3047,10 +3046,10 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdPriorHypothesisAestheticLabel <- function(priorLabel) {
   if (priorLabel %in% c(.bfdAnalysisPriorPlotLabel("h1"), .bfdDesignPriorUnderLabel("h1"), .bfdUnderLabel("h1")))
-    return(gettext("H\u2081"))
+    return("H\u2081")
 
   if (priorLabel %in% c(.bfdAnalysisPriorPlotLabel("h0"), .bfdDesignPriorUnderLabel("h0"), .bfdUnderLabel("h0")))
-    return(gettext("H\u2080"))
+    return("H\u2080")
 
   return(priorLabel)
 }
@@ -4161,9 +4160,9 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
 
 .bfdTargetLabel <- function(target) {
   if (target == "h1")
-    return(gettext("H\u2081 (BF\u2081\u2080)"))
+    return("H\u2081 (BF\u2081\u2080)")
 
-  return(gettext("H\u2080 (BF\u2080\u2081)"))
+  return("H\u2080 (BF\u2080\u2081)")
 }
 
 .bfdUnderLabel <- function(under) {
@@ -4292,16 +4291,16 @@ BayesFactorDesignInternal <- function(jaspResults, dataset, options) {
   if (settings[["isBinomial"]] && settings[["nullPriorDistribution"]] != "beta") {
     return(.bfdPriorString(
       gettext("Point"),
-      gettextf("p = %1$s", .bfdFormatNumber(settings[["nullProportion"]]))
+      sprintf("p = %1$s", .bfdFormatNumber(settings[["nullProportion"]]))
     ))
   }
 
   restriction <- if (settings[["isBinomial"]]) {
-    gettextf("p \u2264 %1$s", .bfdFormatNumber(settings[["nullProportion"]]))
+    sprintf("p \u2264 %1$s", .bfdFormatNumber(settings[["nullProportion"]]))
   } else if (identical(settings[["alternative"]], "less")) {
-    gettextf("\u03B8 \u2265 %1$s", .bfdFormatNumber(settings[["nullValue"]]))
+    sprintf("\u03B8 \u2265 %1$s", .bfdFormatNumber(settings[["nullValue"]]))
   } else {
-    gettextf("\u03B8 \u2264 %1$s", .bfdFormatNumber(settings[["nullValue"]]))
+    sprintf("\u03B8 \u2264 %1$s", .bfdFormatNumber(settings[["nullValue"]]))
   }
 
   return(.bfdPriorString(.bfdAnalysisPriorLabel(settings), paste(.bfdAnalysisPriorParameters(settings), restriction, sep = ", ")))

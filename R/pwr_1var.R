@@ -220,9 +220,9 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
-  if (calc == "effectSize") d <- ifelse(options$alternative == "twoSided", ifelse(options$effectDirection == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
+  if (calc == "effectSize") d <- ifelse(options[["alternative"]] == "twoSided", ifelse(options[["effectDirection"]] == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
@@ -246,53 +246,49 @@
   if (jaspBase::isTryError(d)) {
     return()
   } else {
+    directionRatio <- as.numeric(d)
     d <- round(as.numeric(d), 3)
   }
 
-  n_text <- gettextf("a sample size of %1$s", n)
-
-  if (d > 1) {
+  if (directionRatio > 1) {
     alt_text <- "<i>\u03C1\u003E</i>"
   } else {
     alt_text <- "<i>\u03C1\u003C</i>"
   }
 
-  if (calc == "power") {
-    pwr_string <- gettextf("have power of at least %1$s", round(power, 3))
-  } else {
-    pwr_string <- gettextf("only be sufficiently sensitive (power > %1$s)", round(power, 3))
-  }
-
-  if (alt == "two.sided" && d < 1) {
+  if (alt == "two.sided" && directionRatio < 1) {
     d50 <- try(.pwrVarTest(n = n, sig.level = alpha, power = .5, alternative = alt)$rho[2])
     if (jaspBase::isTryError(d50)) {
       return()
     }
-    interval <- sprintf("1 > %1$s > %2$s", "\u03C1", round(d50, 3))
+    interval <- sprintf("1 > %1$s > %2$s", "\u03C1", .powerVarianceRatioText(d50, 3))
   } else {
     d50 <- try(.pwrVarTest(n = n, sig.level = alpha, power = .5, alternative = alt)$rho[1])
     if (jaspBase::isTryError(d50)) {
       return()
     }
     if (alt == "less") {
-      interval <- sprintf("1 > %1$s > %2$s", "\u03C1", round(d50, 3))
+      interval <- sprintf("1 > %1$s > %2$s", "\u03C1", .powerVarianceRatioText(d50, 3))
     } else {
-      interval <- sprintf("1 < %1$s < %2$s", "\u03C1", round(d50, 3))
+      interval <- sprintf("1 < %1$s < %2$s", "\u03C1", .powerVarianceRatioText(d50, 3))
     }
   }
 
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger variance ratios. If we obtained %1$s our test and design would %2$s to variance ratios of %3$s%4$s.",
-      n_text, pwr_string, alt_text, d
-    ),
-    "</p>",
-    "<p>",
-    gettextf(
-      "We would be more than likely to miss (power less than 50%%) variance ratios of %s.",
-      interval
-    ),
+  if (calc == "power") {
+    curveText <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained a sample size of %1$s our test and design would have power of at least %2$s for detecting variance ratios of %3$s.",
+      n, round(power, 3), paste0(alt_text, .powerVarianceRatioText(directionRatio, 3))
+    )
+  } else {
+    curveText <- gettextf(
+      "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained a sample size of %1$s our test and design would only be sufficiently sensitive (power > %2$s) to variance ratios of %3$s.",
+      n, round(power, 3), paste0(alt_text, .powerVarianceRatioText(directionRatio, 3))
+    )
+  }
+
+  str <- paste0(
+    "<p>", curveText, "</p><p>",
+    gettextf("An approximate variance ratio for 50%% power is %1$s.", paste0("<i>\u03C1=</i>", .powerExactNumberText(as.numeric(d50)))),
     "</p>"
   )
 
@@ -309,33 +305,28 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
-  if (calc == "effectSize") d <- ifelse(options$alternative == "twoSided", ifelse(options$effectDirection == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
+  if (calc == "effectSize") d <- ifelse(options[["alternative"]] == "twoSided", ifelse(options[["effectDirection"]] == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
+  directionRatio <- d
   d <- round(d, 3)
   power <- ifelse(calc == "power", r$power, lst$pow)
   alt <- lst$alt
 
-  n_text <- gettextf("a sample size of at least %1$s", n)
-
   if (alt == "two.sided") {
     alt_text <- "<i>\u03C1\u2260</i>1"
   } else {
-    if (d > 1) {
+    if (directionRatio > 1) {
       alt_text <- "<i>\u03C1\u003E</i>1"
     } else {
       alt_text <- "<i>\u03C1\u003C</i>1"
     }
   }
 
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the variance ratio is %3$s or more extreme, we would need %4$s.",
-      round(power, 3), alt_text, d, n_text
-    ),
-    "</p>"
-  )
+  str <- paste0("<p>", gettextf(
+    "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the variance ratio is %3$s or more extreme, we would need a sample size of at least %4$s.",
+    round(power, 3), alt_text, .powerVarianceRatioText(directionRatio, 3), n
+  ), "</p>")
 
   html[["text"]] <- str
 }
@@ -350,83 +341,58 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
-  if (calc == "effectSize") d <- ifelse(options$alternative == "twoSided", ifelse(options$effectDirection == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
+  if (calc == "effectSize") d <- ifelse(options[["alternative"]] == "twoSided", ifelse(options[["effectDirection"]] == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
+  directionRatio <- d
   d <- round(d, 2)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
   power <- ifelse(calc == "power",
     r$power,
     ifelse(calc == "sampleSize",
-      .pwrVarTest(n = n, rho = d, sig.level = alpha, alternative = alt)$power,
+      .pwrVarTest(n = n, rho = directionRatio, sig.level = alpha, alternative = alt)$power,
       lst$pow
     )
   )
 
-  n_text <- gettextf("a sample size of %1$s", n)
-
   if (alt == "two.sided") {
-    tail_text <- gettext("two-sided")
+    criterionText <- gettextf("The vertical dashed lines show the criteria we would set for a two-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("When the observed variance ratio is far enough away from 1 to be more extreme than the criteria we say we 'reject' the null hypothesis.")
     null_text <- "<i>\u03C1=</i>1,"
-    crit_text <- gettext("criteria")
     hypo_text <- "\u03C1\u2260"
-    if (d > 1) {
+    if (directionRatio > 1) {
       alt_text <- "<i>\u03C1\u2265</i>"
     }
-    if (d < 1) {
+    if (directionRatio < 1) {
       alt_text <- "<i>\u03C1\u2264</i>"
     }
   } else {
-    tail_text <- gettext("one-sided")
-    crit_text <- gettext("criterion")
-    if (d > 1) {
+    criterionText <- gettextf("The vertical dashed line shows the criterion we would set for a one-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("When the observed variance ratio is far enough away from 1 to be more extreme than the criterion we say we 'reject' the null hypothesis.")
+    if (directionRatio > 1) {
       alt_text <- "<i>\u03C1\u2265</i>"
       hypo_text <- "\u03C1>"
       null_text <- "<i>\u03C1\u2264</i>1,"
     }
-    if (d < 1) {
+    if (directionRatio < 1) {
       alt_text <- "<i>\u03C1\u2264</i>"
       hypo_text <- "\u03C1<"
       null_text <- "<i>\u03C1\u2265</i>1,"
     }
   }
 
-  str <- paste(
+  str <- paste0(
     "<p>",
-    gettextf(
-      "The figure above shows two sampling distributions: the sampling distribution of the %1$s variance ratio when %2$s, and when %3$s%4$s.",
-      paste0("<i>", gettext("estimated"), "</i>"), "<i>\u03C1=</i>1", "<i>\u03C1=</i>", d
-    ),
-    gettextf(
-      "Both assume %1$s.",
-      n_text
-    ),
+    gettextf("The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> variance ratio when %1$s, and when %2$s.", "<i>\u03C1=</i>1", paste0("<i>\u03C1=</i>", .powerVarianceRatioText(directionRatio))),
+    " ", gettextf("Both assume a sample size of %1$s.", n),
+    "</p><p>", criterionText, " ", rejectionText, " ",
+    gettextf("If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.", null_text, 100 * alpha),
     "</p><p>",
-    gettextf(
-      "The vertical dashed lines show the %1$s we would set for a %2$s test with %3$s.",
-      crit_text, tail_text, paste0("<i>\u03B1=</i>", alpha)
-    ),
-    gettextf(
-      "When the observed variance ratio is far enough away from 1 to be more extreme than the %1$s we say we 'reject' the null hypothesis.",
-      crit_text
-    ),
-    gettextf(
-      "If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.",
-      null_text, 100 * alpha
-    ),
-    "</p><p>",
-    gettextf(
-      "On the other hand, if %1$s%2$s, the evidence would exceed the criterion  &mdash; and hence we would correctly claim that %3$s &mdash; at least %4$s%% of the time.",
-      paste0("<i>", alt_text, "</i>"), d, paste0("<i>", hypo_text, "</i>", "1"), 100 * round(power, 3)
-    ),
-    gettextf(
-      "The design's power for detecting effects of %1$s%2$s is thus %3$s.",
-      alt_text, d, round(power, 3)
-    ),
+    gettextf("On the other hand, if %1$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time.", paste0(alt_text, .powerVarianceRatioText(directionRatio)), paste0("<i>", hypo_text, "</i>1"), 100 * min(.999, floor(power * 1000) / 1000)),
+    " ", gettextf("The design's power for detecting effects of %1$s is thus %2$s.", paste0(alt_text, .powerVarianceRatioText(directionRatio)), if (round(power, 3) == 1) paste0(">", .powerExactNumberText(.999)) else round(power, 3)),
     "</p>"
   )
-
 
   html[["text"]] <- str
 }
@@ -455,7 +421,7 @@
   if (calc == "sampleSize") {
     power_rounded <- round(.pwrVarTest(n = n, rho = d, sig.level = alpha, alternative = alt)$power, 3)
     if (power_rounded == 1) {
-      power_rounded <- ">0.999"
+      power_rounded <- paste0(">", .powerExactNumberText(.999))
     }
     table$addFootnote(paste(
       gettext("Due to the rounding of the sample size, the actual power can deviate from the target power."),
@@ -477,42 +443,55 @@
   }
 
   ## Get options from interface
-  calc <- options$calculation
+  calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
-  if (calc == "effectSize") d <- ifelse(options$alternative == "twoSided", ifelse(options$effectDirection == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
+  if (calc == "effectSize") d <- ifelse(options[["alternative"]] == "twoSided", ifelse(options[["effectDirection"]] == "greater", r$es[1], r$es[2]), r$es) else d <- lst$es
   power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
 
-  n_text <- gettextf("a sample size of %1$s", n)
-
-  tail_text <- ifelse(alt == "two.sided",
-    gettext("two-sided"),
-    gettext("one-sided")
-  )
-
   sign <- ifelse(d > 1, "\u2265", "\u2264")
 
-
   if (calc == "sampleSize") {
-    str <- gettextf(
-      "We would need %1$s to reliably (with probability greater than %2$s) detect a variance ratio of %3$s, assuming a %4$s criterion for detection that allows for a maximum Type I error rate of %5$s.",
-      n_text, power, paste0("<i>\u03C1", sign, "</i>", d), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "We would need a sample size of %1$s to reliably (with probability greater than %2$s) detect a variance ratio of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>\u03C1", sign, "</i>", .powerVarianceRatioText(d, 15)), paste0("<i>\u03B1=</i>", alpha)
+      )
+    } else {
+      str <- gettextf(
+        "We would need a sample size of %1$s to reliably (with probability greater than %2$s) detect a variance ratio of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>\u03C1", sign, "</i>", .powerVarianceRatioText(d, 15)), paste0("<i>\u03B1=</i>", alpha)
+      )
+    }
   } else if (calc == "effectSize") {
-    str <- gettextf(
-      "A design with %1$s will reliably (with probability greater than %2$s) detect variance ratios of %3$s, assuming a %4$s criterion for detection that allows for a maximum Type I error rate of %5$s.",
-      n_text, power, paste0("<i>\u03C1", sign, "</i>", round(d, 3)), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "A design with a sample size of %1$s will reliably (with probability greater than %2$s) detect variance ratios of %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>\u03C1", sign, "</i>", .powerVarianceRatioText(d, 3)), paste0("<i>\u03B1=</i>", alpha)
+      )
+    } else {
+      str <- gettextf(
+        "A design with a sample size of %1$s will reliably (with probability greater than %2$s) detect variance ratios of %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, power, paste0("<i>\u03C1", sign, "</i>", .powerVarianceRatioText(d, 3)), paste0("<i>\u03B1=</i>", alpha)
+      )
+    }
   } else if (calc == "power") {
-    str <- gettextf(
-      "A design with %1$s can detect variance ratios of %2$s with a probability of at least %3$s, assuming a %4$s criterion for detection that allows for a maximum Type I error rate of %5$s.",
-      n_text, paste0("<i>\u03C1", sign, "</i>", round(d, 3)), round(power, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    if (alt == "two.sided") {
+      str <- gettextf(
+        "A design with a sample size of %1$s can detect variance ratios of %2$s with a probability of at least %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, paste0("<i>\u03C1", sign, "</i>", .powerVarianceRatioText(d, 3)), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
+      )
+    } else {
+      str <- gettextf(
+        "A design with a sample size of %1$s can detect variance ratios of %2$s with a probability of at least %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+        n, paste0("<i>\u03C1", sign, "</i>", .powerVarianceRatioText(d, 3)), round(power, 3), paste0("<i>\u03B1=</i>", alpha)
+      )
+    }
   }
 
   hypo_text <- ifelse(alt == "two.sided",
-    "<i>\u03C1</i>\u2260",
+    "<i>\u03C1</i>\u22601",
     ifelse(alt == "less", "<i>\u03C1<1</i>", "<i>\u03C1>1</i>")
   )
 
@@ -520,7 +499,7 @@
     str,
     "<p>",
     gettextf(
-      "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the variance ratio is large enough to care about?",
+      "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the variance ratio is extreme enough to care about?",
       hypo_text
     ),
     "</p>"

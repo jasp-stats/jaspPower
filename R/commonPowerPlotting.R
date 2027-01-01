@@ -427,10 +427,10 @@
 .plotPowerDist <- function(options, state, ...) {
   if (options$test == "independentSamplesTTest" || options$test == "pairedSamplesTTest" ||
     options$test == "oneSampleTTest" || options$test == "oneSampleZTest") {
-    es <- "|\u03B4|"
+    es <- "\u03B4"
   }
   if (options$test == "oneSampleProportion" || options$test == "twoSamplesProportion") {
-    es <- "|h|"
+    es <- "h"
   }
   if (options$test == "oneSampleVarianceRatio" || options$test == "twoSamplesVarianceRatio") {
     es <- ifelse(state$d < 1, "1/\u03C1", "\u03C1")

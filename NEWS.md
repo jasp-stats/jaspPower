@@ -1,3 +1,39 @@
+# jaspPower (development version)
+
+## Fixed
+- Use signed, unrounded population effects and pointwise rejection probabilities in mean-test demonstrations, without claiming correct detection when the null hypothesis is true.
+- Describe one-sided demonstrations with one critical line and avoid fixed left/right claims for the displayed sampling distributions.
+- Normalize t-test demonstration densities on the signed effect-size scale, retain negative alternatives in view and use the selected z-test effect for plot limits.
+- Use the defined baseline-rate variable in the experimental one-Poisson half-power text helper call.
+- Prepare complete translatable Poisson explanations, correct text-only ratio null values and remove copied proportion wording. The Poisson UI choices remain disabled; numerical implementations and existing dispatch are unchanged.
+- Keep mathematical Bayes-factor notation out of translation lookups while retaining translatable report prose and prior parameter descriptions.
+- Respect the configured decimal mark in the small-probability bound in Bayes-factor reports.
+- Use the selected effect direction for proportion-table boundaries, report unavailable boundaries as a table error, and mark rounded boundaries as approximate.
+- Translate two-sample proportion explanations as complete sentences and preserve signed effects, selected roots and actual integer group sizes.
+- Correct the two-sample proportion demonstration direction, lower-tail criterion and probability-density normalization.
+- Keep proportion explanations available when no finite half-power point exists in the selected direction.
+- Normalize the one-sample proportion demonstration curves as probability densities on the effect-size scale.
+- Translate one-sample proportion explanations as complete sentences, preserve signed effects and selected two-sided direction, and show one approximate half-power point.
+- Plot signed one-sample proportion effects with the correct lower-tail criterion and non-rejection region. Main power calculations are unchanged.
+- Describe rounded two-sample variance power as an approximation at the displayed ratio and actual group sizes, without exact interval or minimum-design claims.
+- Preserve near-null variance-ratio directions and unrounded values in two-sample variance explanations, and report conservative power bounds for the actual group sizes.
+- Describe numerical 50% power points as approximate instead of exact miss-detection intervals.
+- Respect the configured decimal mark in high-power table footnotes.
+- Translate independent-samples t-test explanations as complete sentences and preserve effect direction, actual group sizes and consistent power bounds.
+- Mark numerical 50% effect-size estimates as approximate in independent-samples t-test help.
+- Use locale-aware, conservative high-power bounds in one-sample variance and independent-samples t-test help.
+- Report achieved one-sample variance design power using the selected variance ratio, show that same ratio in the text, and round the claimed minimum percentage down.
+- Preserve the direction and visible difference from one for near-null variance ratios in one-sample variance explanations.
+- Translate one-sample variance explanations as complete sentences, show the full two-sided hypothesis, and describe more extreme ratios in either direction.
+- Translate z-test and t-test power curves as complete explanations and describe increasing sample sizes in the sample-size curve.
+- Correct one-sided z-test and t-test explanation formulas to use directional effects instead of absolute effect sizes; numerical calculations are unchanged.
+- Translate z-test, one-sample t-test and paired t-test sampling-distribution explanations as complete sentences.
+- Translate the shared power introduction and the one-sample z-test, one-sample t-test and paired t-test design summaries as complete sentences.
+- Show the complete alternative hypothesis (variance ratio not equal to one) in the two-sided sensitivity explanation.
+- Translate two-variance design, sampling-distribution and power-curve explanations as complete sentences.
+- Localize power-analysis selector and result captions.
+- Repair the variance-ratio plot note and its placeholder arguments.
+
 # jaspPower Changelog
 
 > **HOW TO READ AND UPDATE THIS CHANGELOG:**
