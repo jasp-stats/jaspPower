@@ -235,58 +235,25 @@
     jaspResults[["curveESText"]] <- html
   }
 
-  ## Get options from interface
   calc <- options$calculation
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   p0 <- lst$p0
-  power <- ifelse(calc == "power", r$power, lst$pow)
+  if (calc == "effectSize") p1 <- ifelse(lst$alt == "two.sided" && options$effectDirection == "less", r$p[2], r$p[1]) else p1 <- lst$p1
+  h <- 2 * (asin(sqrt(p1)) - asin(sqrt(p0)))
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-  p1 <- ifelse(calc == "effectSize",
-    r$p,
-    ifelse(calc == "sampleSize",
-      .pwrPTest(n = n, p0 = p0, power = power, sig.level = alpha, alternative = alt)$p,
-      lst$p1
-    )
-  )
-  d <- abs(2 * (asin(sqrt(p1)) - asin(sqrt(p0))))
-  d <- round(d, 3)
-
-  n_text <- gettextf("a sample size of %1$s", n)
-
-  if (alt == "two.sided") {
-    tail_text <- "two-sided"
-    alt_text <- "<i>|h|\u003E</i>"
-    crit_text <- "criteria"
-  } else {
-    tail_text <- "one-sided"
-    alt_text <- "<i>|h|\u003E</i>"
-    crit_text <- "criterion"
-  }
-
-  if (calc == "power") {
-    pwr_string <- gettextf("have power of at least %1$s", round(power, 3))
-  } else {
-    pwr_string <- gettextf("only be sufficiently sensitive (power >%1$s)", round(power, 3))
-  }
-
+  approximatePower <- signif(.pwrPTest(n = n, p0 = p0, p = p1, sig.level = alpha, alternative = alt)$power, 3)
+  effectText <- paste0("<i>h=</i>", .powerExactNumberText(h))
   p50 <- try(.pwrPTest(n = n, p0 = p0, sig.level = alpha, power = .5, alternative = alt)$p)
-  if (jaspBase::isTryError(p50)) {
-    return()
-  }
-  d50 <- abs(2 * (asin(sqrt(p50)) - asin(sqrt(p0))))
-
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained %1$s our test and design would %2$s to effect sizes of %3$s%4$s.",
-      n_text, pwr_string, alt_text, d
-    ),
-    "</p>",
-    "<p>",
-    gettextf("An approximate effect size for 50%% power is %1$s.", paste0("<i>|h|=</i>", vapply(as.numeric(d50), .powerExactNumberText, character(1)))),
-    "</p>"
-  )
+  if (jaspBase::isTryError(p50)) return()
+  p50 <- if (alt == "two.sided" && h < 0) p50[2] else p50[1]
+  h50 <- 2 * (asin(sqrt(p50)) - asin(sqrt(p0)))
+  str <- paste0("<p>", gettextf(
+    "The power curve above shows how the sensitivity of the test and design changes with the effect size. With a sample size of %1$s, the power for an effect size of %2$s is approximately %3$s.",
+    n, effectText, approximatePower
+  ), "</p><p>", gettextf(
+    "An approximate effect size for 50%% power is %1$s.", paste0("<i>h=</i>", .powerExactNumberText(h50))
+  ), "</p>")
 
   html[["text"]] <- str
 }
@@ -300,37 +267,19 @@
     jaspResults[["curveNText"]] <- html
   }
 
-  ## Get options from interface
   calc <- options$calculation
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   p0 <- lst$p0
   if (calc == "effectSize") p1 <- ifelse(lst$alt == "two.sided" && options$effectDirection == "less", r$p[2], r$p[1]) else p1 <- lst$p1
-  d <- abs(2 * (asin(sqrt(p1)) - asin(sqrt(p0))))
-  d <- round(d, 3)
-  power <- ifelse(calc == "power", r$power, lst$pow)
+  h <- 2 * (asin(sqrt(p1)) - asin(sqrt(p0)))
+  alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-
-  n_text <- gettextf("a sample size of at least %1$s", n)
-
-
-  if (alt == "two.sided") {
-    tail_text <- "two-sided"
-    alt_text <- "<i>|h|\u003E</i>0,"
-    crit_text <- "criteria"
-  } else {
-    tail_text <- "one-sided"
-    alt_text <- "<i>|h|\u003E</i>0,"
-    crit_text <- "criterion"
-  }
-
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need %4$s.",
-      round(power, 3), alt_text, d, n_text
-    ),
-    "</p>"
-  )
+  approximatePower <- signif(.pwrPTest(n = n, p0 = p0, p = p1, sig.level = alpha, alternative = alt)$power, 3)
+  effectText <- paste0("<i>h=</i>", .powerExactNumberText(h))
+  str <- paste0("<p>", gettextf(
+    "The power curve above shows how the sensitivity of the test and design changes with the sample size. For an effect size of %2$s, a sample size of %1$s gives power of approximately %3$s.",
+    n, effectText, approximatePower
+  ), "</p>")
 
   html[["text"]] <- str
 }
@@ -344,72 +293,35 @@
     jaspResults[["distText"]] <- html
   }
 
-  ## Get options from interface
   calc <- options$calculation
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   p0 <- lst$p0
   if (calc == "effectSize") p1 <- ifelse(lst$alt == "two.sided" && options$effectDirection == "less", r$p[2], r$p[1]) else p1 <- lst$p1
-  d <- abs(2 * (asin(sqrt(p1)) - asin(sqrt(p0))))
-  d <- round(d, 2)
+  h <- 2 * (asin(sqrt(p1)) - asin(sqrt(p0)))
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-  power <- ifelse(calc == "power",
-    r$power,
-    ifelse(calc == "sampleSize",
-      .pwrPTest(n = n, p0 = p0, p = p1, sig.level = alpha, alternative = alt)$power,
-      lst$pow
-    )
-  )
-
-  n_text <- gettextf("a sample size of %1$s", n)
-
+  approximatePower <- signif(.pwrPTest(n = n, p0 = p0, p = p1, sig.level = alpha, alternative = alt)$power, 3)
+  effectText <- paste0("<i>h=</i>", .powerExactNumberText(h))
   if (alt == "two.sided") {
-    tail_text <- "two-sided"
-    null_text <- "<i>h=</i>0,"
-    alt_text <- "<i>|h|\u2265</i>"
-    crit_text <- "criteria"
+    criterionText <- gettextf("The vertical dashed lines show the criteria we would set for a two-sided test with %1$s.", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("When the observed effect size is far enough away from 0 to be more extreme than the criteria we say we 'reject' the null hypothesis.")
+    nullText <- "<i>h=</i>0,"
+  } else if (alt == "less") {
+    criterionText <- gettextf("The vertical dashed line shows the criterion for a one-sided test of %1$s with %2$s.", "<i>h<</i>0", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("We reject the null hypothesis when the observed effect size is below the criterion.")
+    nullText <- "<i>h\u2265</i>0,"
   } else {
-    tail_text <- "one-sided"
-    null_text <- "<i>h\u2264</i>0,"
-    alt_text <- "<i>|h|\u2265</i>"
-    crit_text <- "criterion"
+    criterionText <- gettextf("The vertical dashed line shows the criterion for a one-sided test of %1$s with %2$s.", "<i>h></i>0", paste0("<i>\u03B1=</i>", alpha))
+    rejectionText <- gettext("We reject the null hypothesis when the observed effect size is above the criterion.")
+    nullText <- "<i>h\u2264</i>0,"
   }
-
-  str <- paste(
-    "<p>",
-    gettextf(
-      "The figure above shows two sampling distributions: the sampling distribution of the %1$s effect size when %2$s (left), and when %3$s%4$s (right).",
-      paste0("<i>", gettext("estimated"), "</i>"), "<i>h=</i>0", "<i>|h|=</i>", d
-    ),
-    gettextf(
-      "Both assume %1$s.",
-      n_text
-    ),
-    "</p><p>",
-    gettextf(
-      "The vertical dashed lines show the %1$s we would set for a %2$s test with %3$s.",
-      crit_text, tail_text, paste0("<i>\u03B1=</i>", alpha)
-    ),
-    gettextf(
-      "When the observed effect size is far enough away from 0 to be more extreme than the %1$s we say we 'reject' the null hypothesis.",
-      crit_text
-    ),
-    gettextf(
-      "If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.",
-      null_text, 100 * alpha
-    ),
-    "</p><p>",
-    gettextf(
-      "On the other hand, if %1$s%2$s, the evidence would exceed the criterion  &mdash; and hence we would correctly claim that %3$s &mdash; at least %4$s%% of the time.",
-      "<i>|h|\u2265</i>", d, "<i>|h|></i>0", 100 * round(power, 3)
-    ),
-    gettextf(
-      "The design's power for detecting effects of %1$s%2$s is thus %3$s.",
-      alt_text, d, round(power, 3)
-    ),
-    "</p>"
-  )
-
+  str <- paste0("<p>", gettextf(
+    "The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> effect size when %1$s, and when %2$s.", "<i>h=</i>0", effectText
+  ), " ", gettextf("Both assume a sample size of %1$s.", n), "</p><p>", criterionText, " ", rejectionText, " ", gettextf(
+    "If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.", nullText, 100 * alpha
+  ), "</p><p>", gettextf(
+    "If the true effect size is %1$s, the probability of rejecting the null hypothesis is approximately %2$s.", effectText, approximatePower
+  ), "</p>")
 
   html[["text"]] <- str
 }
@@ -461,51 +373,32 @@
     jaspResults[["tabText"]] <- html
   }
 
-  ## Get options from interface
   calc <- options$calculation
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   p0 <- lst$p0
   if (calc == "effectSize") p1 <- ifelse(lst$alt == "two.sided" && options$effectDirection == "less", r$p[2], r$p[1]) else p1 <- lst$p1
-  d <- abs(2 * (asin(sqrt(p1)) - asin(sqrt(p0))))
-  power <- ifelse(calc == "power", r$power, lst$pow)
+  h <- 2 * (asin(sqrt(p1)) - asin(sqrt(p0)))
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-
-  n_text <- gettextf("a sample size of %1$s", n)
-
-  tail_text <- ifelse(alt == "two.sided",
-    gettext("two-sided"),
-    gettext("one-sided")
-  )
-
-  if (calc == "sampleSize") {
-    str <- gettextf(
-      "We would need %1$s to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, power, "<i>|h|\u2265</i>", round(d, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
+  approximatePower <- signif(.pwrPTest(n = n, p0 = p0, p = p1, sig.level = alpha, alternative = alt)$power, 3)
+  effectText <- paste0("<i>h=</i>", .powerExactNumberText(h))
+  if (alt == "two.sided") {
+    summaryText <- gettextf(
+      "A design with a sample size of %1$s can detect an effect size of %2$s with a probability of approximately %3$s, assuming a two-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+      n, effectText, approximatePower, paste0("<i>\u03B1=</i>", alpha)
     )
-  } else if (calc == "effectSize") {
-    str <- gettextf(
-      "A design with %1$s will reliably (with probability greater than or equal to %2$s) detect  effect sizes of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, power, "<i>|h|\u2265</i>", round(d, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
+    hypothesis <- "<i>h\u2260</i>0"
+  } else {
+    summaryText <- gettextf(
+      "A design with a sample size of %1$s can detect an effect size of %2$s with a probability of approximately %3$s, assuming a one-sided criterion for detection that allows for a maximum Type I error rate of %4$s.",
+      n, effectText, approximatePower, paste0("<i>\u03B1=</i>", alpha)
     )
-  } else if (calc == "power") {
-    str <- gettextf(
-      "A design with %1$s can detect effect sizes of %2$s%3$s with a probability of at least %4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s.",
-      n_text, "<i>|h|\u2265</i>", round(d, 3), round(power, 3), tail_text, paste0("<i>\u03B1=</i>", alpha)
-    )
+    hypothesis <- if (alt == "less") "<i>h<</i>0" else "<i>h></i>0"
   }
-
-  hypo_text <- "<i>|h|>0</i>"
-
-  str <- paste0(
-    str,
-    "<p>",
-    gettextf(
-      "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the effect size is large enough to care about?",
-      hypo_text
-    ),
-    "</p>"
-  )
+  str <- paste0("<p>", summaryText, "</p><p>", gettextf(
+    "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the effect size is large enough to care about?",
+    hypothesis
+  ), "</p>")
 
   html[["text"]] <- str
 
@@ -867,7 +760,7 @@
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   p0 <- lst$p0
   if (calc == "effectSize") p1 <- ifelse(lst$alt == "two.sided" && options$effectDirection == "less", r$p[2], r$p[1]) else p1 <- lst$p1
-  d <- abs(2 * (asin(sqrt(p1)) - asin(sqrt(p0))))
+  d <- 2 * (asin(sqrt(p1)) - asin(sqrt(p0)))
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
   power <- ifelse(calc == "power",
@@ -883,6 +776,8 @@
 
   if (alt == "two.sided") {
     crit <- qnorm(p = 1 - (alpha / 2)) / sqrt(n)
+  } else if (alt == "less") {
+    crit <- qnorm(p = alpha) / sqrt(n)
   } else {
     crit <- qnorm(p = 1 - alpha) / sqrt(n)
   }
@@ -909,6 +804,11 @@
   if (alt == "two.sided") {
     rect <- data.frame(
       x1 = -crit, x2 = crit,
+      y1 = 0, y2 = y.max * 1.1
+    )
+  } else if (alt == "less") {
+    rect <- data.frame(
+      x1 = crit, x2 = xlims[2] + 1,
       y1 = 0, y2 = y.max * 1.1
     )
   } else {

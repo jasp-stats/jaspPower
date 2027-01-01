@@ -429,7 +429,10 @@
     options$test == "oneSampleTTest" || options$test == "oneSampleZTest") {
     es <- "|\u03B4|"
   }
-  if (options$test == "oneSampleProportion" || options$test == "twoSamplesProportion") {
+  if (options$test == "oneSampleProportion") {
+    es <- "h"
+  }
+  if (options$test == "twoSamplesProportion") {
     es <- "|h|"
   }
   if (options$test == "oneSampleVarianceRatio" || options$test == "twoSamplesVarianceRatio") {

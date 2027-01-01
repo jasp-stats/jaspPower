@@ -690,7 +690,7 @@ test_that("shared half-power captions describe approximate points and retain vec
       expect_match(key, "An approximate", fixed = TRUE)
       expect_true(all(grepl("=</i>", caption, fixed = TRUE)))
       expect_true(all(grepl(decimal, sub("^.*</i>", "", caption), fixed = TRUE)))
-      expect_length(host[["curveESText"]][["text"]], if (i >= 6 && alternative == "two.sided") 2L else 1L)
+      expect_length(host[["curveESText"]][["text"]], if (i == 7 && alternative == "two.sided") 2L else 1L)
     }
   }
 })
@@ -825,6 +825,102 @@ test_that("two-variance summaries and curves report approximate power at the dis
                                        stats::pf(stats::qf(.975, df1, df2) / point, df1, df2, lower.tail = FALSE))
         expect_identical(reported, signif(expected, 3))
       }
+    }
+  }
+})
+
+
+test_that("one-proportion explanations preserve signed effects, power and the selected two-sided branch", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  functions <- list(jaspPower:::.populatePowerESTabTest1PTest1P, jaspPower:::.populatePowerCurveNTextTest1P,
+                    jaspPower:::.populatePowerCurveESTextTest1PTest1P, jaspPower:::.populateDistTextTest1P)
+  elements <- c("tabText", "curveNText", "curveESText", "distText")
+  for (calculation in c("sampleSize", "effectSize", "power")) for (alternative in c("two.sided", "less", "greater")) {
+    for (direction in if (alternative == "two.sided") c("less", "greater") else alternative) {
+      inputs <- list(n = 40, p0 = .5, p1 = if (direction == "less") .2 else .8,
+                     pow = .8, alpha = .05, alt = alternative)
+      opts <- list(calculation = calculation, effectDirection = direction)
+      result <- jaspPower:::.computeTest1P(NULL, opts, inputs)
+      n <- if (calculation == "sampleSize") result$n else inputs$n
+      p1 <- if (calculation == "effectSize") {
+        if (alternative == "two.sided" && direction == "less") result$p[2] else result$p[1]
+      } else inputs$p1
+      h <- 2 * (asin(sqrt(p1)) - asin(sqrt(inputs$p0)))
+      critical <- stats::qnorm(1 - .05 / if (alternative == "two.sided") 2 else 1)
+      expected <- switch(alternative,
+                         two.sided = stats::pnorm(h * sqrt(n) - critical) + stats::pnorm(-h * sqrt(n) - critical),
+                         less = stats::pnorm(-h * sqrt(n) - critical),
+                         greater = stats::pnorm(h * sqrt(n) - critical))
+      for (i in seq_along(functions)) {
+        explain <- functions[[i]]
+        lookup <- new.env(parent = environment(explain))
+        point <- reported <- hypothesis <- null <- caption <- NULL
+        lookup$gettext <- function(message) message
+        lookup$gettextf <- function(fmt, ...) {
+          values <- list(...)
+          if (startsWith(fmt, "A design") || startsWith(fmt, "The power curve") || startsWith(fmt, "If the true effect")) {
+            point <<- values[[if (i == 4) 1 else 2]]
+            reported <<- values[[if (i == 4) 2 else 3]]
+          }
+          if (startsWith(fmt, "To evaluate")) hypothesis <<- values[[1]]
+          if (startsWith(fmt, "If the null")) null <<- values[[1]]
+          if (startsWith(fmt, "An approximate")) caption <<- values[[1]]
+          sprintf(fmt, ...)
+        }
+        environment(explain) <- lookup
+        host <- new.env()
+        html <- new.env()
+        makeActiveBinding("text", function(value) {
+          expect_length(value, 1L)
+          stop(structure(list(message = "Captured", call = NULL),
+                         class = c("capturedProportionText", "error", "condition")))
+        }, html)
+        host[[elements[[i]]]] <- html
+        host[["powerEStab"]] <- list()
+        tryCatch(explain(host, opts, result, inputs), capturedProportionText = function(e) NULL)
+        expect_false(is.null(point))
+        if (is.null(point)) next
+        expect_identical(as.numeric(sub("^.*</i>", "", point)), h)
+        expect_identical(reported, signif(expected, 3))
+        if (i == 1) expect_match(hypothesis, switch(alternative, two.sided = "h\u2260", less = "h<", greater = "h>"), fixed = TRUE)
+        if (i == 3) {
+          expect_length(caption, 1L)
+          expect_identical(sign(as.numeric(sub("^.*</i>", "", caption))), if (direction == "less") -1 else 1)
+        }
+        if (i == 4) expect_match(null, switch(alternative, two.sided = "h=", less = "h\u2265", greater = "h\u2264"), fixed = TRUE)
+      }
+    }
+  }
+})
+
+test_that("one-proportion distribution plots preserve signed shifts and the correct rejection tail", {
+  explain <- jaspPower:::.preparePowerDistTest1P
+  lookup <- new.env(parent = environment(explain))
+  state <- NULL
+  lookup$.plotPowerDist <- function(options, state) state
+  environment(explain) <- lookup
+  for (alternative in c("two.sided", "less", "greater")) for (p1 in c(.2, .8)) {
+    inputs <- list(n = 40, p0 = .5, p1 = p1, pow = .8, alpha = .05, alt = alternative)
+    opts <- list(calculation = "power", effectDirection = if (p1 < .5) "less" else "greater")
+    result <- jaspPower:::.computeTest1P(NULL, opts, inputs)
+    host <- new.env()
+    host[["powerDist"]] <- new.env()
+    explain(host, opts, result, inputs)
+    state <- host[["powerDist"]]$plotObject
+    h <- 2 * (asin(sqrt(p1)) - asin(sqrt(.5)))
+    curve <- subset(state$curves, group == "Alt")
+    expect_lt(abs(curve$x[which.max(curve$ymax)] - h), max(diff(curve$x)) * 1.01)
+    critical <- stats::qnorm(1 - .05 / if (alternative == "two.sided") 2 else 1) / sqrt(40)
+    if (alternative == "less") {
+      expect_equal(state$rect$x1, -critical)
+      expect_gt(state$rect$x2, max(state$lims$xlim))
+    } else if (alternative == "greater") {
+      expect_equal(state$rect$x2, critical)
+      expect_lt(state$rect$x1, min(state$lims$xlim))
+    } else {
+      expect_equal(state$rect$x1, -critical)
+      expect_equal(state$rect$x2, critical)
     }
   }
 })

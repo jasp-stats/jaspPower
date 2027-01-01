@@ -1,6 +1,8 @@
 # jaspPower (development version)
 
 ## Fixed
+- Translate one-sample proportion explanations as complete sentences, preserve signed effects and selected two-sided direction, and show one approximate half-power point.
+- Plot signed one-sample proportion effects with the correct lower-tail criterion and non-rejection region. Main power calculations are unchanged.
 - Describe rounded two-sample variance power as an approximation at the displayed ratio and actual group sizes, without exact interval or minimum-design claims.
 - Preserve near-null variance-ratio directions and unrounded values in two-sample variance explanations, and report conservative power bounds for the actual group sizes.
 - Describe numerical 50% power points as approximate instead of exact miss-detection intervals.
