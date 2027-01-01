@@ -911,6 +911,9 @@ test_that("one-proportion distribution plots preserve signed shifts and the corr
     h <- 2 * (asin(sqrt(p1)) - asin(sqrt(.5)))
     curve <- subset(state$curves, group == "Alt")
     expect_lt(abs(curve$x[which.max(curve$ymax)] - h), max(diff(curve$x)) * 1.01)
+    expect_equal(curve$ymax, stats::dnorm(curve$x, mean = h, sd = 1 / sqrt(40)))
+    nullCurve <- subset(state$curves, group == "Null")
+    expect_equal(nullCurve$ymax, stats::dnorm(nullCurve$x, mean = 0, sd = 1 / sqrt(40)))
     critical <- stats::qnorm(1 - .05 / if (alternative == "two.sided") 2 else 1) / sqrt(40)
     if (alternative == "less") {
       expect_equal(state$rect$x1, -critical)

@@ -788,11 +788,11 @@
     xlims <- c(qnorm(.001, mean = ncp), qnorm(.999)) / sqrt(effN)
   }
 
-  y.max <- dnorm(0) / sqrt(effN)
+  y.max <- dnorm(0) * sqrt(effN)
 
   xx <- seq(xlims[1], xlims[2], len = 100)
-  yy.null <- dnorm(xx * sqrt(effN)) / sqrt(effN)
-  yy.alt <- dnorm(xx * sqrt(effN), mean = ncp) / sqrt(effN)
+  yy.null <- dnorm(xx * sqrt(effN)) * sqrt(effN)
+  yy.alt <- dnorm(xx * sqrt(effN), mean = ncp) * sqrt(effN)
 
   curves <- data.frame(
     x = rep(xx, 2),

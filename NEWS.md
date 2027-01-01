@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Normalize the one-sample proportion demonstration curves as probability densities on the effect-size scale.
 - Translate one-sample proportion explanations as complete sentences, preserve signed effects and selected two-sided direction, and show one approximate half-power point.
 - Plot signed one-sample proportion effects with the correct lower-tail criterion and non-rejection region. Main power calculations are unchanged.
 - Describe rounded two-sample variance power as an approximation at the displayed ratio and actual group sizes, without exact interval or minimum-design claims.
