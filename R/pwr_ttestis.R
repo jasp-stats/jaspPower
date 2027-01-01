@@ -764,13 +764,18 @@
     crit <- qt(p = 1 - alpha, df = df) / sqrt(effN)
   }
 
-  xlims <- c(qt(.001, df), qt(ifelse(d > 1, .999^(d^2), 0.999), df, ncp)) / sqrt(effN)
+  if (d < 0) {
+    xlims <- c(-qt(0.999, df, -ncp), qt(0.999, df)) / sqrt(effN)
+  } else {
+    xlims <- c(qt(.001, df), qt(ifelse(d > 1, .999^(d^2), 0.999), df, ncp)) / sqrt(effN)
+  }
 
-  y.max <- dt(0, df) / sqrt(effN)
+  y.max <- dt(0, df) * sqrt(effN)
 
   xx <- seq(xlims[1], xlims[2], len = 500)
-  yy.null <- dt(xx * sqrt(effN), df) / sqrt(effN)
-  yy.alt <- dt(xx * sqrt(effN), df, ncp) / sqrt(effN)
+  yy.null <- dt(xx * sqrt(effN), df) * sqrt(effN)
+  # Reflect negative noncentralities to avoid cancellation in the t tails.
+  yy.alt <- dt(if (ncp < 0) -xx * sqrt(effN) else xx * sqrt(effN), df, abs(ncp)) * sqrt(effN)
 
   curves <- data.frame(
     x = rep(xx, 2),

@@ -764,7 +764,7 @@
     crit <- qnorm(p = 1 - alpha) / sqrt(n)
   }
 
-  if (lst$es > 0) {
+  if (d > 0) {
     xlims <- c(qnorm(.001), qnorm(.999, mean = ncp)) / sqrt(n)
   } else {
     xlims <- c(qnorm(.001, mean = ncp), qnorm(.999)) / sqrt(n)

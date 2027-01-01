@@ -1217,3 +1217,80 @@ test_that("experimental one-Poisson ES text uses its defined baseline rate", {
     expect_match(host[["curveESText"]][["text"]], "50% power", fixed = TRUE)
   }
 })
+
+test_that("t-test demonstration curves are normalized on the signed effect-size scale", {
+  plotters <- list(jaspPower:::.preparePowerDistTtestOneS,
+                   jaspPower:::.preparePowerDistTtestPS,
+                   jaspPower:::.preparePowerDistTtestIS)
+  for (index in seq_along(plotters)) for (n in c(8, 40)) {
+    for (d in c(-2, -.5, .5)) for (alternative in c("two.sided", "greater")) {
+      plotter <- plotters[[index]]
+      lookup <- new.env(parent = environment(plotter))
+      lookup$.plotPowerDist <- function(options, state) state
+      environment(plotter) <- lookup
+      host <- new.env(); host$powerDist <- new.env()
+      input <- list(n = n, n1 = n, n2 = 2 * n, es = d,
+                    alpha = .05, alt = alternative, pow = .8)
+      # R versions can emit this numerical precision condition
+      # from the noncentral-t quantile. Retain the fixture and validate its
+      # density and CDF mass below; reject any other warning.
+      precisionWarnings <- character()
+      withCallingHandlers(
+        plotter(host, list(calculation = "power"), list(power = .8), input),
+        warning = function(condition) {
+          precisionWarnings <<- c(precisionWarnings, conditionMessage(condition))
+          invokeRestart("muffleWarning")
+        }
+      )
+      expect_true(all(grepl("full precision may not have been achieved in 'pnt{final}'",
+                            precisionWarnings, fixed = TRUE)))
+      state <- host$powerDist$plotObject
+      effectiveN <- if (index == 3) 2 * n / 3 else n
+      df <- if (index == 3) 3 * n - 2 else n - 1
+      expect_gt(diff(state$lims$xlim), 0)
+      expect_lte(state$lims$xlim[1], min(0, d))
+      expect_gte(state$lims$xlim[2], max(0, d))
+      for (group in c("Null", "Alt")) {
+        curve <- state$curves[state$curves$group == group, ]
+        ncp <- if (group == "Null") 0 else d * sqrt(effectiveN)
+        limits <- if (ncp < 0) -rev(state$lims$xlim) else state$lims$xlim
+        mass <- diff(stats::pt(limits * sqrt(effectiveN), df, ncp = abs(ncp)))
+        expect_gte(mass, .998 - 1e-10)
+        # The displayed coordinate is T/sqrt(effectiveN), so its PDF must
+        # integrate to the CDF mass on that same interval.
+        area <- sum(diff(curve$x) * (head(curve$ymax, -1) + tail(curve$ymax, -1)) / 2)
+        expect_equal(area, as.numeric(mass), tolerance = 5e-4)
+      }
+    }
+  }
+})
+
+test_that("z-test demonstration limits use the selected result rather than the input placeholder", {
+  plotter <- jaspPower:::.preparePowerDistZtestOneS
+  lookup <- new.env(parent = environment(plotter))
+  lookup$.plotPowerDist <- function(options, state) state
+  environment(plotter) <- lookup
+  for (d in c(-2, 2)) {
+    host <- new.env(); host$powerDist <- new.env()
+    plotter(host, list(calculation = "effectSize"), list(es = d),
+            list(n = 40, es = -d, alpha = .05, alt = "two.sided", pow = .8))
+    state <- host$powerDist$plotObject
+    expect_lte(state$lims$xlim[1], min(0, d))
+    expect_gte(state$lims$xlim[2], max(0, d))
+    for (center in c(0, d)) {
+      expect_gte(diff(stats::pnorm(state$lims$xlim, mean = center, sd = 1 / sqrt(40))), .998)
+    }
+  }
+})
+
+test_that("mean-test distribution axes describe signed effects", {
+  state <- list(curves = data.frame(x = c(-1, 0, 0, 1), ymin = 0,
+                                   ymax = c(.1, .4, .4, .1), group = rep(c("Null", "Alt"), each = 2)),
+                rect = data.frame(x1 = -.5, x2 = .5, y1 = 0, y2 = .5),
+                lims = data.frame(xlim = c(-1, 1), ylim = c(0, .5)))
+  for (test in c("oneSampleTTest", "pairedSamplesTTest", "independentSamplesTTest", "oneSampleZTest")) {
+    plot <- jaspPower:::.plotPowerDist(list(test = test, alternative = "twoSided"), state)
+    expect_match(plot$labels$x, "\u03B4", fixed = TRUE)
+    expect_false(grepl("|", plot$labels$x, fixed = TRUE))
+  }
+})
