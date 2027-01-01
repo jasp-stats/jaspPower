@@ -270,7 +270,7 @@ test_that("z and one-sample and paired t-test distributions translate complete e
         result <- list(n = 21, es = .54321, power = .82)
         inputs <- list(n = 20, es = .43219, pow = .8, alpha = .05, alt = alternative)
         explain(host, list(calculation = calculation), result, inputs)
-        expect_length(keys, 7L)
+        expect_length(keys, 6L)
         expect_false("estimated" %in% keys)
         expect_false(any(grepl("one-sided|two-sided|criterion|criteria|a sample size|pairs", fragments)))
         expect_true(any(grepl(if (alternative == "two.sided") "two-sided test" else "one-sided test", keys, fixed = TRUE)))
@@ -559,10 +559,10 @@ test_that("independent t-test explanations translate whole sentences for both gr
         host[[elements[[i]]]] <- html
         host[["powerEStab"]] <- list()
         tryCatch(explain(host, options, result, inputs), capturedIndependentText = function(e) NULL)
-        expect_length(keys, c(2L, 7L, 2L, 1L)[[i]])
+        expect_length(keys, c(2L, 6L, 2L, 1L)[[i]])
         if (i == 3) expect_true(any(grepl("approximate effect size", keys, fixed = TRUE)))
         expect_false(any(grepl("sample size|one-sided|two-sided|criterion|criteria|have power|sufficiently sensitive", fragments)))
-        expect_identical(grepl("|\u03B4|", captured$text, fixed = TRUE), alternative == "two.sided")
+        expect_identical(grepl("|\u03B4|", captured$text, fixed = TRUE), alternative == "two.sided" && i != 2)
         expect_match(captured$text, if (n1 == n2) "in each group" else paste0(n1, " and ", n2), fixed = TRUE)
       }
     }
@@ -574,21 +574,20 @@ test_that("independent t-test distribution text reports power for the displayed 
   on.exit(options(previous))
   explain <- jaspPower:::.populateDistTextTtestIS
   lookup <- new.env(parent = environment(explain))
-  reported <- minimumPercent <- displayedEffect <- NULL
+  reported <- displayedEffect <- NULL
   lookup$gettext <- function(message) message
   lookup$gettextf <- function(fmt, ...) {
     values <- list(...)
-    if (startsWith(fmt, "On the other hand")) {
-      minimumPercent <<- tail(values, 1)[[1]]
-      displayedEffect <<- if (length(values) == 4) values[[2]] else as.numeric(sub("^.*</i>", "", values[[1]]))
+    if (startsWith(fmt, "If the true effect size is")) {
+      displayedEffect <<- as.numeric(sub("^.*</i>", "", values[[1]]))
+      reported <<- values[[2]]
     }
-    if (startsWith(fmt, "The design's power")) reported <<- tail(values, 1)[[1]]
     sprintf(fmt, ...)
   }
   environment(explain) <- lookup
   for (groupRatio in c(1, 1.5)) for (alternative in c("two.sided", "greater")) {
     for (effect in c(.001, .45678)) {
-      reported <- minimumPercent <- displayedEffect <- NULL
+      reported <- displayedEffect <- NULL
       inputs <- list(n1 = 20, n2 = ceiling(20 * groupRatio), n_ratio = groupRatio,
                      es = effect, pow = .8, alpha = .05, alt = alternative)
       options <- list(calculation = "sampleSize")
@@ -604,7 +603,7 @@ test_that("independent t-test distribution text reports power for the displayed 
       expect_null(problem)
       if (!is.null(problem)) next
       expect_equal(reported, round(expected, 3))
-      expect_lte(minimumPercent / 100, expected + 1e-12)
+      expect_lte(abs(reported - expected), .0005 + 1e-12)
       expect_identical(displayedEffect, effect)
     }
   }
@@ -1312,5 +1311,49 @@ test_that("distribution explanations match the number of criteria without fixed 
     expect_match(text, if (alternative == "two.sided") "The vertical dashed lines show the criteria" else "The vertical dashed line shows the criterion", fixed = TRUE)
     expect_false(grepl("(left)", text, fixed = TRUE))
     expect_false(grepl("(right)", text, fixed = TRUE))
+  }
+})
+
+test_that("mean demonstrations report pointwise rejection without false correct-detection claims", {
+  previous <- options(OutDec = ".")
+  on.exit(options(previous))
+  explainers <- list(jaspPower:::.populateDistTextZtestOneS,
+                     jaspPower:::.populateDistTextTtestOneS,
+                     jaspPower:::.populateDistTextTtestPS,
+                     jaspPower:::.populateDistTextTtestIS)
+  for (index in seq_along(explainers)) for (d in c(-.5, -.004)) {
+    for (alternative in c("two.sided", "greater")) for (calculation in c("power", "sampleSize", "effectSize", "alpha")) {
+      explain <- explainers[[index]]
+      lookup <- new.env(parent = environment(explain))
+      calls <- list()
+      lookup$gettextf <- function(fmt, ...) {
+        calls[[length(calls) + 1L]] <<- list(key = fmt, values = list(...))
+        sprintf(fmt, ...)
+      }
+      environment(explain) <- lookup
+      host <- new.env(); host$distText <- new.env()
+      input <- list(n = 20, n1 = 20, n2 = 30, n_ratio = 1.5,
+                    es = if (calculation == "effectSize") -d else d,
+                    alpha = .05, alt = alternative, pow = .8)
+      result <- list(n = 24, n1 = 24, n2 = 36, es = d, alpha = .01, power = .999)
+      explain(host, list(calculation = calculation), result, input)
+      text <- host$distText$text
+      point <- paste0("<i>\u03B4=</i>", d)
+      expect_match(text, point, fixed = TRUE)
+      expect_false(grepl(paste0("|\u03B4|=</i>", d), text, fixed = TRUE))
+      expect_false(grepl("correctly claim", text, fixed = TRUE))
+      expect_false(grepl("at least", text, fixed = TRUE))
+      n <- if (calculation == "sampleSize") result$n else input$n
+      alpha <- if (calculation == "alpha") result$alpha else input$alpha
+      expectedPower <- if (index == 1) pwr::pwr.norm.test(n = n, d = d, sig.level = alpha, alternative = alternative)$power else if (index == 4)
+        jaspPower:::.pwrT2NTest(n1 = if (calculation == "sampleSize") result$n1 else input$n1,
+                             n2 = if (calculation == "sampleSize") result$n2 else input$n2,
+                             d = d, sig.level = alpha, alternative = alternative)$power else
+        pwr::pwr.t.test(n = n, d = d, sig.level = alpha, alternative = alternative,
+                        type = if (index == 2) "one.sample" else "paired")$power
+      claim <- Filter(function(call) startsWith(call$key, "If the true effect size is"), calls)[[1]]
+      expect_identical(claim$values[[1]], point)
+      expect_equal(claim$values[[2]], round(expectedPower, 3))
+    }
   }
 })

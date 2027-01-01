@@ -863,9 +863,8 @@
   d <- ifelse(calc == "effectSize", r$es, lst$es)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
-  effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
-  effectMagnitude <- if (alt == "two.sided") abs(d) else d
   power <- .pwrT2NTest(n1 = n1, n2 = n2, d = d, sig.level = alpha, alternative = alt)$power
+  displayedPower <- if (round(power, 3) == 1) paste0(">", .powerExactNumberText(.999)) else round(power, 3)
 
   if (n1 == n2) {
     sampleSizeText <- gettextf("Both assume a sample size of %1$s in each group.", n1)
@@ -890,8 +889,8 @@
     "</p><p>", criterionText, " ", rejectionText, " ",
     gettextf("If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time.", nullText, 100 * alpha),
     "</p><p>",
-    gettextf("On the other hand, if %1$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time.", paste0("<i>", effectSymbol, "\u2265</i>", .powerExactNumberText(effectMagnitude)), paste0("<i>", effectSymbol, "></i>0"), 100 * min(.999, floor(power * 1000) / 1000)),
-    " ", gettextf("The design's power for detecting effects of %1$s is thus %2$s.", paste0("<i>", effectSymbol, "\u2265</i>", .powerExactNumberText(effectMagnitude)), if (round(power, 3) == 1) paste0(">", .powerExactNumberText(.999)) else round(power, 3)),
+    gettextf("If the true effect size is %1$s, the probability of rejecting the null hypothesis is approximately %2$s.",
+             paste0("<i>\u03B4=</i>", .powerExactNumberText(d)), displayedPower),
     "</p>"
   )
 

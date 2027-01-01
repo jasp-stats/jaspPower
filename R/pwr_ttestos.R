@@ -302,22 +302,14 @@
   calc <- options[["calculation"]]
   n <- ifelse(calc == "sampleSize", r$n, lst$n)
   d <- ifelse(calc == "effectSize", r$es, lst$es)
-  d <- round(d, 2)
-  power <- ifelse(calc == "power", r$power, lst$pow)
   alpha <- ifelse(calc == "alpha", r$alpha, lst$alpha)
   alt <- lst$alt
   effectSymbol <- if (alt == "two.sided") "|\u03B4|" else "\u03B4"
-  power <- ifelse(calc == "power",
-    r$power,
-    ifelse(calc == "sampleSize",
-      pwr::pwr.t.test(n = n, d = d, sig.level = alpha, alternative = alt, type = "one.sample")$power,
-      lst$pow
-    )
-  )
+  power <- pwr::pwr.t.test(n = n, d = d, sig.level = alpha, alternative = alt, type = "one.sample")$power
+  displayedPower <- if (round(power, 3) == 1) paste0(">", .powerExactNumberText(.999)) else round(power, 3)
 
   if (alt == "two.sided") {
     null_text <- paste0("<i>", effectSymbol, "=</i>0,")
-    alt_text <- paste0("<i>", effectSymbol, "\u2265</i>")
     criterionText <- gettextf(
       "The vertical dashed lines show the criteria we would set for a two-sided test with %1$s.",
       paste0("<i>\u03B1=</i>", alpha)
@@ -325,7 +317,6 @@
     rejectionText <- gettext("When the observed effect size is far enough away from 0 to be more extreme than the criteria we say we 'reject' the null hypothesis.")
   } else {
     null_text <- paste0("<i>", effectSymbol, "\u2264</i>0,")
-    alt_text <- paste0("<i>", effectSymbol, "\u2265</i>")
     criterionText <- gettextf(
       "The vertical dashed line shows the criterion we would set for a one-sided test with %1$s.",
       paste0("<i>\u03B1=</i>", alpha)
@@ -337,7 +328,7 @@
     "<p>",
     gettextf(
       "The figure above shows two sampling distributions: the sampling distribution of the <i>estimated</i> effect size when %1$s, and when %2$s.",
-      paste0("<i>", effectSymbol, "=</i>0"), paste0("<i>", effectSymbol, "=</i>", d)
+      "<i>\u03B4=</i>0", paste0("<i>\u03B4=</i>", .powerExactNumberText(d))
     ),
     " ",
     gettextf("Both assume a sample size of %1$s.", n),
@@ -348,15 +339,8 @@
       null_text, 100 * alpha
     ),
     "</p><p>",
-    gettextf(
-      "On the other hand, if %1$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time.",
-      paste0("<i>", effectSymbol, "\u2265</i>", d), paste0("<i>", effectSymbol, "></i>0"), 100 * round(power, 3)
-    ),
-    " ",
-    gettextf(
-      "The design's power for detecting effects of %1$s is thus %2$s.",
-      paste0(alt_text, d), round(power, 3)
-    ),
+    gettextf("If the true effect size is %1$s, the probability of rejecting the null hypothesis is approximately %2$s.",
+             paste0("<i>\u03B4=</i>", .powerExactNumberText(d)), displayedPower),
     "</p>"
   )
 
