@@ -1,6 +1,7 @@
 # jaspPower (development version)
 
 ## Fixed
+- Use the defined baseline-rate variable in the experimental one-Poisson half-power text helper call.
 - Prepare complete translatable Poisson explanations, correct text-only ratio null values and remove copied proportion wording. The Poisson UI choices remain disabled; numerical implementations and existing dispatch are unchanged.
 - Keep mathematical Bayes-factor notation out of translation lookups while retaining translatable report prose and prior parameter descriptions.
 - Respect the configured decimal mark in the small-probability bound in Bayes-factor reports.

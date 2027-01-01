@@ -286,7 +286,7 @@
   alt <- lst$alt
 
   effectText <- paste0("<i>(\u03BB\u2081-\u03BB\u2080)/\u221A\u03BB\u2081=</i>", .powerExactNumberText((lambda1 - lambda0) / sqrt(lambda1)))
-  l50 <- .pwrPoisTest(t = t, n = n, lambda0 = p0, sig.level = alpha, power = .5, alternative = alt)$lambda1
+  l50 <- .pwrPoisTest(t = t, n = n, lambda0 = lambda0, sig.level = alpha, power = .5, alternative = alt)$lambda1
   d50 <- (l50 - lambda0) / sqrt(l50)
 
   curveText <- gettextf(

@@ -1237,3 +1237,22 @@ test_that("experimental two-Poisson distribution text uses one as the rate-ratio
     expect_false(grepl("\u03BB\u2081/\u03BB\u2082=</i>0", host[["distText"]][["text"]], fixed = TRUE))
   }
 })
+
+test_that("experimental one-Poisson ES text uses its defined baseline rate", {
+  explain <- jaspPower:::.populatePowerCurveESTextTest1Pois
+  lookup <- new.env(parent = environment(explain))
+  lookup$gettext <- function(message) message
+  lookup$gettextf <- function(fmt, ...) sprintf(fmt, ...)
+  environment(explain) <- lookup
+  for (alternative in c("two.sided", "less", "greater")) {
+    host <- new.env()
+    host[["curveESText"]] <- new.env()
+    inputs <- list(n = 20, t1 = 2, p0 = 1, p1 = 2, pow = .8, alpha = .05, alt = alternative)
+    problem <- tryCatch({explain(host, list(calc = "power"), list(power = .8), inputs); NULL},
+                        error = function(e) conditionMessage(e))
+    expect_null(problem)
+    if (!is.null(problem)) next
+    expect_length(host[["curveESText"]][["text"]], 1L)
+    expect_match(host[["curveESText"]][["text"]], "50% power", fixed = TRUE)
+  }
+})
