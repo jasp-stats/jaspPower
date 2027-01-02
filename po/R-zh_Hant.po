@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspPower 0.96.1\n"
 "POT-Creation-Date: 2026-12-12 03:40\n"
-"PO-Revision-Date: 2026-12-24 09:51+0000\n"
+"PO-Revision-Date: 2027-01-02 11:13+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/jasp/jasppower-r/zh_Hant/>\n"
@@ -139,7 +139,7 @@ msgid "Sample size is not available."
 msgstr "至少 %s 的樣本數"
 
 msgid "%1$s: %2$s"
-msgstr "%1$s：%2$s"
+msgstr "%1$s: %2$s"
 
 #, fuzzy
 msgid "Error:"
@@ -291,7 +291,7 @@ msgid "SD Difference"
 msgstr "標準差差"
 
 msgid "SE"
-msgstr "標準誤"
+msgstr "標準誤（SE）"
 
 msgid "Group 1"
 msgstr "組 1"
@@ -357,8 +357,9 @@ msgstr "分組變項"
 msgid "The grouping variable must contain exactly two observed groups."
 msgstr "分組變數必須恰好包含兩個觀測組。"
 
+#, fuzzy
 msgid "%1$s by %2$s"
-msgstr "%1$s 按 %2$s"
+msgstr "%1$s 乘以 %2$s"
 
 msgid "First variable"
 msgstr "第一個變數"
