@@ -10,7 +10,7 @@ msgstr ""
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jasppower-"
 "qml/sv/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"PO-Revision-Date: 2027-01-02 09:16+0000\n"
+"PO-Revision-Date: 2027-01-02 09:21+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -27,7 +27,7 @@ msgstr "Statistiskt test:"
 
 msgctxt "Power|"
 msgid "Parameters"
-msgstr ""
+msgstr "Parametrar"
 
 msgctxt "Power|"
 msgid "I want to calculate the ..."
@@ -127,7 +127,7 @@ msgstr "Stickprovsstorlek per grupp:"
 
 msgctxt "Power|"
 msgid "N"
-msgstr ""
+msgstr "N"
 
 msgctxt "Power|"
 msgid "Sample size ratio:"
@@ -167,7 +167,7 @@ msgstr "Teststyrkekurva efter N"
 
 msgctxt "Power|"
 msgid "Explanatory text"
-msgstr ""
+msgstr "Förklarande text"
 
 msgctxt "Power|"
 msgid "Data Generation"
@@ -199,7 +199,7 @@ msgstr "s₁"
 
 msgctxt "Power|"
 msgid "σ"
-msgstr ""
+msgstr "σ"
 
 msgctxt "Power|"
 msgid "σ₀"
@@ -283,7 +283,7 @@ msgstr ""
 
 msgctxt "BayesFactorDesign|"
 msgid "Statistical test:"
-msgstr ""
+msgstr "Statistiskt test:"
 
 msgctxt "BayesFactorDesign|"
 msgid ""
@@ -357,11 +357,11 @@ msgstr ""
 
 msgctxt "BayesFactorDesign|"
 msgid "Parameters"
-msgstr ""
+msgstr "Parametrar"
 
 msgctxt "BayesFactorDesign|"
 msgid "Sample Size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "BayesFactorDesign|"
 msgid "Sample size in group 1:"
@@ -369,11 +369,11 @@ msgstr "Stickprovsstorlek i grupp 1:"
 
 msgctxt "BayesFactorDesign|"
 msgid "Sample size:"
-msgstr ""
+msgstr "Stickprovsstorlek:"
 
 msgctxt "BayesFactorDesign|"
 msgid "N"
-msgstr ""
+msgstr "N"
 
 msgctxt "BayesFactorDesign|"
 msgid ""
@@ -495,7 +495,7 @@ msgstr ""
 
 msgctxt "BayesFactorDesign|"
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 msgctxt "BayesFactorDesign|"
 msgid "Generate R code"
@@ -563,7 +563,7 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Statistical test:"
-msgstr ""
+msgstr "Statistiskt test:"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -575,43 +575,44 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Independent Samples T-Test"
-msgstr ""
+msgstr "t-test för oberoende stickprov"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Paired Samples T-Test"
-msgstr ""
+msgstr "t-test för parade stickprov"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "One Sample T-Test"
-msgstr ""
+msgstr "t-test för ett stickprov"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Independent Samples Z-Test"
-msgstr ""
+msgstr "z-test för oberoende stickprov"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Paired Samples Z-Test"
-msgstr ""
+msgstr "z-test för parade stickprov"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "One Sample Z-Test"
-msgstr ""
+msgstr "z-test för ett stickprov"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "General (z-approximation)"
-msgstr ""
+msgstr "Allmänt (z-approximation)"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Explanatory notes"
-msgstr ""
+msgstr "Förklarande anmärkningar"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Append brief interpretation notes to each displayed Bayesian result."
 msgstr ""
+"Lägg till korta tolkningsanmärkningar till varje visat bayesianskt resultat."
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Generate report"
-msgstr ""
+msgstr "Generera rapport"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -623,17 +624,19 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "LaTeX formatted output"
-msgstr ""
+msgstr "LaTeX-formaterade resultat"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
 "Format the generated report with LaTeX notation for use in manuscripts and "
 "preregistrations."
 msgstr ""
+"Formatera den genererade rapporten med LaTeX-notation för användning i "
+"manuskript och förhandsregistreringar."
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Parameters"
-msgstr ""
+msgstr "Parametrar"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Tables"
@@ -641,11 +644,11 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Design Results"
-msgstr ""
+msgstr "Designresultat"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Design summary"
-msgstr ""
+msgstr "Designsammanfattning"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -668,7 +671,7 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Decision probabilities"
-msgstr ""
+msgstr "Beslutssannolikheter"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -680,7 +683,7 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Design specification"
-msgstr ""
+msgstr "Designspecifikation"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -735,7 +738,7 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Decision Probability"
-msgstr ""
+msgstr "Beslutssannolikhet"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
@@ -755,17 +758,19 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Combine H₁ and H₀"
-msgstr ""
+msgstr "Kombinera H₁ och H₀"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid ""
 "Display curves for the H₁ and H₀ design priors in one figure instead of "
 "separate figures."
 msgstr ""
+"Visa kurvor för designpriorerna under H₁ och H₀ i en enda figur i stället "
+"för separata figurer."
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Generate R Code"
@@ -878,15 +883,15 @@ msgstr "Högsta antal integrationspunkter som används av den numeriska rutinen.
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Curve points:"
-msgstr ""
+msgstr "Kurvpunkter:"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "N"
-msgstr ""
+msgstr "N"
 
 msgctxt "BayesFactorSequentialDesign|"
 msgid "Number of points used to draw probability and prior curves."
-msgstr ""
+msgstr "Antal punkter som används för att rita sannolikhets- och priorkurvor."
 
 msgctxt "GroupSequentialDesign|"
 msgid "Design type:"
@@ -894,7 +899,7 @@ msgstr "Designtyp:"
 
 msgctxt "GroupSequentialDesign|"
 msgid "One-sided"
-msgstr ""
+msgstr "Ensidig"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Two-sided symmetric"
@@ -920,7 +925,7 @@ msgstr ""
 
 msgctxt "GroupSequentialDesign|"
 msgid "Explanatory text"
-msgstr ""
+msgstr "Förklarande text"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Display a short explanation of the design."
@@ -928,7 +933,7 @@ msgstr "Visa en kort förklaring av designen."
 
 msgctxt "GroupSequentialDesign|"
 msgid "Parameters"
-msgstr ""
+msgstr "Parametrar"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Boundaries"
@@ -940,11 +945,11 @@ msgstr ""
 
 msgctxt "GroupSequentialDesign|"
 msgid "Design Results"
-msgstr ""
+msgstr "Designresultat"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Design summary"
-msgstr ""
+msgstr "Designsammanfattning"
 
 msgctxt "GroupSequentialDesign|"
 msgid ""
@@ -967,7 +972,7 @@ msgstr ""
 
 msgctxt "GroupSequentialDesign|"
 msgid "Look-by-Look Results"
-msgstr ""
+msgstr "Resultat per interimsanalys"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Look schedule and stopping boundaries"
@@ -1002,7 +1007,7 @@ msgstr "Designfigurer"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Stopping boundaries"
-msgstr ""
+msgstr "Stoppgränser"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Display stopping boundaries across analyses."
@@ -1022,7 +1027,7 @@ msgstr ""
 
 msgctxt "GroupSequentialDesign|"
 msgid "Generate R code"
-msgstr ""
+msgstr "Generera R-kod"
 
 msgctxt "GroupSequentialDesign|"
 msgid "Display copyable R code for the current settings."
@@ -1096,7 +1101,7 @@ msgstr "Parametervärde som anges av nollhypotesen."
 
 msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Hypothesized proportion"
-msgstr ""
+msgstr "Hypotetisk andel"
 
 msgctxt "BayesFactorAnalysisPriorSection|"
 msgid "Proportion specified by the null hypothesis for the binomial test."
@@ -1287,7 +1292,7 @@ msgstr ""
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "Effect size"
-msgstr ""
+msgstr "Effektstorlek"
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid ""
@@ -1307,7 +1312,7 @@ msgstr "Medelfel för den observerade effektskattningen."
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "t"
-msgstr ""
+msgstr "t"
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "Observed t statistic used to compute the observed Bayes factor."
@@ -1317,7 +1322,7 @@ msgstr ""
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "Cohen's d"
-msgstr ""
+msgstr "Cohens d"
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid ""
@@ -1396,7 +1401,7 @@ msgstr "Observerad standardavvikelse för de parade skillnaderna."
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "Sample size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "BayesFactorAnalysisSection|"
 msgid "Observed sample size used to compute the observed Bayes factor."
@@ -1527,7 +1532,7 @@ msgstr "Värde i den valda variabeln som räknas som ett lyckat utfall."
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Distribution:"
-msgstr ""
+msgstr "Fördelning:"
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Point proportion"
@@ -1535,7 +1540,7 @@ msgstr "Punktandel"
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Beta prior"
-msgstr ""
+msgstr "Betaprior"
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Design proportion:"
@@ -1543,11 +1548,11 @@ msgstr "Designandel:"
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Beta prior successes:"
-msgstr ""
+msgstr "Betaprior, lyckade utfall:"
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Beta prior failures:"
-msgstr ""
+msgstr "Betaprior, misslyckade utfall:"
 
 msgctxt "BayesFactorBinomialDesignPriorGroup|"
 msgid "Lower truncation:"
@@ -1563,7 +1568,7 @@ msgstr "Beräkningsmål"
 
 msgctxt "BayesFactorCalculationControls|"
 msgid "I want to calculate the ..."
-msgstr ""
+msgstr "Jag vill beräkna …"
 
 msgctxt "BayesFactorCalculationControls|"
 msgid ""
@@ -1581,7 +1586,7 @@ msgstr "Största stickprovsstorlek"
 
 msgctxt "BayesFactorCalculationControls|"
 msgid "Sample Size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "BayesFactorCalculationControls|"
 msgid "Pr(Conclusive evidence)"
@@ -1702,7 +1707,7 @@ msgstr ""
 
 msgctxt "BayesFactorCalculationControls|"
 msgid "Fisher's z"
-msgstr ""
+msgstr "Fishers z"
 
 msgctxt "BayesFactorCalculationControls|"
 msgid "logOR"
@@ -1746,7 +1751,7 @@ msgstr ""
 
 msgctxt "BayesFactorContinuousDesignPriorGroup|"
 msgid "Distribution:"
-msgstr ""
+msgstr "Fördelning:"
 
 msgctxt "BayesFactorContinuousDesignPriorGroup|"
 msgid "Point"
@@ -1774,7 +1779,7 @@ msgstr "Designprior"
 
 msgctxt "BayesFactorDesignPriorSection|"
 msgid "Prior Under H₀"
-msgstr ""
+msgstr "Prior under H₀"
 
 msgctxt "BayesFactorDesignPriorSection|"
 msgid ""
@@ -1823,7 +1828,7 @@ msgstr "Övre trunkeringspunkt för den betafördelade designpriorn under H₀."
 
 msgctxt "BayesFactorDesignPriorSection|"
 msgid "Prior Under H₁"
-msgstr ""
+msgstr "Prior under H₁"
 
 msgctxt "BayesFactorDesignPriorSection|"
 msgid ""
@@ -1872,7 +1877,7 @@ msgstr "Övre trunkeringspunkt för den betafördelade designpriorn under H₁."
 
 msgctxt "BayesFactorPlotSettings|"
 msgid "Settings"
-msgstr ""
+msgstr "Inställningar"
 
 msgctxt "BayesFactorPlotSettings|"
 msgid ""
@@ -1882,7 +1887,7 @@ msgstr "Välj färgpalett för evidensutfall och designpriorer i diagram."
 
 msgctxt "BayesFactorPlotSettings|"
 msgid "Legend position"
-msgstr ""
+msgstr "Teckenförklaringens placering"
 
 msgctxt "BayesFactorPlotSettings|"
 msgid "Choose where the plot legend is shown."
@@ -1918,7 +1923,7 @@ msgstr "Färgpalett"
 
 msgctxt "BayesFactorPriorPlot|"
 msgid "Prior Distribution"
-msgstr ""
+msgstr "Priorfördelning"
 
 msgctxt "BayesFactorPriorPlot|"
 msgid "Design prior distribution"
@@ -2068,7 +2073,7 @@ msgstr "Största stickprovsstorlek i grupp 1:"
 
 msgctxt "BayesFactorSequentialParameterControls|"
 msgid "Maximum sample size:"
-msgstr ""
+msgstr "Största stickprovsstorlek:"
 
 msgctxt "BayesFactorSequentialParameterControls|"
 msgid ""
@@ -2116,11 +2121,13 @@ msgstr ""
 
 msgctxt "BayesFactorSequentialParameterControls|"
 msgid "Allocation ratio (N₂/N₁):"
-msgstr ""
+msgstr "Tilldelningskvot (N₂/N₁):"
 
 msgctxt "BayesFactorSequentialParameterControls|"
 msgid "Ratio of the sample size in group 2 to the sample size in group 1."
 msgstr ""
+"Kvoten mellan stickprovsstorleken i grupp 2 och stickprovsstorleken i grupp "
+"1."
 
 msgctxt "BayesFactorSequentialSearchBounds|"
 msgid "Sample Size Search"
@@ -2205,7 +2212,7 @@ msgstr "Övre:"
 
 msgctxt "BayesFactorTSearchRangeControls|"
 msgid "max"
-msgstr ""
+msgstr "max"
 
 msgctxt "BayesFactorTSearchRangeControls|"
 msgid "Upper bound of the custom integration range for t-test calculations."
@@ -2222,7 +2229,7 @@ msgstr "γ"
 
 msgctxt "GroupSequentialBoundaryControls|"
 msgid "ρ"
-msgstr ""
+msgstr "ρ"
 
 msgctxt "GroupSequentialBoundaryControls|"
 msgid "Parameter"
@@ -2356,7 +2363,7 @@ msgstr "p₁ - p₂"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "RR"
-msgstr ""
+msgstr "RR"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "OR"
@@ -2462,11 +2469,11 @@ msgstr "Felrisker"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Type I error rate:"
-msgstr ""
+msgstr "Risk för typ I-fel:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "α"
-msgstr ""
+msgstr "α"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid ""
@@ -2664,7 +2671,7 @@ msgstr "Händelsesannolikhet i grupp 1:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "p₁"
-msgstr ""
+msgstr "p₁"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Event probability in group 1 under the alternative hypothesis."
@@ -2676,7 +2683,7 @@ msgstr "Händelsesannolikhet i grupp 2:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "p₂"
-msgstr ""
+msgstr "p₂"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Event probability in group 2 under the alternative hypothesis."
@@ -2876,7 +2883,7 @@ msgstr "Ts"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "T"
-msgstr ""
+msgstr "T"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid ""
@@ -2915,7 +2922,7 @@ msgstr "Parameter för inträdestakt:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "γ"
-msgstr ""
+msgstr "γ"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid ""
@@ -2982,11 +2989,11 @@ msgstr "Bernstein–Lagakos"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Look Schedule"
-msgstr ""
+msgstr "Analysschema"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Number of looks:"
-msgstr ""
+msgstr "Antal analyser:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Number of planned analyses, including the final analysis."
@@ -2994,15 +3001,15 @@ msgstr "Antal planerade analyser, inklusive slutanalysen."
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Look schedule:"
-msgstr ""
+msgstr "Analysschema:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Equally spaced information"
-msgstr ""
+msgstr "Jämnt fördelade informationsmängder"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Custom information fractions"
-msgstr ""
+msgstr "Anpassade informationsandelar"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid ""
@@ -3014,7 +3021,7 @@ msgstr ""
 
 msgctxt "GroupSequentialParameterControls|"
 msgid "Information fractions:"
-msgstr ""
+msgstr "Informationsandelar:"
 
 msgctxt "GroupSequentialParameterControls|"
 msgid ""
