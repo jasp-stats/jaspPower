@@ -1,0 +1,2096 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspPower 0.98.1.3\n"
+"POT-Creation-Date: 2027-01-02 03:35\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Bayes Factor Design"
+msgstr "Design med bayesfaktor"
+
+msgid "Bayes Factor Evidence Probabilities"
+msgstr "Evidenssannolikheter för bayesfaktor"
+
+msgid "Design Specification"
+msgstr "Designspecifikation"
+
+msgid "Target conclusive evidence probability is not reached within the selected sample-size range."
+msgstr "Målsannolikheten för avgörande evidens nås inte inom det valda intervallet för stickprovsstorlek."
+
+msgid "Unable to compute Bayes factor design: %1$s"
+msgstr "Det gick inte att beräkna designen med bayesfaktor: %1$s"
+
+msgid "Due to rounding of the sample size, Pr(Conclusive Evidence) can deviate from the target probability."
+msgstr "På grund av avrundning av stickprovsstorleken kan Pr(avgörande evidens) avvika från målsannolikheten."
+
+msgid "For independent samples, N₁ is the sample size in group 1 and N₂ is rounded up from the requested N₂/N₁ sample-size ratio. The z-test calculations use the exact ratio, so the rounded-up group sizes provide at least the evaluated information."
+msgstr "För oberoende stickprov är N₁ stickprovsstorleken i grupp 1 och N₂ avrundas uppåt utifrån den begärda kvoten N₂/N₁ mellan stickprovsstorlekarna. Z-testberäkningarna använder den exakta kvoten, så de uppåt avrundade gruppstorlekarna ger minst den utvärderade informationsmängden."
+
+msgid "For independent samples, N₁ is the sample size in group 1 and N₂ is rounded up from the requested N₂/N₁ sample-size ratio."
+msgstr "För oberoende stickprov är N₁ stickprovsstorleken i grupp 1 och N₂ avrundas uppåt utifrån den begärda kvoten N₂/N₁ mellan stickprovsstorlekarna."
+
+msgid "Computed"
+msgstr "Beräknad"
+
+msgid "User Defined"
+msgstr "Användardefinierad"
+
+msgid "Design Prior"
+msgstr "Designprior"
+
+msgid "Evidence Threshold"
+msgstr "Evidenströskel"
+
+msgid "Target Probability"
+msgstr "Målsannolikhet"
+
+msgid "Achieved Probability"
+msgstr "Uppnådd sannolikhet"
+
+msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
+msgstr "Det gick inte att beräkna evidenssannolikheterna för bayesfaktorn: %1$s"
+
+msgid "To satisfy both design priors in a single fixed design, use N₁ = %1$s and N₂ = %2$s (total N = %3$s)."
+msgstr "För att uppfylla båda designpriorerna i en enda fast design använder du N₁ = %1$s och N₂ = %2$s (totalt N = %3$s)."
+
+msgid "To satisfy both design priors in a single fixed design, use N = %1$s."
+msgstr "För att uppfylla båda designpriorerna i en enda fast design använder du N = %1$s."
+
+msgid "Probabilities are evaluated at the fixed-design sample size required for the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna utvärderas vid den stickprovsstorlek för en fast design som krävs för motsvarande designprior under H₁ eller H₀."
+
+msgid "Probabilities are evaluated at the fixed-design sample size required for each design prior: under H₁, N₁ = %1$s and N₂ = %2$s; under H₀, N₁ = %3$s and N₂ = %4$s."
+msgstr "Sannolikheterna utvärderas vid den stickprovsstorlek för en fast design som krävs för respektive designprior: under H₁, N₁ = %1$s och N₂ = %2$s; under H₀, N₁ = %3$s och N₂ = %4$s."
+
+msgid "Probabilities are evaluated at the fixed-design sample size required for each design prior: under H₁, N = %1$s; under H₀, N = %2$s."
+msgstr "Sannolikheterna utvärderas vid den stickprovsstorlek för en fast design som krävs för respektive designprior: under H₁, N = %1$s; under H₀, N = %2$s."
+
+msgid "Probabilities are evaluated at the selected fixed-design sample size. Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna utvärderas vid den valda stickprovsstorleken för en fast design. Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Probabilities are evaluated at the selected fixed-design sample sizes. Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna utvärderas vid de valda stickprovsstorlekarna för en fast design. Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Probabilities are evaluated at the selected fixed-design sample sizes: N₁ = %1$s and N₂ = %2$s (total N = %3$s). Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna utvärderas vid de valda stickprovsstorlekarna för en fast design: N₁ = %1$s och N₂ = %2$s (totalt N = %3$s). Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Probabilities are evaluated at the selected fixed-design sample size: N = %1$s. Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna utvärderas vid den valda stickprovsstorleken för en fast design: N = %1$s. Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Not available because the planning target under %1$s was not reached."
+msgstr "Inte tillgängligt eftersom planeringsmålet under %1$s inte nåddes."
+
+msgid "Sample size is not available."
+msgstr "Stickprovsstorlek är inte tillgänglig."
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Error:"
+msgstr "Fel:"
+
+msgid "This table reports the selected sample size and the target and achieved probabilities of conclusive evidence under each design prior."
+msgstr "Den här tabellen visar den valda stickprovsstorleken samt målsannolikheten och den uppnådda sannolikheten för avgörande evidens under varje designprior."
+
+msgid "This table evaluates the selected fixed sample size. Achieved probabilities are the probabilities that the planned study produces conclusive evidence in the requested direction when data are generated from the corresponding design prior."
+msgstr "Den här tabellen utvärderar den valda fasta stickprovsstorleken. De uppnådda sannolikheterna är sannolikheterna för att den planerade studien ger avgörande evidens i den begärda riktningen när data genereras från motsvarande designprior."
+
+msgid "Rows condition on the design prior used to generate hypothetical data. Diagonal cells are conclusive evidence for the true hypothesis, off-diagonal cells are misleading evidence, and the middle column is the probability of remaining inconclusive."
+msgstr "Raderna är betingade på den designprior som används för att generera hypotetiska data. Diagonalcellerna visar avgörande evidens för den sanna hypotesen, cellerna utanför diagonalen visar missvisande evidens och den mellersta kolumnen visar sannolikheten för att evidensen förblir otillräcklig."
+
+msgid "The analysis prior is used to compute the Bayes factor from the data. The design prior describes the effect sizes assumed during planning; it can differ from the analysis prior."
+msgstr "Analyspriorn används för att beräkna bayesfaktorn från data. Designpriorn beskriver de effektstorlekar som antas under planeringen; den kan skilja sig från analyspriorn."
+
+msgid "Summary statistics are the data summaries used to compute the observed Bayes factor."
+msgstr "De sammanfattande statistiska måtten sammanfattar de data som används för att beräkna den observerade bayesfaktorn."
+
+msgid "The observed Bayes factor is compared with the planned evidence thresholds to determine whether to stop for either hypothesis or continue sampling."
+msgstr "Den observerade bayesfaktorn jämförs med de planerade evidenströsklarna för att avgöra om studien ska stoppas till förmån för någon av hypoteserna eller om datainsamlingen ska fortsätta."
+
+msgid "The observed Bayes factor is compared with the planned evidence thresholds to determine whether the data provide evidence for either hypothesis or remain inconclusive."
+msgstr "Den observerade bayesfaktorn jämförs med de planerade evidenströsklarna för att avgöra om data ger evidens för någon av hypoteserna eller om evidensen förblir otillräcklig."
+
+msgid "Observed Data Analysis"
+msgstr "Analys av observerade data"
+
+msgid "Analysis Result"
+msgstr "Analysresultat"
+
+msgid "Summary Statistics"
+msgstr "Sammanfattande statistiska mått"
+
+msgid "Unable to summarize observed data: %1$s"
+msgstr "Det gick inte att sammanfatta observerade data: %1$s"
+
+msgid "Unable to compute observed Bayes factor: %1$s"
+msgstr "Det gick inte att beräkna observerad bayesfaktor: %1$s"
+
+msgid "For t-tests, the estimate is the standardized mean difference on the analysis scale."
+msgstr "För t-tester är skattningen den standardiserade medelvärdesskillnaden på analysskalan."
+
+msgid "The stopping action is based on the observed Bayes factor and the specified evidence thresholds."
+msgstr "Stoppbeslutet baseras på den observerade bayesfaktorn och de angivna evidenströsklarna."
+
+msgid "Statistical Test"
+msgstr "Statistiskt test"
+
+msgid "Stopping Action"
+msgstr "Stoppbeslut"
+
+msgid "Evidence"
+msgstr "Evidens"
+
+msgid "Independent Samples T-Test"
+msgstr "t-test för oberoende stickprov"
+
+msgid "Paired Samples T-Test"
+msgstr "t-test för parade stickprov"
+
+msgid "One Sample T-Test"
+msgstr "t-test för ett stickprov"
+
+msgid "Independent Samples Z-Test"
+msgstr "z-test för oberoende stickprov"
+
+msgid "Paired Samples Z-Test"
+msgstr "z-test för parade stickprov"
+
+msgid "One Sample Z-Test"
+msgstr "z-test för ett stickprov"
+
+msgid "One Sample Proportion Test"
+msgstr "Test av en andel i ett stickprov"
+
+msgid "General (z-approximation)"
+msgstr "Allmänt (z-approximation)"
+
+msgid "Group"
+msgstr "Grupp"
+
+msgid "Mean"
+msgstr "Medelvärde"
+
+msgid "SD"
+msgstr "Standardavvikelse"
+
+msgid "Variable"
+msgstr "Variabel"
+
+msgid "Successes"
+msgstr "Lyckade utfall"
+
+msgid "Trials"
+msgstr "Försök"
+
+msgid "Proportion"
+msgstr "Andel"
+
+msgid "Mean Difference"
+msgstr "Medelvärdesskillnad"
+
+msgid "SD Difference"
+msgstr "Standardavvikelse för skillnader"
+
+msgid "SE"
+msgstr "Medelfel"
+
+msgid "Group 1"
+msgstr "Grupp 1"
+
+msgid "Group 2"
+msgstr "Grupp 2"
+
+msgid "Missing option '%1$s'."
+msgstr "Alternativet ”%1$s” saknas."
+
+msgid "Option '%1$s' must contain one finite numeric value."
+msgstr "Alternativet ”%1$s” måste innehålla ett ändligt numeriskt värde."
+
+msgid "Summary statistics"
+msgstr "Sammanfattande statistiska mått"
+
+msgid "Estimate"
+msgstr "Skattning"
+
+msgid "Mean 1"
+msgstr "Medelvärde 1"
+
+msgid "Mean 2"
+msgstr "Medelvärde 2"
+
+msgid "SD 1"
+msgstr "Standardavvikelse 1"
+
+msgid "SD 2"
+msgstr "Standardavvikelse 2"
+
+msgid "Mean difference"
+msgstr "Medelvärdesskillnad"
+
+msgid "SD difference"
+msgstr "Standardavvikelse för skillnader"
+
+msgid "Cohen's d"
+msgstr "Cohens d"
+
+msgid "Failures"
+msgstr "Misslyckade utfall"
+
+msgid "The total number of successes and failures must be at least 1."
+msgstr "Det totala antalet lyckade och misslyckade utfall måste vara minst 1."
+
+msgid "No dataset is available for column input."
+msgstr "Ingen datamängd är tillgänglig för kolumnindata."
+
+msgid "Column data"
+msgstr "Kolumndata"
+
+msgid "The selected variable contains no observed values."
+msgstr "Den valda variabeln innehåller inga observerade värden."
+
+msgid "Dependent variable"
+msgstr "Beroende variabel"
+
+msgid "Grouping variable"
+msgstr "Grupperingsvariabel"
+
+msgid "The grouping variable must contain exactly two observed groups."
+msgstr "Grupperingsvariabeln måste innehålla exakt två observerade grupper."
+
+msgid "%1$s by %2$s"
+msgstr "%1$s efter %2$s"
+
+msgid "First variable"
+msgstr "Första variabeln"
+
+msgid "Second variable"
+msgstr "Andra variabeln"
+
+msgid "%1$s - %2$s"
+msgstr "%1$s - %2$s"
+
+msgid "Variable pair must contain two different variables."
+msgstr "Variabelparet måste innehålla två olika variabler."
+
+msgid "Variable pair must be selected."
+msgstr "Ett variabelpar måste väljas."
+
+msgid "Pooled SD"
+msgstr "Sammanvägd standardavvikelse"
+
+msgid "Observed Bayes factor could not be computed."
+msgstr "Den observerade bayesfaktorn kunde inte beräknas."
+
+msgid "Stop for H₁"
+msgstr "Stoppa för H₁"
+
+msgid "BF supports H₁"
+msgstr "BF stöder H₁"
+
+msgid "Stop for H₀"
+msgstr "Stoppa för H₀"
+
+msgid "BF supports H₀"
+msgstr "BF stöder H₀"
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Inconclusive"
+msgstr "Otillräcklig evidens"
+
+msgid "%1$s must be selected."
+msgstr "%1$s måste väljas."
+
+msgid "%1$s was not found in the dataset."
+msgstr "%1$s hittades inte i datamängden."
+
+msgid "%1$s contains no observed values."
+msgstr "%1$s innehåller inga observerade värden."
+
+msgid "%1$s must be numeric."
+msgstr "%1$s måste vara numerisk."
+
+msgid "%1$s contains infinite values."
+msgstr "%1$s innehåller oändliga värden."
+
+msgid "%1$s must be a finite number."
+msgstr "%1$s måste vara ett ändligt tal."
+
+msgid "%1$s must be an integer of at least %2$s."
+msgstr "%1$s måste vara ett heltal som är minst %2$s."
+
+msgid "%1$s must be at least %2$s."
+msgstr "%1$s måste vara minst %2$s."
+
+msgid "%1$s must be positive."
+msgstr "%1$s måste vara positiv."
+
+msgid "The z-test treats the standard deviation as known; the observed pooled standard deviation (SD = %1$s) is used."
+msgstr "Z-testet behandlar standardavvikelsen som känd; den observerade sammanvägda standardavvikelsen (SD = %1$s) används."
+
+msgid "The z-test treats the standard deviation as known; the observed standard deviation (SD = %1$s) is used."
+msgstr "Z-testet behandlar standardavvikelsen som känd; den observerade standardavvikelsen (SD = %1$s) används."
+
+msgid "The z-test treats the standard deviation as known; the estimate is the standardized mean difference (Cohen's d)."
+msgstr "Z-testet behandlar standardavvikelsen som känd; skattningen är den standardiserade medelvärdesskillnaden (Cohens d)."
+
+msgid "$n₁ = %1$s$ in group 1 and $n₂ = %2$s$ in group 2 (%3$s observations in total)"
+msgstr "$n₁ = %1$s$ i grupp 1 och $n₂ = %2$s$ i grupp 2 (totalt %3$s observationer)"
+
+msgid "$n = %1$s$"
+msgstr "$n = %1$s$"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "The report could not be generated because the Bayes factor design could not be completed with the current settings."
+msgstr "Rapporten kunde inte genereras eftersom designen med bayesfaktor inte kunde slutföras med de aktuella inställningarna."
+
+msgid "The report could not be generated because the Bayes factor design could not be completed for all design priors."
+msgstr "Rapporten kunde inte genereras eftersom designen med bayesfaktor inte kunde slutföras för alla designpriorer."
+
+msgid "Unable to generate report: %1$s"
+msgstr "Det gick inte att generera rapporten: %1$s"
+
+msgid "We performed a fixed Bayes factor design calculation to determine the required sample size for %1$s."
+msgstr "Vi gjorde en beräkning för en fast design med bayesfaktor för att bestämma den nödvändiga stickprovsstorleken för %1$s."
+
+msgid "We performed a fixed Bayes factor design calculation for %1$s."
+msgstr "Vi gjorde en beräkning för en fast design med bayesfaktor för %1$s."
+
+msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
+msgstr "ett test som jämför $H₀: %1$s$ med $H₁: %2$s$ (%3$s)"
+
+msgid "one-sided"
+msgstr "ensidigt"
+
+msgid "two-sided"
+msgstr "tvåsidigt"
+
+msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
+msgstr "ett %1$s %2$s som jämför $H₀: %3$s$ med $H₁: %4$s$"
+
+msgid "general $z$-test (with $UISD = %1$s$)"
+msgstr "allmänt $z$-test (med $UISD = %1$s$)"
+
+msgid "%1$s of the standardized mean difference $δ$"
+msgstr "%1$s av den standardiserade medelvärdesskillnaden $δ$"
+
+msgid "%1$s on the standardized mean difference scale (Cohen's $d$, with the standard deviation treated as known)"
+msgstr "%1$s på skalan för standardiserad medelvärdesskillnad (Cohens $d$, med standardavvikelsen behandlad som känd)"
+
+msgid "%1$s on the raw scale (with known $σ = %2$s$)"
+msgstr "%1$s på den ursprungliga skalan (med känt $σ = %2$s$)"
+
+msgid "The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ assumed %2$s. [analysis prior justification]"
+msgstr "Analyspriorn för H₀ antog %1$s och analyspriorn för H₁ antog %2$s. [motivering av analysprior]"
+
+msgid "The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed %2$s. [design prior justification]"
+msgstr "Designpriorn för H₀ antog %1$s och designpriorn för H₁ antog %2$s. [motivering av designprior]"
+
+msgid "%1$s truncated to $%2$s$"
+msgstr "%1$s trunkerad till $%2$s$"
+
+msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
+msgstr "$%1$s ~ Cauchy(läge = %2$s, skala = %3$s)$"
+
+msgid "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$"
+msgstr "$%1$s ~ Student-t(läge = %2$s, skala = %3$s, frihetsgrader = %4$s)$"
+
+msgid "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$"
+msgstr "$%1$s ~ Normalmoment(läge = %2$s, spridning = %3$s, %4$s)$"
+
+msgid "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$"
+msgstr "$%1$s ~ Normal(medelvärde = %2$s, standardavvikelse = %3$s)$"
+
+msgid "%1$s truncated to $%2$s ≤ p ≤ %3$s$"
+msgstr "%1$s trunkerad till $%2$s ≤ p ≤ %3$s$"
+
+msgid "$%1$s = %2$s$"
+msgstr "$%1$s = %2$s$"
+
+msgid "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
+msgstr "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
+
+msgid "The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
+msgstr "Evidenströskeln för H₁ var $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$) och tröskeln för H₀ var $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, likvärdigt med $BF₁₀ ≤ %3$s$)."
+
+msgid "The prespecified sample size was %1$s."
+msgstr "Den på förhand angivna stickprovsstorleken var %1$s."
+
+msgid "The required sample size was %1$s. We evaluated both design priors at this sample size."
+msgstr "Den nödvändiga stickprovsstorleken var %1$s. Vi utvärderade båda designpriorerna vid denna stickprovsstorlek."
+
+msgid "The selected sample size was %1$s."
+msgstr "Den valda stickprovsstorleken var %1$s."
+
+msgid "The selected sample size of %1$s did not meet both targets."
+msgstr "Den valda stickprovsstorleken %1$s uppfyllde inte båda målen."
+
+msgid "Both targets were met at the selected sample size of %1$s."
+msgstr "Båda målen uppfylldes vid den valda stickprovsstorleken %1$s."
+
+msgid "The smallest sample size that met both targets was %1$s."
+msgstr "Den minsta stickprovsstorlek som uppfyllde båda målen var %1$s."
+
+msgid "The required sample size was %1$s under each hypothesis."
+msgstr "Den nödvändiga stickprovsstorleken var %1$s under respektive hypotes."
+
+msgid "The required sample size was %1$s under H₁ and %2$s under H₀."
+msgstr "Den nödvändiga stickprovsstorleken var %1$s under H₁ och %2$s under H₀."
+
+msgid "The target probability of conclusive evidence was %1$s."
+msgstr "Målsannolikheten för avgörande evidens var %1$s."
+
+msgid "The target probabilities of conclusive evidence were %1$s and %2$s."
+msgstr "Målsannolikheterna för avgörande evidens var %1$s och %2$s."
+
+msgid "BF₁₀ ≤ %1$s"
+msgstr "BF₁₀ ≤ %1$s"
+
+msgid "BF₀₁ ≤ %1$s"
+msgstr "BF₀₁ ≤ %1$s"
+
+msgid "$Pr(%1$s | %2$s) %3$s$"
+msgstr "$Pr(%1$s | %2$s) %3$s$"
+
+msgid "The achieved probabilities of conclusive evidence were %1$s and %2$s. The probabilities of misleading evidence were %3$s and %4$s."
+msgstr "De uppnådda sannolikheterna för avgörande evidens var %1$s och %2$s. Sannolikheterna för missvisande evidens var %3$s och %4$s."
+
+msgid "n.d."
+msgstr "u.å."
+
+msgid "unknown"
+msgstr "okänd"
+
+msgid "(JASP Team, %1$s)"
+msgstr "(JASP Team, %1$s)"
+
+msgid "(%1$s, %2$s)"
+msgstr "(%1$s, %2$s)"
+
+msgid "The design calculation used JASP version %1$s %2$s with the jaspPower module version %3$s and the bfpwr R package version %4$s %5$s."
+msgstr "Designberäkningen använde JASP version %1$s %2$s med jaspPower-modulen version %3$s och R-paketet bfpwr version %4$s %5$s."
+
+msgid "not available"
+msgstr "inte tillgänglig"
+
+msgid "1/%1$s"
+msgstr "1/%1$s"
+
+msgid "R Code"
+msgstr "R-kod"
+
+msgid "Unable to generate R code: %1$s"
+msgstr "Det gick inte att generera R-kod: %1$s"
+
+msgid "Evidence Probabilities by Sample Size"
+msgstr "Evidenssannolikheter efter stickprovsstorlek"
+
+msgid "Unable to compute conclusive evidence and misleading evidence curves: %1$s"
+msgstr "Det gick inte att beräkna kurvor för avgörande och missvisande evidens: %1$s"
+
+msgid "Sample size (group 1)"
+msgstr "Stickprovsstorlek (grupp 1)"
+
+msgid "Sample size"
+msgstr "Stickprovsstorlek"
+
+msgid "Probability"
+msgstr "Sannolikhet"
+
+msgid "Evidence Probabilities by Proportion"
+msgstr "Evidenssannolikheter efter andel"
+
+msgid "Evidence Probabilities by Effect Size"
+msgstr "Evidenssannolikheter efter effektstorlek"
+
+msgid "This plot shows how the probabilities of conclusive and misleading evidence change with sample size while priors and thresholds are held fixed. Use it to see how quickly the planned design becomes informative."
+msgstr "Det här diagrammet visar hur sannolikheterna för avgörande och missvisande evidens förändras med stickprovsstorleken när priorer och trösklar hålls fasta. Använd det för att se hur snabbt den planerade designen blir informativ."
+
+msgid "This plot shows how the probabilities of conclusive and misleading evidence change across possible design proportions. Use it as a sensitivity check for the assumed proportion under the design prior."
+msgstr "Det här diagrammet visar hur sannolikheterna för avgörande och missvisande evidens förändras över möjliga designandelar. Använd det för att kontrollera känsligheten för den antagna andelen enligt designpriorn."
+
+msgid "This plot shows how the probabilities of conclusive and misleading evidence change across possible design-prior effect sizes. Use it as a sensitivity check for the assumed effect size."
+msgstr "Det här diagrammet visar hur sannolikheterna för avgörande och missvisande evidens förändras över möjliga effektstorlekar i designpriorn. Använd det för att kontrollera känsligheten för den antagna effektstorleken."
+
+msgid "Design prior location"
+msgstr "Designpriorns läge"
+
+msgid "Design prior mean"
+msgstr "Designpriorns medelvärde"
+
+msgid "Design proportion"
+msgstr "Designandel"
+
+msgid "Prior Distribution"
+msgstr "Priorfördelning"
+
+msgid "Unable to compute prior distribution plot: %1$s"
+msgstr "Det gick inte att beräkna diagrammet för priorfördelningen: %1$s"
+
+msgid "Analysis priors determine how the Bayes factor is computed from the data. Design priors describe the data-generating assumptions used to evaluate the design, so comparing them helps assess whether the planning assumptions match the intended analysis."
+msgstr "Analyspriorer avgör hur bayesfaktorn beräknas från data. Designpriorer beskriver de antaganden om datagenerering som används för att utvärdera designen. En jämförelse mellan dem hjälper därför till att bedöma om planeringsantagandena stämmer överens med den avsedda analysen."
+
+msgid "Design and Analysis Priors"
+msgstr "Design- och analyspriorer"
+
+msgid "Analysis Prior"
+msgstr "Analysprior"
+
+msgid "Prior"
+msgstr "Prior"
+
+msgid "H₁"
+msgstr "H₁"
+
+msgid "H₀"
+msgstr "H₀"
+
+msgid "No sample size is available for this design prior because a required planning target was not reached."
+msgstr "Ingen stickprovsstorlek är tillgänglig för denna designprior eftersom ett nödvändigt planeringsmål inte nåddes."
+
+msgid "Conclusive"
+msgstr "Avgörande"
+
+msgid "Misleading"
+msgstr "Missvisande"
+
+msgid "Parameter value"
+msgstr "Parametervärde"
+
+msgid "Density"
+msgstr "Täthet"
+
+msgid "Hypothesis"
+msgstr "Hypotes"
+
+msgid "The sample-size ratio leads to a second-group sample size smaller than 2."
+msgstr "Kvoten mellan stickprovsstorlekarna ger en stickprovsstorlek i den andra gruppen som är mindre än 2."
+
+msgid "independent-samples $t$-test"
+msgstr "$t$-test för oberoende stickprov"
+
+msgid "paired-samples $t$-test"
+msgstr "$t$-test för parade stickprov"
+
+msgid "one-sample $t$-test"
+msgstr "$t$-test för ett stickprov"
+
+msgid "independent-samples $z$-test"
+msgstr "$z$-test för oberoende stickprov"
+
+msgid "paired-samples $z$-test"
+msgstr "$z$-test för parade stickprov"
+
+msgid "one-sample $z$-test"
+msgstr "$z$-test för ett stickprov"
+
+msgid "one-sample proportion test"
+msgstr "test av en andel i ett stickprov"
+
+msgid "general z-approximation"
+msgstr "allmän z-approximation"
+
+msgid "H₁ (BF₁₀)"
+msgstr "H₁ (BF₁₀)"
+
+msgid "H₀ (BF₀₁)"
+msgstr "H₀ (BF₀₁)"
+
+msgid "Under H₁"
+msgstr "Under H₁"
+
+msgid "Under H₀"
+msgstr "Under H₀"
+
+msgid "Design Prior Under H₁"
+msgstr "Designprior under H₁"
+
+msgid "Design Prior Under H₀"
+msgstr "Designprior under H₀"
+
+msgid "Beta"
+msgstr "Beta"
+
+msgid "Cauchy"
+msgstr "Cauchy"
+
+msgid "Student-t"
+msgstr "Student-t"
+
+msgid "Point"
+msgstr "Punktmassa"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Normal-moment"
+msgstr "Normalmoment"
+
+msgid "a = %1$s, b = %2$s"
+msgstr "a = %1$s, b = %2$s"
+
+msgid "location = %1$s, scale = %2$s"
+msgstr "läge = %1$s, skala = %2$s"
+
+msgid "location = %1$s, scale = %2$s, df = %3$s"
+msgstr "läge = %1$s, skala = %2$s, frihetsgrader = %3$s"
+
+msgid "location = %1$s"
+msgstr "läge = %1$s"
+
+msgid "mean = %1$s, sd = %2$s"
+msgstr "medelvärde = %1$s, standardavvikelse = %2$s"
+
+msgid "spread = %1$s, %2$s"
+msgstr "spridning = %1$s, %2$s"
+
+msgid "mode = %1$s"
+msgstr "typvärde = %1$s"
+
+msgid "modes = (%1$s, %2$s)"
+msgstr "typvärden = (%1$s, %2$s)"
+
+msgid "p = %1$s"
+msgstr "p = %1$s"
+
+msgid "p ≤ %1$s"
+msgstr "p ≤ %1$s"
+
+msgid "θ ≥ %1$s"
+msgstr "θ ≥ %1$s"
+
+msgid "θ ≤ %1$s"
+msgstr "θ ≤ %1$s"
+
+msgid "Analysis Prior Under H₀"
+msgstr "Analysprior under H₀"
+
+msgid "Analysis Prior Under H₁"
+msgstr "Analysprior under H₁"
+
+msgid "Bayes Factor Sequential Design"
+msgstr "Sekventiell design med bayesfaktor"
+
+msgid "Sample Size Operating Characteristics"
+msgstr "Egenskaper för stickprovsstorlek"
+
+msgid "Cumulative Evidence Probabilities by Look"
+msgstr "Kumulativa evidenssannolikheter per analys"
+
+msgid "Incremental Stopping Probabilities by Look"
+msgstr "Stegvisa stoppsannolikheter per analys"
+
+msgid "Stopping Boundaries"
+msgstr "Stoppgränser"
+
+msgid "Fast adaptive maximum sample-size search is enabled. It is not guaranteed to find the smallest maximum sample size when discrete interim looks make the power curve non-monotone. Use \"Sample-size search: Exhaustive\" in the Advanced section to obtain the smallest maximum sample size."
+msgstr "Snabb adaptiv sökning efter största stickprovsstorlek är aktiverad. Den garanterar inte att den minsta möjliga maximala stickprovsstorleken hittas när diskreta interimsanalyser gör teststyrkekurvan icke-monoton. Använd ”Sökning efter stickprovsstorlek: Uttömmande” i avsnittet Avancerat för att hitta den minsta möjliga maximala stickprovsstorleken."
+
+msgid "Exact integration over all regions is enabled. It can be slow for designs with many looks."
+msgstr "Exakt integration över alla områden är aktiverad. Det kan vara långsamt för designer med många analyser."
+
+msgid "Exact integration over all regions is disabled. Use \"Exact integration over all regions\" in the Advanced section to obtain exact sequential-design calculations."
+msgstr "Exakt integration över alla områden är avaktiverad. Använd ”Exakt integration över alla områden” i avsnittet Avancerat för att få exakta beräkningar för den sekventiella designen."
+
+msgid "Two-sided sequential sample-size and power calculations can take a long time. To speed up exploratory calculations set \"Exact integration over all regions\" to FALSE."
+msgstr "Tvåsidiga sekventiella beräkningar av stickprovsstorlek och teststyrka kan ta lång tid. Avmarkera ”Exakt integration över alla områden” för att snabba upp utforskande beräkningar."
+
+msgid "Warning:"
+msgstr "Varning:"
+
+msgid "sample size schedule"
+msgstr "schema för stickprovsstorlek"
+
+msgid "The custom sample size schedule must contain at least one look."
+msgstr "Det anpassade schemat för stickprovsstorlek måste innehålla minst en analys."
+
+msgid "All sample sizes in the custom schedule must be at least 2."
+msgstr "Alla stickprovsstorlekar i det anpassade schemat måste vara minst 2."
+
+msgid "The custom sample size schedule must be strictly increasing."
+msgstr "Det anpassade schemat för stickprovsstorlek måste vara strikt stigande."
+
+msgid "The sample size at the first look must be smaller than or equal to the maximum sample size."
+msgstr "Stickprovsstorleken vid den första analysen måste vara mindre än eller lika med den största stickprovsstorleken."
+
+msgid "More than one look requires a maximum sample size larger than the first-look sample size."
+msgstr "Fler än en analys kräver en största stickprovsstorlek som är större än stickprovsstorleken vid den första analysen."
+
+msgid "The number of looks is too large for the selected first-look and maximum sample sizes."
+msgstr "Antalet analyser är för stort för de valda stickprovsstorlekarna vid första och sista analysen."
+
+msgid "The sample size increase must be at least 1."
+msgstr "Ökningen av stickprovsstorleken måste vara minst 1."
+
+msgid "The generated sample-size schedule contains sample sizes smaller than 2."
+msgstr "Det genererade schemat för stickprovsstorlek innehåller stickprovsstorlekar som är mindre än 2."
+
+msgid "The generated sample-size schedule is not strictly increasing. Increase the maximum sample size or adjust the sample size increase."
+msgstr "Det genererade schemat för stickprovsstorlek är inte strikt stigande. Öka den största stickprovsstorleken eller justera ökningen av stickprovsstorleken."
+
+msgid "group 2 sample size schedule"
+msgstr "schema för stickprovsstorlek i grupp 2"
+
+msgid "The group 1 and group 2 custom sample size schedules must have the same number of looks."
+msgstr "De anpassade schemana för stickprovsstorlek i grupp 1 och grupp 2 måste ha samma antal analyser."
+
+msgid "All group 2 sample sizes in the custom schedule must be at least 2."
+msgstr "Alla stickprovsstorlekar i grupp 2 i det anpassade schemat måste vara minst 2."
+
+msgid "The custom group 2 sample size schedule must be strictly increasing."
+msgstr "Det anpassade schemat för stickprovsstorlek i grupp 2 måste vara strikt stigande."
+
+msgid "The %1$s must contain only finite numeric values."
+msgstr "%1$s får endast innehålla ändliga numeriska värden."
+
+msgid "The %1$s must contain only positive values."
+msgstr "%1$s får endast innehålla positiva värden."
+
+msgid "Searching maximum sample size"
+msgstr "Söker efter största stickprovsstorlek"
+
+msgid "Invalid target '%1$s'."
+msgstr "Ogiltigt mål ”%1$s”."
+
+msgid "The maximum sample-size search failed: %1$s"
+msgstr "Sökningen efter största stickprovsstorlek misslyckades: %1$s"
+
+msgid "The bfpwr sample-size search did not return a sequential design."
+msgstr "Sökningen efter stickprovsstorlek i bfpwr returnerade ingen sekventiell design."
+
+msgid "The bfpwr sample-size search result did not contain a sample-size schedule."
+msgstr "Resultatet av sökningen efter stickprovsstorlek i bfpwr innehöll inget schema för stickprovsstorlek."
+
+msgid "Stagewise evidence tables and figures are evaluated through the largest computed maximum sample size."
+msgstr "Stegvisa evidenstabeller och figurer utvärderas fram till den högsta beräknade maximala stickprovsstorleken."
+
+msgid "The generated sample-size schedule is not strictly increasing. Increase the maximum sample size or adjust the information fractions."
+msgstr "Det genererade schemat för stickprovsstorlek är inte strikt stigande. Öka den största stickprovsstorleken eller justera informationsandelarna."
+
+msgid "information fraction schedule"
+msgstr "schema för informationsandelar"
+
+msgid "The information fraction schedule must contain at least one look."
+msgstr "Schemat för informationsandelar måste innehålla minst en analys."
+
+msgid "Information fractions must be less than or equal to 1."
+msgstr "Informationsandelarna måste vara mindre än eller lika med 1."
+
+msgid "The information fraction schedule must be strictly increasing."
+msgstr "Schemat för informationsandelar måste vara strikt stigande."
+
+msgid "The information fraction schedule must end at 1."
+msgstr "Schemat för informationsandelar måste sluta med 1."
+
+msgid "Unable to compute Bayes factor sequential design: %1$s"
+msgstr "Det gick inte att beräkna den sekventiella designen med bayesfaktor: %1$s"
+
+msgid "Due to integer sample-size schedules, Pr(Conclusive Evidence) can exceed the target probability."
+msgstr "Eftersom scheman för stickprovsstorlek använder heltal kan Pr(avgörande evidens) överstiga målsannolikheten."
+
+msgid "For independent samples, N₁ is the sample size in group 1 and N₂ is rounded up from the requested N₂/N₁ sample-size ratio, unless a custom group 2 schedule is supplied."
+msgstr "För oberoende stickprov är N₁ stickprovsstorleken i grupp 1 och N₂ avrundas uppåt utifrån den begärda kvoten N₂/N₁ mellan stickprovsstorlekarna, om inget anpassat schema för grupp 2 anges."
+
+msgid "Maximum N₁"
+msgstr "Största N₁"
+
+msgid "Maximum N₂"
+msgstr "Största N₂"
+
+msgid "Maximum N"
+msgstr "Största N"
+
+msgid "This table reports the maximum sample size schedule needed to reach the target probability of conclusive evidence at the planned looks."
+msgstr "Den här tabellen visar det schema för maximal stickprovsstorlek som behövs för att nå målsannolikheten för avgörande evidens vid de planerade analyserna."
+
+msgid "This table evaluates the selected sequential design through the final look. Achieved probabilities are cumulative stopping probabilities for conclusive evidence under the corresponding design prior."
+msgstr "Den här tabellen utvärderar den valda sekventiella designen fram till slutanalysen. De uppnådda sannolikheterna är kumulativa stoppsannolikheter för avgörande evidens under motsvarande designprior."
+
+msgid "Mean sample size and SD describe how much data the sequential design is expected to use under each design prior. They are averages over hypothetical repetitions of the planned study."
+msgstr "Genomsnittlig stickprovsstorlek och standardavvikelse beskriver hur mycket data den sekventiella designen förväntas använda under varje designprior. De är sammanfattande mått över hypotetiska upprepningar av den planerade studien."
+
+msgid "Rows condition on the design prior used to generate hypothetical sequential studies. Diagonal cells are conclusive evidence for the true hypothesis, off-diagonal cells are misleading evidence, and the middle column is the probability of reaching the final look without a conclusion."
+msgstr "Raderna är betingade på den designprior som används för att generera hypotetiska sekventiella studier. Diagonalcellerna visar avgörande evidens för den sanna hypotesen, cellerna utanför diagonalen visar missvisande evidens och den mellersta kolumnen visar sannolikheten för att nå slutanalysen utan en slutsats."
+
+msgid "Cumulative probabilities show the probability that the study has stopped by each look. The inconclusive column is the probability that no stopping rule has been crossed yet."
+msgstr "De kumulativa sannolikheterna visar sannolikheten för att studien har stoppats senast vid varje analys. Kolumnen för otillräcklig evidens visar sannolikheten för att ingen stoppgräns ännu har passerats."
+
+msgid "Each row gives the probability of first reaching an evidence threshold at that look. Summing these probabilities over looks gives the cumulative probability of stopping at that threshold."
+msgstr "Varje rad visar sannolikheten för att en evidenströskel nås för första gången vid den analysen. Summan av dessa sannolikheter över analyserna ger den kumulativa sannolikheten för stopp vid den tröskeln."
+
+msgid "Stopping boundaries are the test-statistic values that correspond to the selected Bayes factor thresholds at each look. Crossing a boundary triggers stopping for H₁ or H₀."
+msgstr "Stoppgränserna är de värden på teststatistikan som motsvarar de valda bayesfaktortrösklarna vid varje analys. Om en gräns passeras stoppas studien för H₁ eller H₀."
+
+msgid "Unable to compute sample size summary: %1$s"
+msgstr "Det gick inte att beräkna sammanfattningen av stickprovsstorlek: %1$s"
+
+msgid "Looks"
+msgstr "Analyser"
+
+msgid "First Look"
+msgstr "Första analysen"
+
+msgid "Maximum Sample Size"
+msgstr "Största stickprovsstorlek"
+
+msgid "Mean Sample Size"
+msgstr "Genomsnittlig stickprovsstorlek"
+
+msgid "Standard Deviation"
+msgstr "Standardavvikelse"
+
+msgid "The requested BF target could not be reached within the selected maximum sample size for %1$s; entries that depend on reaching the target are left empty."
+msgstr "Det begärda BF-målet kunde inte nås inom den valda största stickprovsstorleken för %1$s; poster som beror på att målet nås lämnas tomma."
+
+msgid "The requested BF target could not be reached within the selected maximum sample size for %1$s; its look-by-look results are evaluated up to the upper search bound."
+msgstr "Det begärda BF-målet kunde inte nås inom den valda största stickprovsstorleken för %1$s; resultaten för respektive analys utvärderas fram till den övre sökgränsen."
+
+msgid "To satisfy both design priors in a single sequential design, use a final look of N₁ = %1$s and N₂ = %2$s (total N = %3$s)."
+msgstr "För att uppfylla båda designpriorerna i en enda sekventiell design använder du en slutanalys vid N₁ = %1$s och N₂ = %2$s (totalt N = %3$s)."
+
+msgid "To satisfy both design priors in a single sequential design, use a final look of N = %1$s."
+msgstr "För att uppfylla båda designpriorerna i en enda sekventiell design använder du en slutanalys vid N = %1$s."
+
+msgid "Probabilities are cumulative through the final look required for each design prior: under H₁, N₁ = %1$s and N₂ = %2$s; under H₀, N₁ = %3$s and N₂ = %4$s."
+msgstr "Sannolikheterna är kumulativa fram till den slutanalys som krävs för respektive designprior: under H₁, N₁ = %1$s och N₂ = %2$s; under H₀, N₁ = %3$s och N₂ = %4$s."
+
+msgid "Probabilities are cumulative through the final look required for each design prior: under H₁, N = %1$s; under H₀, N = %2$s."
+msgstr "Sannolikheterna är kumulativa fram till den slutanalys som krävs för respektive designprior: under H₁, N = %1$s; under H₀, N = %2$s."
+
+msgid "Probabilities are cumulative through the selected final look. Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna är kumulativa fram till den valda slutanalysen. Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Probabilities are cumulative through the selected final look: N₁ = %1$s and N₂ = %2$s (total N = %3$s). Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna är kumulativa fram till den valda slutanalysen: N₁ = %1$s och N₂ = %2$s (totalt N = %3$s). Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Probabilities are cumulative through the selected final look: N = %1$s. Rows use the corresponding design prior under H₁ or H₀."
+msgstr "Sannolikheterna är kumulativa fram till den valda slutanalysen: N = %1$s. Raderna använder motsvarande designprior under H₁ eller H₀."
+
+msgid "Unable to compute cumulative evidence probabilities: %1$s"
+msgstr "Det gick inte att beräkna kumulativa evidenssannolikheter: %1$s"
+
+msgid "Unable to compute incremental stagewise stops: %1$s"
+msgstr "Det gick inte att beräkna stegvisa stopp: %1$s"
+
+msgid "Design Prior: %1$s"
+msgstr "Designprior: %1$s"
+
+msgid "Look"
+msgstr "Analys"
+
+msgid "Evidence for H₁"
+msgstr "Evidens för H₁"
+
+msgid "Evidence for H₀"
+msgstr "Evidens för H₀"
+
+msgid "Any Stop"
+msgstr "Stopp oavsett hypotes"
+
+msgid "Unable to compute stopping boundaries: %1$s"
+msgstr "Det gick inte att beräkna stoppgränserna: %1$s"
+
+msgid "Boundaries are shown on the test-statistic scale. Empty cells mean no finite statistic reaches that evidence threshold at that look."
+msgstr "Gränserna visas på teststatistikans skala. Tomma celler innebär att inget ändligt värde på statistikan når den evidenströskeln vid den analysen."
+
+msgid "The design priors use separate look schedules; the boundaries are shown for the schedule ending at N = %1$s."
+msgstr "Designpriorerna använder separata analysscheman; gränserna visas för det schema som slutar vid N = %1$s."
+
+msgid "Lower Statistic"
+msgstr "Nedre värde på teststatistikan"
+
+msgid "Upper Statistic"
+msgstr "Övre värde på teststatistikan"
+
+msgid "Stop for H₁: %1$s"
+msgstr "Stoppa för H₁: %1$s"
+
+msgid "Stop for H₀: %1$s"
+msgstr "Stoppa för H₀: %1$s"
+
+msgid "Sequential bfpwr t-test calculations are performed on the effect-size scale centered at the null value."
+msgstr "Sekventiella t-testberäkningar i bfpwr utförs på effektstorleksskalan centrerad kring nollhypotesens värde."
+
+msgid "The report could not be generated because the Bayes factor sequential design could not be completed with the current settings."
+msgstr "Rapporten kunde inte genereras eftersom den sekventiella designen med bayesfaktor inte kunde slutföras med de aktuella inställningarna."
+
+msgid "We performed a sequential Bayes factor design calculation to determine the required maximum sample size for %1$s."
+msgstr "Vi gjorde en beräkning för en sekventiell design med bayesfaktor för att bestämma den nödvändiga största stickprovsstorleken för %1$s."
+
+msgid "We performed a sequential Bayes factor design calculation for %1$s."
+msgstr "Vi gjorde en beräkning för en sekventiell design med bayesfaktor för %1$s."
+
+msgid "Sample sizes and batch sizes count participants (each participant providing two paired observations)."
+msgstr "Storleken på stickprov och datatillskott anges som antal deltagare (varje deltagare bidrar med två parade observationer)."
+
+msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
+msgstr "Storleken på stickprov och datatillskott anges separat för grupp 1 och 2."
+
+msgid "Sample sizes and batch sizes are expressed in the units used to define the unit information SD."
+msgstr "Storleken på stickprov och datatillskott uttrycks i de enheter som används för att definiera standardavvikelsen per informationsenhet."
+
+msgid "Sample sizes and batch sizes count observations in the single sample."
+msgstr "Storleken på stickprov och datatillskott anges som antal observationer i det enda stickprovet."
+
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)"
+msgstr "$n_max,1 = %1$s$ och $n_max,2 = %2$s$ (totalt %3$s observationer)"
+
+msgid "The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, using %4$s."
+msgstr "Det planerade schemat sträckte sig från $n_min,1 = %1$s$ och $n_min,2 = %2$s$ till %3$s, med %4$s."
+
+msgid "The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s."
+msgstr "Det planerade schemat sträckte sig från $n_min = %1$s$ till $n_max = %3$s$, med %2$s."
+
+msgid "The search did not reach the target probability of conclusive evidence for %1$s within the specified sample-size range."
+msgstr "Sökningen nådde inte målsannolikheten för avgörande evidens för %1$s inom det angivna intervallet för stickprovsstorlek."
+
+msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
+msgstr "$n_max,1 = %1$s$ och $n_max,2 = %2$s$"
+
+msgid "$n_max = %1$s$"
+msgstr "$n_max = %1$s$"
+
+msgid "The selected maximum sample size of %1$s did not meet both targets."
+msgstr "Den valda största stickprovsstorleken %1$s uppfyllde inte båda målen."
+
+msgid "The smallest planned maximum sample size that met both targets was %1$s."
+msgstr "Den minsta planerade maximala stickprovsstorlek som uppfyllde båda målen var %1$s."
+
+msgid "Both targets were met at the selected maximum sample size of %1$s."
+msgstr "Båda målen uppfylldes vid den valda största stickprovsstorleken %1$s."
+
+msgid "Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ and $n_min,2 = %3$s$ to %4$s, using %5$s."
+msgstr "Under designpriorn för %1$s sträckte sig det planerade schemat från $n_min,1 = %2$s$ och $n_min,2 = %3$s$ till %4$s, med %5$s."
+
+msgid "Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to $n_max = %4$s$, using %3$s."
+msgstr "Under designpriorn för %1$s sträckte sig det planerade schemat från $n_min = %2$s$ till $n_max = %4$s$, med %3$s."
+
+msgid "a single planned look"
+msgstr "en enda planerad analys"
+
+msgid "batches of %1$s in group 1 and %2$s in group 2"
+msgstr "tillskott om %1$s i grupp 1 och %2$s i grupp 2"
+
+msgid "group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive looks"
+msgstr "stickprovsstorlekar på %1$s i grupp 1 och %2$s i grupp 2 vid på varandra följande analyser"
+
+msgid "batches of %1$s"
+msgstr "tillskott om %1$s"
+
+msgid "sample sizes of %1$s at successive looks"
+msgstr "stickprovsstorlekar på %1$s vid på varandra följande analyser"
+
+msgid "Under the H₁ design prior, the expected sample sizes were $E(n₁) = %1$s$ ($SD(n₁) = %2$s$) and $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under the H₀ design prior, they were $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) and $E(n₂) = %7$s$ ($SD(n₂) = %8$s$)."
+msgstr "Under designpriorn för H₁ var de förväntade stickprovsstorlekarna $E(n₁) = %1$s$ ($SD(n₁) = %2$s$) och $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under designpriorn för H₀ var de $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) och $E(n₂) = %7$s$ ($SD(n₂) = %8$s$)."
+
+msgid "Under the H₁ design prior, the expected sample size was $E(n) = %1$s$ ($SD(n) = %2$s$). Under the H₀ design prior, it was $E(n) = %3$s$ ($SD(n) = %4$s$)."
+msgstr "Under designpriorn för H₁ var den förväntade stickprovsstorleken $E(n) = %1$s$ ($SD(n) = %2$s$). Under designpriorn för H₀ var den $E(n) = %3$s$ ($SD(n) = %4$s$)."
+
+msgid "R code could not be generated because the sequential design could not be computed."
+msgstr "R-kod kunde inte genereras eftersom den sekventiella designen inte kunde beräknas."
+
+msgid "Unable to compute stopping probabilities: %1$s"
+msgstr "Det gick inte att beräkna stoppsannolikheterna: %1$s"
+
+msgid "Cumulative probability"
+msgstr "Kumulativ sannolikhet"
+
+msgid "The conclusive and misleading curves show the probabilities of having reached the corresponding evidence threshold by each look. The inconclusive curve shows the probability of reaching neither threshold by that look."
+msgstr "Kurvorna för avgörande och missvisande evidens visar sannolikheten för att respektive evidenströskel har nåtts senast vid varje analys. Kurvan för otillräcklig evidens visar sannolikheten för att ingen av trösklarna har nåtts senast vid den analysen."
+
+msgid "No finite stopping boundaries are available for the current settings."
+msgstr "Inga ändliga stoppgränser är tillgängliga för de aktuella inställningarna."
+
+msgid "Target"
+msgstr "Mål"
+
+msgid "Boundary"
+msgstr "Gräns"
+
+msgid "Each curve gives the %1$s that corresponds to a Bayes factor stopping threshold at a look. Crossing a boundary triggers stopping for H₁ or H₀."
+msgstr "Varje kurva visar det %1$s som motsvarar en stopptröskel för bayesfaktorn vid en analys. Om en gräns passeras stoppas studien för H₁ eller H₀."
+
+msgid "critical t-value"
+msgstr "kritiska t-värde"
+
+msgid "Critical t-value"
+msgstr "Kritiskt t-värde"
+
+msgid "critical z-value"
+msgstr "kritiska z-värde"
+
+msgid "Critical z-value"
+msgstr "Kritiskt z-värde"
+
+msgid "critical value"
+msgstr "kritiska värde"
+
+msgid "Critical value"
+msgstr "Kritiskt värde"
+
+msgid "Lower"
+msgstr "Nedre"
+
+msgid "Upper"
+msgstr "Övre"
+
+msgid "The alternative hazard ratio must differ from the null hazard ratio."
+msgstr "Hazardkvoten under alternativhypotesen måste skilja sig från hazardkvoten under nollhypotesen."
+
+msgid "The subjects + events survival calculation supports only a null hazard ratio of 1. Use events only or group sequential accrual for a non-null hazard-ratio margin."
+msgstr "Överlevnadsberäkningen med deltagare + händelser stöder endast en hazardkvot på 1 under nollhypotesen. Använd enbart händelser eller gruppsekventiell rekrytering för en hazardkvotsmarginal som avviker från 1."
+
+msgid "The subjects + events survival calculation returned no finite sample size. With exponential entry, this happens when the entry rate parameter γ is 0 or equals a group's event hazard plus dropout hazard; change γ slightly."
+msgstr "Överlevnadsberäkningen med deltagare + händelser gav ingen ändlig stickprovsstorlek. Vid exponentiellt inträde inträffar detta när parametern γ för inträdestakt är 0 eller är lika med summan av en grupps händelsehazard och bortfallshazard; ändra γ något."
+
+msgid "group 1 event probability"
+msgstr "händelsesannolikhet i grupp 1"
+
+msgid "group 2 event probability"
+msgstr "händelsesannolikhet i grupp 2"
+
+msgid "baseline event probability"
+msgstr "referenssannolikhet för händelsen"
+
+msgid "The alternative binary effect must be finite."
+msgstr "Den alternativa binära effekten måste vara ändlig."
+
+msgid "Alternative risk ratios and odds ratios must be greater than 0."
+msgstr "Riskkvoter och oddskvoter under alternativhypotesen måste vara större än 0."
+
+msgid "The baseline event probability and alternative binary effect imply a group 2 event probability outside (0, 1)."
+msgstr "Referenssannolikheten för händelsen och den alternativa binära effekten ger en händelsesannolikhet i grupp 2 utanför intervallet (0, 1)."
+
+msgid "The %1$s must be greater than 0 and less than 1."
+msgstr "%1$s måste vara större än 0 och mindre än 1."
+
+msgid "One-sided"
+msgstr "Ensidig"
+
+msgid "Two-sided symmetric"
+msgstr "Tvåsidig symmetrisk"
+
+msgid "Two-sided asymmetric β-spending (binding futility)"
+msgstr "Tvåsidig asymmetrisk β-spendering (bindande stopp för otillräcklig effekt)"
+
+msgid "Two-sided asymmetric β-spending (non-binding futility)"
+msgstr "Tvåsidig asymmetrisk β-spendering (icke-bindande stopp för otillräcklig effekt)"
+
+msgid "Canonical effect (δ)"
+msgstr "Kanonisk effekt (δ)"
+
+msgid "Standardized mean difference (one sample / paired)"
+msgstr "Standardiserad medelvärdesskillnad (ett stickprov/parade)"
+
+msgid "Standardized mean difference (independent samples)"
+msgstr "Standardiserad medelvärdesskillnad (oberoende stickprov)"
+
+msgid "Mean difference (one sample / paired)"
+msgstr "Medelvärdesskillnad (ett stickprov/parade)"
+
+msgid "Mean difference (independent samples)"
+msgstr "Medelvärdesskillnad (oberoende stickprov)"
+
+msgid "Two-sample binary endpoint"
+msgstr "Binärt utfall med två stickprov"
+
+msgid "Survival hazard ratio"
+msgstr "Hazardkvot för överlevnad"
+
+msgid "Information ratio"
+msgstr "Informationskvot"
+
+msgid "Fixed design value"
+msgstr "Värde för fast design"
+
+msgid "O'Brien-Fleming spending"
+msgstr "O’Brien–Fleming-spendering"
+
+msgid "Pocock spending"
+msgstr "Pocock-spendering"
+
+msgid "Hwang-Shih-DeCani"
+msgstr "Hwang–Shih–DeCani"
+
+msgid "Kim-DeMets power"
+msgstr "Kim–DeMets potens"
+
+msgid "O'Brien-Fleming"
+msgstr "O’Brien–Fleming"
+
+msgid "Pocock"
+msgstr "Pocock"
+
+msgid "Wang-Tsiatis"
+msgstr "Wang–Tsiatis"
+
+msgid "The information fraction schedule must contain K or K - 1 values."
+msgstr "Schemat för informationsandelar måste innehålla K eller K - 1 värden."
+
+msgid "When K information fractions are supplied, the final value must be 1."
+msgstr "När K informationsandelar anges måste det sista värdet vara 1."
+
+msgid "When K - 1 information fractions are supplied, all values must be less than 1."
+msgstr "När K - 1 informationsandelar anges måste alla värden vara mindre än 1."
+
+msgid "Information fractions must be greater than 0 and no larger than 1."
+msgstr "Informationsandelarna måste vara större än 0 och högst 1."
+
+msgid "Information fractions must be strictly increasing."
+msgstr "Informationsandelarna måste vara strikt stigande."
+
+msgid "Group Sequential Design"
+msgstr "Gruppsekventiell design"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "α"
+msgstr "α"
+
+msgid "Power (1 - β)"
+msgstr "Teststyrka (1 - β)"
+
+msgid "Planning Metric"
+msgstr "Planeringsmått"
+
+msgid "Unable to compute classical group sequential design: %1$s"
+msgstr "Det gick inte att beräkna den klassiska gruppsekventiella designen: %1$s"
+
+msgid "Inflation Ratio"
+msgstr "Utökningsfaktor"
+
+msgid "α is the one-sided Type I error rate. For symmetric two-sided designs, the total Type I error rate is 2α."
+msgstr "α är den ensidiga risken för typ I-fel. För symmetriska tvåsidiga designer är den totala risken för typ I-fel 2α."
+
+msgid "Sample Size / Event Details"
+msgstr "Detaljer om stickprovsstorlek/händelser"
+
+msgid "Quantity"
+msgstr "Storhet"
+
+msgid "Fixed Design"
+msgstr "Fast design"
+
+msgid "Maximum / Final"
+msgstr "Största/slutlig"
+
+msgid "Expected"
+msgstr "Förväntat"
+
+msgid "Unable to compute sample size / event details: %1$s"
+msgstr "Det gick inte att beräkna detaljer om stickprovsstorlek/händelser: %1$s"
+
+msgid "Group 1 sample size"
+msgstr "Stickprovsstorlek i grupp 1"
+
+msgid "Group 2 sample size"
+msgstr "Stickprovsstorlek i grupp 2"
+
+msgid "Enrolled subjects"
+msgstr "Rekryterade deltagare"
+
+msgid "Expected analysis time"
+msgstr "Förväntad analystidpunkt"
+
+msgid "Study duration"
+msgstr "Studielängd"
+
+msgid "Group sample sizes are split from the total sample size using the allocation ratio N₂/N₁. Expected values are probability-weighted expected total sample sizes split by the same ratio."
+msgstr "Gruppstorlekarna fördelas från den totala stickprovsstorleken med tilldelningskvoten N₂/N₁. De förväntade värdena är sannolikhetsvägda förväntade totala stickprovsstorlekar som fördelas med samma kvot."
+
+msgid "Survival subject and analysis-time quantities are derived from the accrual assumptions. Fixed-design values use the corresponding fixed-design survival calculation; maximum/final values use the group sequential design. Event information is summarized in the main design table and look schedule."
+msgstr "Storheter för deltagarantal och analystidpunkter i överlevnadsdesignen härleds från rekryteringsantagandena. Värden för fast design använder motsvarande överlevnadsberäkning för en fast design; största/slutliga värden använder den gruppsekventiella designen. Informationsmängden baserad på händelser sammanfattas i huvudtabellen för designen och i analysschemat."
+
+msgid "Effect Scale Conversions"
+msgstr "Omvandlingar mellan effektskalor"
+
+msgid "Value"
+msgstr "Värde"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Canonical δ under H₁"
+msgstr "Kanoniskt δ under H₁"
+
+msgid "Standardized mean difference"
+msgstr "Standardiserad medelvärdesskillnad"
+
+msgid "Mean difference divided by the outcome SD or paired-difference SD."
+msgstr "Medelvärdesskillnad dividerad med utfallets standardavvikelse eller standardavvikelsen för parade skillnader."
+
+msgid "Mean difference divided by the common outcome SD."
+msgstr "Medelvärdesskillnad dividerad med den gemensamma standardavvikelsen för utfallet."
+
+msgid "Alternative effect used to derive the group 2 event probability."
+msgstr "Alternativ effekt som används för att härleda händelsesannolikheten i grupp 2."
+
+msgid "Group 1 event probability"
+msgstr "Händelsesannolikhet i grupp 1"
+
+msgid "Baseline event probability under the alternative hypothesis."
+msgstr "Referenssannolikhet för händelsen under alternativhypotesen."
+
+msgid "Event probability in group 1 under the alternative hypothesis."
+msgstr "Händelsesannolikhet i grupp 1 under alternativhypotesen."
+
+msgid "Group 2 event probability"
+msgstr "Händelsesannolikhet i grupp 2"
+
+msgid "Derived from the baseline event probability and selected alternative binary effect."
+msgstr "Härledd från referenssannolikheten för händelsen och den valda alternativa binära effekten."
+
+msgid "Event probability in group 2 under the alternative hypothesis."
+msgstr "Händelsesannolikhet i grupp 2 under alternativhypotesen."
+
+msgid "Alternative risk difference"
+msgstr "Alternativ riskdifferens"
+
+msgid "Alternative risk ratio"
+msgstr "Alternativ riskkvot"
+
+msgid "Alternative odds ratio"
+msgstr "Alternativ oddskvot"
+
+msgid "Information-scale effect used by the sequential calculations."
+msgstr "Effekt på informationsskalan som används i de sekventiella beräkningarna."
+
+msgid "The one-sample/paired standardized mean difference is used directly as the information-scale effect."
+msgstr "Den standardiserade medelvärdesskillnaden för ett stickprov/parade stickprov används direkt som effekt på informationsskalan."
+
+msgid "Derived from the fixed-design total sample size computed from the independent-samples standardized mean difference and allocation ratio."
+msgstr "Härledd från den totala stickprovsstorleken för en fast design, beräknad utifrån den standardiserade medelvärdesskillnaden för oberoende stickprov och tilldelningskvoten."
+
+msgid "The raw mean difference is divided by the relevant SD and used as the information-scale effect."
+msgstr "Medelvärdesskillnaden på den ursprungliga skalan divideras med den relevanta standardavvikelsen och används som effekt på informationsskalan."
+
+msgid "Derived from the fixed-design total sample size computed from the mean difference, common SD, and allocation ratio."
+msgstr "Härledd från den totala stickprovsstorleken för en fast design, beräknad utifrån medelvärdesskillnaden, den gemensamma standardavvikelsen och tilldelningskvoten."
+
+msgid "Derived from the fixed-design total sample size computed from the entered event probabilities or from the baseline event probability and alternative binary effect."
+msgstr "Härledd från den totala stickprovsstorleken för en fast design, beräknad utifrån de angivna händelsesannolikheterna eller utifrån referenssannolikheten för händelsen och den alternativa binära effekten."
+
+msgid "Derived from the event information implied by the hazard-ratio alternative, null hazard ratio, allocation ratio, and selected survival information method."
+msgstr "Härledd från den informationsmängd baserad på händelser som följer av hazardkvoten under alternativhypotesen, hazardkvoten under nollhypotesen, tilldelningskvoten och den valda metoden för överlevnadsinformation."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nej"
+
+msgid "Fixed Information Ratio"
+msgstr "Informationskvot för fast design"
+
+msgid "Maximum Information Ratio"
+msgstr "Största informationskvot"
+
+msgid "Expected Information Ratio"
+msgstr "Förväntad informationskvot"
+
+msgid "Information Ratio"
+msgstr "Informationskvot"
+
+msgid "information ratio"
+msgstr "informationskvot"
+
+msgid "Fixed Design Value"
+msgstr "Värde för fast design"
+
+msgid "Maximum Value"
+msgstr "Största värde"
+
+msgid "Expected Value"
+msgstr "Förväntat värde"
+
+msgid "Planned Value"
+msgstr "Planerat värde"
+
+msgid "fixed-design value"
+msgstr "värde för fast design"
+
+msgid "Fixed Design Total Sample Size"
+msgstr "Total stickprovsstorlek för fast design"
+
+msgid "Maximum Total Sample Size"
+msgstr "Största totala stickprovsstorlek"
+
+msgid "Expected Total Sample Size"
+msgstr "Förväntad total stickprovsstorlek"
+
+msgid "Total Sample Size"
+msgstr "Total stickprovsstorlek"
+
+msgid "total sample size"
+msgstr "total stickprovsstorlek"
+
+msgid "Fixed Design Events"
+msgstr "Händelser för fast design"
+
+msgid "Maximum Events"
+msgstr "Största antal händelser"
+
+msgid "Expected Events"
+msgstr "Förväntat antal händelser"
+
+msgid "Events"
+msgstr "Händelser"
+
+msgid "events"
+msgstr "händelser"
+
+msgid "Fixed Design Information Units"
+msgstr "Informationsenheter för fast design"
+
+msgid "Maximum Information Units"
+msgstr "Största antal informationsenheter"
+
+msgid "Expected Information Units"
+msgstr "Förväntat antal informationsenheter"
+
+msgid "Information Units"
+msgstr "Informationsenheter"
+
+msgid "information units"
+msgstr "informationsenheter"
+
+msgid "In information-ratio mode, fixed design information and maximum information are relative information values, not observations or events."
+msgstr "I läget Informationskvot är informationsmängden för fast design och den största informationsmängden relativa informationsvärden, inte observationer eller händelser."
+
+msgid "In fixed design value mode, the entered value defines the scale for the maximum and expected values. It may represent information units, total sample size, or events depending on the endpoint."
+msgstr "I läget Värde för fast design definierar det angivna värdet skalan för de största och förväntade värdena. Det kan representera informationsenheter, total stickprovsstorlek eller händelser beroende på utfall."
+
+msgid "Canonical δ is the information-scale effect; it is not generally Cohen's d. The table reports information units."
+msgstr "Kanoniskt δ är effekten på informationsskalan; det är inte nödvändigtvis Cohens d. Tabellen visar informationsenheter."
+
+msgid "For one-sample and paired normal designs, the standardized mean difference uses the outcome SD or the SD of paired differences. The table reports information units."
+msgstr "För designer med normalfördelade data och ett stickprov eller parade stickprov använder den standardiserade medelvärdesskillnaden utfallets standardavvikelse eller standardavvikelsen för parade skillnader. Tabellen visar informationsenheter."
+
+msgid "For independent-samples normal designs, values labeled total sample size are total observations across both groups; the allocation ratio determines the group split."
+msgstr "För designer med normalfördelade data och oberoende stickprov är värden med etiketten total stickprovsstorlek det totala antalet observationer i båda grupperna; tilldelningskvoten bestämmer fördelningen mellan grupperna."
+
+msgid "For one-sample and paired mean-difference designs, δ is the mean difference divided by the outcome SD or SD of paired differences. The table reports information units."
+msgstr "För designer baserade på medelvärdesskillnad med ett stickprov eller parade stickprov är δ medelvärdesskillnaden dividerad med utfallets standardavvikelse eller standardavvikelsen för parade skillnader. Tabellen visar informationsenheter."
+
+msgid "For two-sample binary endpoints, values labeled total sample size are total observations across both groups; the entered event probabilities or derived event probabilities and selected null margin define the endpoint."
+msgstr "För binära utfall med två stickprov är värden med etiketten total stickprovsstorlek det totala antalet observationer i båda grupperna; de angivna eller härledda händelsesannolikheterna och den valda marginalen för nollhypotesen definierar utfallet."
+
+msgid "For survival events-only mode, values labeled events are required event counts; this mode does not estimate enrolled subjects or analysis times."
+msgstr "I överlevnadsläget Enbart händelser är värden med etiketten händelser de händelseantal som krävs; detta läge skattar inte antalet rekryterade deltagare eller analystidpunkter."
+
+msgid "For the subjects + events survival mode, values labeled events are event counts. Enrolled-subject rows are planned or expected participant counts under the accrual assumptions, not event counts."
+msgstr "I överlevnadsläget Deltagare + händelser är värden med etiketten händelser händelseantal. Rader för rekryterade deltagare anger planerade eller förväntade deltagarantal enligt rekryteringsantagandena, inte händelseantal."
+
+msgid "For group sequential accrual survival mode, values labeled events are event information; expected analysis time is measured from trial start in the same time unit as the survival inputs."
+msgstr "I överlevnadsläget Gruppsekventiell rekrytering är värden med etiketten händelser informationsmängd baserad på händelser; förväntad analystidpunkt mäts från studiestarten i samma tidsenhet som indata för överlevnad."
+
+msgid "Boundaries are based on the selected information fractions, α and β targets, and boundary family: upper = %1$s."
+msgstr "Gränserna baseras på de valda informationsandelarna, målen för α och β samt gränsfamiljen: övre = %1$s."
+
+msgid "Boundaries are based on the selected information fractions, α and β targets, and symmetric boundary family: upper/lower = %1$s."
+msgstr "Gränserna baseras på de valda informationsandelarna, målen för α och β samt den symmetriska gränsfamiljen: övre/nedre = %1$s."
+
+msgid "Boundaries are based on the selected information fractions, α and β targets, and boundary families: upper = %1$s; lower = %2$s."
+msgstr "Gränserna baseras på de valda informationsandelarna, målen för α och β samt gränsfamiljerna: övre = %1$s; nedre = %2$s."
+
+msgid "%1$s (parameter = %2$s)"
+msgstr "%1$s (parameter = %2$s)"
+
+msgid "Lower Bound"
+msgstr "Nedre gräns"
+
+msgid "Upper Bound"
+msgstr "Övre gräns"
+
+msgid "Information Fraction"
+msgstr "Informationsandel"
+
+msgid "Upper-tail p"
+msgstr "p, övre svans"
+
+msgid "Lower-tail p"
+msgstr "p, nedre svans"
+
+msgid "Nominal p values are one-sided tail areas for crossing the displayed Z-boundary."
+msgstr "Nominella p-värden är ensidiga svansareor för passage av den visade Z-gränsen."
+
+msgid "For asymmetric designs, the lower bound is a futility boundary."
+msgstr "För asymmetriska designer är den nedre gränsen en stoppgräns för otillräcklig effekt."
+
+msgid "For asymmetric designs, O'Brien-Fleming and Pocock selections are implemented as Lan-DeMets spending functions."
+msgstr "För asymmetriska designer implementeras valen O’Brien–Fleming och Pocock som Lan–DeMets-spenderingsfunktioner."
+
+msgid "Look Schedule"
+msgstr "Analysschema"
+
+msgid "Information"
+msgstr "Informationsmängd"
+
+msgid "Unable to compute look schedule: %1$s"
+msgstr "Det gick inte att beräkna analysschemat: %1$s"
+
+msgid "Expected Analysis Time"
+msgstr "Förväntad analystidpunkt"
+
+msgid "Expected Enrolled Subjects"
+msgstr "Förväntat antal rekryterade deltagare"
+
+msgid "Expected Accrued Events"
+msgstr "Förväntat antal inträffade händelser"
+
+msgid "Expected enrolled subjects and expected accrued events are accrual-model quantities at each analysis time. The events column is the planned event information used for boundary construction."
+msgstr "Förväntat antal rekryterade deltagare och förväntat antal inträffade händelser är storheter från rekryteringsmodellen vid varje analystidpunkt. Händelsekolumnen är den planerade informationsmängd baserad på händelser som används för att konstruera gränserna."
+
+msgid "Efficacy Bound"
+msgstr "Stoppgräns för effekt"
+
+msgid "Upper Efficacy Bound"
+msgstr "Övre stoppgräns för effekt"
+
+msgid "Lower Efficacy Bound"
+msgstr "Nedre stoppgräns för effekt"
+
+msgid "Futility Bound"
+msgstr "Stoppgräns för otillräcklig effekt"
+
+msgid "Final Boundary Crossing Probabilities"
+msgstr "Slutliga sannolikheter för gränspassage"
+
+msgid "Assumption"
+msgstr "Antagande"
+
+msgid "Cross Efficacy Bound"
+msgstr "Passage av stoppgräns för effekt"
+
+msgid "No Boundary Crossing"
+msgstr "Ingen gränspassage"
+
+msgid "Unable to compute final boundary crossing probabilities: %1$s"
+msgstr "Det gick inte att beräkna slutliga sannolikheter för gränspassage: %1$s"
+
+msgid "Probabilities are cumulative through the final planned look."
+msgstr "Sannolikheterna är kumulativa fram till den sista planerade analysen."
+
+msgid "Cumulative Boundary Crossing Probabilities by Look"
+msgstr "Kumulativa sannolikheter för gränspassage per analys"
+
+msgid "No Boundary Crossing Yet"
+msgstr "Ingen gränspassage ännu"
+
+msgid "Unable to compute cumulative boundary crossing probabilities: %1$s"
+msgstr "Det gick inte att beräkna kumulativa sannolikheter för gränspassage: %1$s"
+
+msgid "Cumulative probabilities show the probability that a boundary has been crossed by each look."
+msgstr "Kumulativa sannolikheter visar sannolikheten för att en gräns har passerats senast vid varje analys."
+
+msgid "New Boundary Crossings by Look"
+msgstr "Nya gränspassager per analys"
+
+msgid "Unable to compute new boundary crossings: %1$s"
+msgstr "Det gick inte att beräkna nya gränspassager: %1$s"
+
+msgid "New crossing probabilities isolate boundary crossings that first occur at the given look."
+msgstr "Sannolikheter för nya gränspassager avser gränspassager som inträffar för första gången vid den givna analysen."
+
+msgid "Non-Binding Type I Error Accounting"
+msgstr "Beräkning av typ I-felsrisk vid icke-bindande stopp"
+
+msgid "Stagewise Efficacy Crossing"
+msgstr "Stegvis passage av stoppgräns för effekt"
+
+msgid "Cumulative Efficacy Crossing"
+msgstr "Kumulativ passage av stoppgräns för effekt"
+
+msgid "Unable to compute non-binding Type I error accounting: %1$s"
+msgstr "Det gick inte att beräkna typ I-felsrisken vid icke-bindande stopp: %1$s"
+
+msgid "These probabilities evaluate Type I error for the efficacy rule when crossing the futility bound would not force stopping."
+msgstr "Dessa sannolikheter utvärderar typ I-felsrisken för effektregeln när passage av gränsen för otillräcklig effekt inte tvingar fram ett stopp."
+
+msgid "Cross Lower Efficacy Bound"
+msgstr "Passage av nedre stoppgräns för effekt"
+
+msgid "Cross Futility Bound"
+msgstr "Passage av stoppgräns för otillräcklig effekt"
+
+msgid "Other"
+msgstr "Övrigt"
+
+msgid "Explanation"
+msgstr "Förklaring"
+
+msgid "The requested classical group sequential design could not be completed with the current settings."
+msgstr "Den begärda klassiska gruppsekventiella designen kunde inte slutföras med de aktuella inställningarna."
+
+msgid "Maximum %1$s: %2$s (corresponding fixed design: %3$s)."
+msgstr "Största %1$s: %2$s (motsvarande fasta design: %3$s)."
+
+msgid "This is a one-sided classical group sequential design with %1$s planned looks, including the final analysis."
+msgstr "Detta är en ensidig klassisk gruppsekventiell design med %1$s planerade analyser, inklusive slutanalysen."
+
+msgid "This is a two-sided symmetric classical group sequential design with %1$s planned looks, including the final analysis."
+msgstr "Detta är en tvåsidig symmetrisk klassisk gruppsekventiell design med %1$s planerade analyser, inklusive slutanalysen."
+
+msgid "This is a two-sided asymmetric β-spending (binding futility) classical group sequential design with %1$s planned looks, including the final analysis."
+msgstr "Detta är en tvåsidig asymmetrisk klassisk gruppsekventiell design med β-spendering (bindande stopp för otillräcklig effekt) och %1$s planerade analyser, inklusive slutanalysen."
+
+msgid "This is a two-sided asymmetric β-spending (non-binding futility) classical group sequential design with %1$s planned looks, including the final analysis."
+msgstr "Detta är en tvåsidig asymmetrisk klassisk gruppsekventiell design med β-spendering (icke-bindande stopp för otillräcklig effekt) och %1$s planerade analyser, inklusive slutanalysen."
+
+msgid "R code could not be generated because the classical group sequential design could not be computed."
+msgstr "R-kod kunde inte genereras eftersom den klassiska gruppsekventiella designen inte kunde beräknas."
+
+msgid "Unable to compute stopping boundaries plot: %1$s"
+msgstr "Det gick inte att beräkna diagrammet för stoppgränser: %1$s"
+
+msgid "Information fraction"
+msgstr "Informationsandel"
+
+msgid "Boundary Crossing Probabilities"
+msgstr "Sannolikheter för gränspassage"
+
+msgid "Unable to compute crossing probabilities plot: %1$s"
+msgstr "Det gick inte att beräkna diagrammet för sannolikheter för gränspassage: %1$s"
+
+msgid "Under"
+msgstr "Under"
+
+msgid "Upper (non-binding)"
+msgstr "Övre (icke-bindande)"
+
+msgid "Effect size can't be 0."
+msgstr "Effektstorleken får inte vara 0."
+
+msgid "The comparison proportion can't be equal to the hypothesized proportion with a 'Two-sided' alternative hypothesis."
+msgstr "Jämförelseandelen får inte vara lika med den hypotetiska andelen vid en tvåsidig alternativhypotes."
+
+msgid "The comparison proportion has to be less than the hypothesized proportion with an alternative hypothesis of 'Less'."
+msgstr "Jämförelseandelen måste vara mindre än den hypotetiska andelen vid en alternativhypotes med riktningen mindre än."
+
+msgid "The comparison proportion has to be greater than the hypothesized proportion with an alternative hypothesis of 'Greater'."
+msgstr "Jämförelseandelen måste vara större än den hypotetiska andelen vid en alternativhypotes med riktningen större än."
+
+msgid "Invalid alternative."
+msgstr "Ogiltig alternativhypotes."
+
+msgid "The comparison proportion can't be equal to the baseline proportion with a 'Two-sided' alternative hypothesis."
+msgstr "Jämförelseandelen får inte vara lika med baslinjeandelen vid en tvåsidig alternativhypotes."
+
+msgid "The comparison proportion has to be less than the baseline proportion with an alternative hypothesis of 'Less'."
+msgstr "Jämförelseandelen måste vara mindre än baslinjeandelen vid en alternativhypotes med riktningen mindre än."
+
+msgid "The comparison proportion has to be greater than the baseline proportion with an alternative hypothesis of 'Greater'."
+msgstr "Jämförelseandelen måste vara större än baslinjeandelen vid en alternativhypotes med riktningen större än."
+
+msgid "The variance ratio can't be 1 with a 'Two-sided' alternative hypothesis."
+msgstr "Varianskvoten får inte vara 1 vid en tvåsidig alternativhypotes."
+
+msgid "The variance ratio has to be less than 1 with an alternative hypothesis 'Less'."
+msgstr "Varianskvoten måste vara mindre än 1 vid en alternativhypotes med riktningen mindre än."
+
+msgid "The variance ratio has to be greater than 1 with an alternative hypothesis of 'Greater'."
+msgstr "Varianskvoten måste vara större än 1 vid en alternativhypotes med riktningen större än."
+
+msgid "BF₁₀ ≥ %1$s"
+msgstr "BF₁₀ ≥ %1$s"
+
+msgid "BF₀₁ ≥ %1$s"
+msgstr "BF₀₁ ≥ %1$s"
+
+msgid "The analysis prior '%1$s' is not available for z-tests."
+msgstr "Analyspriorn ”%1$s” är inte tillgänglig för z-tester."
+
+msgid "Point proportion"
+msgstr "Punktandel"
+
+msgid "a = %1$s, b = %2$s, lower = %3$s, upper = %4$s"
+msgstr "a = %1$s, b = %2$s, nedre = %3$s, övre = %4$s"
+
+msgid "Explanation:"
+msgstr "Förklaring:"
+
+msgid "Two-sided"
+msgstr "Tvåsidig"
+
+msgid "Less (One-sided)"
+msgstr "Mindre än (ensidig)"
+
+msgid "Greater (One-sided)"
+msgstr "Större än (ensidig)"
+
+msgid "Power must be less than 1."
+msgstr "Teststyrkan måste vara mindre än 1."
+
+msgid "The purpose of a %s is to evaluate the sensitivity of a design and test."
+msgstr "Syftet med en %s är att utvärdera känsligheten hos en design och ett test."
+
+msgid "an independent samples t-test"
+msgstr "ett t-test för oberoende stickprov"
+
+msgid "a paired samples t-test"
+msgstr "ett t-test för parade stickprov"
+
+msgid "a one sample t-test"
+msgstr "ett t-test för ett stickprov"
+
+msgid "a one sample z-test"
+msgstr "ett z-test för ett stickprov"
+
+msgid "a one sample proportions test"
+msgstr "ett test av en andel i ett stickprov"
+
+msgid "a two samples proportions test"
+msgstr "ett test av andelar i två stickprov"
+
+msgid "a one sample variance test"
+msgstr "ett test av varians i ett stickprov"
+
+msgid "a two samples variance test"
+msgstr "ett test av varianser i två stickprov"
+
+msgid "a one sample Poisson rate test"
+msgstr "ett test av Poisson-intensitet i ett stickprov"
+
+msgid "a two samples Poisson rate test"
+msgstr "ett test av Poisson-intensiteter i två stickprov"
+
+msgid "when using"
+msgstr "vid användning av"
+
+msgid "You have chosen to calculate the minimum sample size needed to have an experiment sensitive enough to consistently detect the specified hypothetical effect size"
+msgstr "Du har valt att beräkna den minsta stickprovsstorlek som behövs för att ett experiment ska vara tillräckligt känsligt för att med god tillförlitlighet upptäcka den angivna hypotetiska effektstorleken"
+
+msgid "You have chosen to calculate the minimum hypothetical effect size for which the chosen design will have the specified sensitivity"
+msgstr "Du har valt att beräkna den minsta hypotetiska effektstorlek för vilken den valda designen har den angivna känsligheten"
+
+msgid "You have chosen to calculate the sensitivity of the chosen design for detecting the specified effect size"
+msgstr "Du har valt att beräkna den valda designens känslighet för att upptäcka den angivna effektstorleken"
+
+msgid "Unable to compute the power results. Try to enter less extreme values for the input parameters."
+msgstr "Det gick inte att beräkna resultaten för teststyrka. Försök ange mindre extrema värden för indataparametrarna."
+
+msgid "Power cannot be 1"
+msgstr "Teststyrkan får inte vara 1"
+
+msgid "Effect size can't be 0 with a two-sided alternative hypothesis."
+msgstr "Effektstorleken får inte vara 0 vid en tvåsidig alternativhypotes."
+
+msgid "Effect size has to be lower than 0 with an alternative of lesser."
+msgstr "Effektstorleken måste vara mindre än 0 vid en alternativhypotes med riktningen mindre än."
+
+msgid "Effect size has to be greater than 0 with an alternative of greater."
+msgstr "Effektstorleken måste vara större än 0 vid en alternativhypotes med riktningen större än."
+
+msgid "The specified design leads to (an) unsolvable equation(s) while constructing the power curve. Try to enter less extreme values for the parameters"
+msgstr "Den angivna designen ger ekvationer som inte kan lösas när teststyrkekurvan konstrueras. Försök ange mindre extrema parametervärden"
+
+msgid "Error Message:"
+msgstr "Felmeddelande:"
+
+msgid "Sample size (group 2)"
+msgstr "Stickprovsstorlek (grupp 2)"
+
+msgid "Hypothetical effect size (%s)"
+msgstr "Hypotetisk effektstorlek (%s)"
+
+msgid "Power"
+msgstr "Teststyrka"
+
+msgid "Observed effect size (%s)"
+msgstr "Observerad effektstorlek (%s)"
+
+msgid "Probability Density"
+msgstr "Sannolikhetstäthet"
+
+msgid "A Priori Power Analysis"
+msgstr "A priori-analys av teststyrka"
+
+msgid "Cohen's %s"
+msgstr "Cohens %s"
+
+msgid "Power by effect size"
+msgstr "Teststyrka efter effektstorlek"
+
+msgid "True effect size"
+msgstr "Sann effektstorlek"
+
+msgid "Power to detect"
+msgstr "Teststyrka för upptäckt"
+
+msgid "Likely miss"
+msgstr "Missas sannolikt"
+
+msgid "Good chance of missing"
+msgstr "Stor risk att missa"
+
+msgid "Probably detect"
+msgstr "Upptäcks troligen"
+
+msgid "Almost surely detect"
+msgstr "Upptäcks nästan säkert"
+
+msgid "The power contour plot shows how the sensitivity of the test changes with the hypothetical effect size and the sample sizes in the design. As we increase the sample sizes, smaller effect sizes become reliably detectable."
+msgstr "Konturdiagrammet för teststyrka visar hur testets känslighet förändras med den hypotetiska effektstorleken och designens stickprovsstorlekar. När vi ökar stickprovsstorlekarna kan mindre effektstorlekar upptäckas med god tillförlitlighet."
+
+msgid "Conversely, if one is satisfied to reliably detect only larger effect sizes, smaller sample sizes are needed. The point shows the power of the specified design and effect size."
+msgstr "Omvänt behövs mindre stickprovsstorlekar om man nöjer sig med att kunna upptäcka större effektstorlekar med god tillförlitlighet. Punkten visar teststyrkan för den angivna designen och effektstorleken."
+
+msgid "a sample size of %1$s"
+msgstr "en stickprovsstorlek på %1$s"
+
+msgid "criteria"
+msgstr "kriterierna"
+
+msgid "criterion"
+msgstr "kriteriet"
+
+msgid "have power of at least %1$s"
+msgstr "ha en teststyrka på minst %1$s"
+
+msgid "only be sufficiently sensitive (power >%1$s)"
+msgstr "endast vara tillräckligt känsliga (teststyrka >%1$s)"
+
+msgid "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. If we obtained %1$s our test and design would %2$s to effect sizes of %3$s%4$s."
+msgstr "Teststyrkekurvan ovan visar att testets och designens känslighet ökar med större effektstorlekar. Med %1$s skulle vårt test och vår design %2$s för effektstorlekar på %3$s%4$s."
+
+msgid "We would be more than likely to miss (power less than 50%%) effect sizes less than %1$s%2$s."
+msgstr "Det är mer sannolikt att vi missar än upptäcker effektstorlekar mindre än %1$s%2$s (teststyrka under 50 %%)."
+
+msgid "a sample size of at least %1$s"
+msgstr "en stickprovsstorlek på minst %1$s"
+
+msgid "The power curve above shows how the sensitivity of the test and design is larger for larger effect sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need %4$s."
+msgstr "Teststyrkekurvan ovan visar att testets och designens känslighet ökar med större effektstorlekar. För att vårt test och vår design ska ha tillräcklig känslighet (teststyrka > %1$s) för att upptäcka att %2$s när effektstorleken är %3$s eller större skulle vi behöva %4$s."
+
+msgid "The figure above shows two sampling distributions: the sampling distribution of the %1$s effect size when %2$s (left), and when %3$s%4$s (right)."
+msgstr "Figuren ovan visar två stickprovsfördelningar: stickprovsfördelningen för den %1$s effektstorleken när %2$s (till vänster) och när %3$s%4$s (till höger)."
+
+msgid "Both assume %1$s."
+msgstr "Båda förutsätter %1$s."
+
+msgid "The vertical dashed lines show the %1$s we would set for a %2$s test with %3$s."
+msgstr "De lodräta streckade linjerna visar %1$s som vi skulle använda för ett %2$s test med %3$s."
+
+msgid "When the observed effect size is far enough away from 0 to be more extreme than the %1$s we say we 'reject' the null hypothesis."
+msgstr "När den observerade effektstorleken ligger tillräckligt långt från 0 för att vara mer extrem än %1$s säger vi att vi ”förkastar” nollhypotesen."
+
+msgid "If the null hypothesis were true and %1$s the evidence would lead us to wrongly reject the null hypothesis at most %2$s%% of the time."
+msgstr "Om nollhypotesen vore sann och %1$s skulle evidensen leda till att vi felaktigt förkastar nollhypotesen i högst %2$s %% av fallen."
+
+msgid "On the other hand, if %1$s%2$s, the evidence would exceed the criterion  &mdash; and hence we would correctly claim that %3$s &mdash; at least %4$s%% of the time."
+msgstr "Om däremot %1$s%2$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %3$s &mdash; i minst %4$s %% av fallen."
+
+msgid "The design's power for detecting effects of %1$s%2$s is thus %3$s."
+msgstr "Designens teststyrka för att upptäcka effekter på %1$s%2$s är således %3$s."
+
+msgid "Due to the rounding of the sample size, the actual power can deviate from the target power."
+msgstr "På grund av avrundning av stickprovsstorleken kan den faktiska teststyrkan avvika från den önskade teststyrkan."
+
+msgid "Actual power:"
+msgstr "Faktisk teststyrka:"
+
+msgid "We would need %1$s to reliably (with probability greater than or equal to %2$s) detect an effect size of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "Vi skulle behöva %1$s för att med en sannolikhet på minst %2$s upptäcka en effektstorlek på %3$s%4$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "A design with %1$s will reliably (with probability greater than or equal to %2$s) detect  effect sizes of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "En design med %1$s upptäcker effektstorlekar på %3$s%4$s med en sannolikhet på minst %2$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "A design with %1$s can detect effect sizes of %2$s%3$s with a probability of at least %4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "En design med %1$s kan upptäcka effektstorlekar på %2$s%3$s med en sannolikhet på minst %4$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the effect size is large enough to care about?"
+msgstr "För att utvärdera den design som anges i tabellen kan vi undersöka hur känslig den är för sanna effekter av ökande storlek. Hur sannolikt är det att vi korrekt drar slutsatsen att %1$s när effektstorleken är tillräckligt stor för att vara relevant?"
+
+msgid "The specified design leads to (an) unsolvable equation(s) while computing the values for this power table. Try to enter less extreme values for the parameters."
+msgstr "Den angivna designen ger ekvationer som inte kan lösas vid beräkning av värdena i denna tabell över teststyrka. Försök ange mindre extrema parametervärden."
+
+msgid "|h|"
+msgstr "|h|"
+
+msgid "Power Contour"
+msgstr "Konturdiagram för teststyrka"
+
+msgid "Power Curve by Effect Size"
+msgstr "Teststyrkekurva efter effektstorlek"
+
+msgid "Power Curve by N"
+msgstr "Teststyrkekurva efter N"
+
+msgid "Power Demonstration"
+msgstr "Illustration av teststyrka"
+
+msgid "Synthetic Dataset"
+msgstr "Syntetisk datamängd"
+
+msgid "Characteristics"
+msgstr "Egenskaper"
+
+msgid "Post Hoc Power Analysis"
+msgstr "Post hoc-analys av teststyrka"
+
+msgid "The generated dataset must be saved as a .csv or .txt file."
+msgstr "Den genererade datamängden måste sparas som en .csv- eller .txt-fil."
+
+msgid "The generated dataset could not be saved. Please make sure that the specified path exists and the specified csv file is closed."
+msgstr "Den genererade datamängden kunde inte sparas. Kontrollera att den angivna sökvägen finns och att den angivna csv-filen är stängd."
+
+msgid "The synthetic dataset is saved as %s"
+msgstr "Den syntetiska datamängden har sparats som %s"
+
+msgid "Hypothesized rate (%s)"
+msgstr "Hypotetisk intensitet (%s)"
+
+msgid "Comparison rate (%s)"
+msgstr "Jämförelseintensitet (%s)"
+
+msgid "Effect size (%s)"
+msgstr "Effektstorlek (%s)"
+
+msgid "True effect size (%s)"
+msgstr "Sann effektstorlek (%s)"
+
+msgid "effect sizes of %s"
+msgstr "effektstorlekar på %s"
+
+msgid "We would need %1$s to reliably (with probability greater than %2$s) detect %3$s%4$s%5$s, assuming a %6$s criterion for detection that allows for a maximum Type I error rate of %7$s."
+msgstr "Vi skulle behöva %1$s för att med en sannolikhet större än %2$s upptäcka %3$s%4$s%5$s. Detta förutsätter ett %6$s kriterium för upptäckt med en risk för typ I-fel på högst %7$s."
+
+msgid "A design with %1$s will reliably (with probability greater than %2$s) detect  %3$s%4$s%5$s, assuming a %6$s criterion for detection that allows for a maximum Type I error rate of %7$s."
+msgstr "En design med %1$s upptäcker %3$s%4$s%5$s med en sannolikhet större än %2$s. Detta förutsätter ett %6$s kriterium för upptäckt med en risk för typ I-fel på högst %7$s."
+
+msgid "A design with %1$s can detect %2$s%3$s%4$s with a probability of at least %5$s, assuming a %6$s criterion for detection that allows for a maximum Type I error rate of %7$s."
+msgstr "En design med %1$s kan upptäcka %2$s%3$s%4$s med en sannolikhet på minst %5$s. Detta förutsätter ett %6$s kriterium för upptäckt med en risk för typ I-fel på högst %7$s."
+
+msgid "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %s when the effect size is large enough to care about?"
+msgstr "För att utvärdera den design som anges i tabellen kan vi undersöka hur känslig den är för sanna effekter av ökande storlek. Hur sannolikt är det att vi korrekt drar slutsatsen att %s när effektstorleken är tillräckligt stor för att vara relevant?"
+
+msgid "effect size"
+msgstr "effektstorlek"
+
+msgid "absolute difference in proportions"
+msgstr "absolut skillnad mellan andelar"
+
+msgid "Conversely, if one is satisfied to reliably detect only larger effect sizes, smaller sample sizes are needed. The solid black curve on the contour plot shows sample size/effect size combinations with a power of %1$s. The point shows the specified design and %2$s."
+msgstr "Omvänt behövs mindre stickprovsstorlekar om man nöjer sig med att kunna upptäcka större effektstorlekar med god tillförlitlighet. Den heldragna svarta kurvan i konturdiagrammet visar kombinationer av stickprovsstorlek och effektstorlek med en teststyrka på %1$s. Punkten visar den angivna designen och %2$s."
+
+msgid "effect sizes"
+msgstr "effektstorlekar"
+
+msgid "absolute differences in proportions"
+msgstr "absoluta skillnader mellan andelar"
+
+msgid "have power of at least %s"
+msgstr "ha en teststyrka på minst %s"
+
+msgid "only be sufficiently sensitive (power >%s)"
+msgstr "endast vara tillräckligt känsliga (teststyrka >%s)"
+
+msgid "The figure above shows two sampling distributions: the sampling distribution of the %1$s effect size when %2$s (left), and when %3$s (right)."
+msgstr "Figuren ovan visar två stickprovsfördelningar: stickprovsfördelningen för den %1$s effektstorleken när %2$s (till vänster) och när %3$s (till höger)."
+
+msgid "Both assume %s."
+msgstr "Båda förutsätter %s."
+
+msgid "When the observed effect size is far enough away from 0 to be more extreme than the %s we say we 'reject' the null hypothesis."
+msgstr "När den observerade effektstorleken ligger tillräckligt långt från 0 för att vara mer extrem än %s säger vi att vi ”förkastar” nollhypotesen."
+
+msgid "On the other hand, if %1$s, the evidence would exceed the criterion  &mdash; and hence we would correctly claim that %2$s &mdash; at least %3$s%% of the time."
+msgstr "Om däremot %1$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %2$s &mdash; i minst %3$s %% av fallen."
+
+msgid "Variance ratio (%s)"
+msgstr "Varianskvot (%s)"
+
+msgid "Power by variance ratio"
+msgstr "Teststyrka efter varianskvot"
+
+msgid "True variance ratio (%s)"
+msgstr "Sann varianskvot (%s)"
+
+msgid "The power contour plot shows how the sensitivity of the test changes with the hypothetical variance ratio and the sample sizes in the design. As we increase the sample sizes, smaller variance ratios become reliably detectable."
+msgstr "Konturdiagrammet för teststyrka visar hur testets känslighet förändras med den hypotetiska varianskvoten och designens stickprovsstorlekar. När vi ökar stickprovsstorlekarna kan varianskvoter närmare 1 upptäckas med god tillförlitlighet."
+
+msgid "Conversely, if one is satisfied to reliably detect only larger variance ratios, smaller sample sizes are needed. The point shows the power of specified  design and variance ratio."
+msgstr "Omvänt behövs mindre stickprovsstorlekar om man nöjer sig med att kunna upptäcka varianskvoter som avviker mer från 1 med god tillförlitlighet. Punkten visar teststyrkan för den angivna designen och varianskvoten."
+
+msgid "only be sufficiently sensitive (power > %1$s)"
+msgstr "endast vara tillräckligt känsliga (teststyrka > %1$s)"
+
+msgid "The power curve above shows how the sensitivity of the test and design is larger for larger variance ratios. If we obtained %1$s our test and design would %2$s to variance ratios of %3$s%4$s."
+msgstr "Teststyrkekurvan ovan visar att testets och designens känslighet ökar för varianskvoter som avviker mer från 1. Med %1$s skulle vårt test och vår design %2$s för varianskvoter på %3$s%4$s."
+
+msgid "We would be more than likely to miss (power less than 50%%) variance ratios of %s."
+msgstr "Det är mer sannolikt att vi missar än upptäcker varianskvoter på %s (teststyrka under 50 %%)."
+
+msgid "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the variance ratio is %3$s or more extreme, we would need %4$s."
+msgstr "Teststyrkekurvan ovan visar att testets och designens känslighet ökar med större stickprovsstorlekar. För att vårt test och vår design ska ha tillräcklig känslighet (teststyrka > %1$s) för att upptäcka att %2$s när varianskvoten är %3$s eller mer extrem skulle vi behöva %4$s."
+
+msgid "The figure above shows two sampling distributions: the sampling distribution of the %1$s variance ratio when %2$s, and when %3$s%4$s."
+msgstr "Figuren ovan visar två stickprovsfördelningar: stickprovsfördelningen för den %1$s varianskvoten när %2$s och när %3$s%4$s."
+
+msgid "When the observed variance ratio is far enough away from 1 to be more extreme than the %1$s we say we 'reject' the null hypothesis."
+msgstr "När den observerade varianskvoten ligger tillräckligt långt från 1 för att vara mer extrem än %1$s säger vi att vi ”förkastar” nollhypotesen."
+
+msgid "We would need %1$s to reliably (with probability greater than %2$s) detect a variance ratio of %3$s, assuming a %4$s criterion for detection that allows for a maximum Type I error rate of %5$s."
+msgstr "Vi skulle behöva %1$s för att med en sannolikhet större än %2$s upptäcka en varianskvot på %3$s. Detta förutsätter ett %4$s kriterium för upptäckt med en risk för typ I-fel på högst %5$s."
+
+msgid "A design with %1$s will reliably (with probability greater than %2$s) detect variance ratios of %3$s, assuming a %4$s criterion for detection that allows for a maximum Type I error rate of %5$s."
+msgstr "En design med %1$s upptäcker varianskvoter på %3$s med en sannolikhet större än %2$s. Detta förutsätter ett %4$s kriterium för upptäckt med en risk för typ I-fel på högst %5$s."
+
+msgid "A design with %1$s can detect variance ratios of %2$s with a probability of at least %3$s, assuming a %4$s criterion for detection that allows for a maximum Type I error rate of %5$s."
+msgstr "En design med %1$s kan upptäcka varianskvoter på %2$s med en sannolikhet på minst %3$s. Detta förutsätter ett %4$s kriterium för upptäckt med en risk för typ I-fel på högst %5$s."
+
+msgid "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the variance ratio is large enough to care about?"
+msgstr "För att utvärdera den design som anges i tabellen kan vi undersöka hur känslig den är för sanna effekter av ökande storlek. Hur sannolikt är det att vi korrekt drar slutsatsen att %1$s när varianskvoten avviker tillräckligt mycket från 1 för att vara relevant?"
+
+msgid "To improve readability of this power table for a 'Two-sided' alternative hypothesis, only the intervals in the direction of the specified variance ratio are displayed under 'True variance ratio'"
+msgstr "För att göra denna tabell över teststyrka mer lättläst vid en tvåsidig alternativhypotes visas endast intervallen i den angivna varianskvotens riktning under ”Sann varianskvot”"
+
+msgid "Power Curve by variance ratio"
+msgstr "Teststyrkekurva efter varianskvot"
+
+msgid "Alternative hypothesis"
+msgstr "Alternativhypotes"
+
+msgid "Power by Effect Size"
+msgstr "Teststyrka efter effektstorlek"
+
+msgid "a sample size of %1$s in each group"
+msgstr "en stickprovsstorlek på %1$s i varje grupp"
+
+msgid "group sample sizes of %1$s and %2$s respectively,"
+msgstr "stickprovsstorlekar på %1$s respektive %2$s i grupperna,"
+
+msgid "A design with %1$s will reliably (with probability greater than or equal to %2$s) detect effect sizes of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "En design med %1$s upptäcker effektstorlekar på %3$s%4$s med en sannolikhet på minst %2$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "Conversely, if one is satisfied to reliably detect only larger effect sizes, smaller sample sizes are needed The point shows the power of the specified  design and effect size."
+msgstr "Omvänt behövs mindre stickprovsstorlekar om man nöjer sig med att kunna upptäcka större effektstorlekar med god tillförlitlighet. Punkten visar teststyrkan för den angivna designen och effektstorleken."
+
+msgid "sample sizes of %1$s in each group"
+msgstr "stickprovsstorlekar på %1$s i varje grupp"
+
+msgid "group sample sizes of %1$s and %2$s, respectively"
+msgstr "stickprovsstorlekar på %1$s respektive %2$s i grupperna"
+
+msgid "sample sizes of at least %1$s in each group"
+msgstr "stickprovsstorlekar på minst %1$s i varje grupp"
+
+msgid "group sample sizes of at least %1$s and %2$s, respectively"
+msgstr "stickprovsstorlekar på minst %1$s respektive %2$s i grupperna"
+
+msgid "On the other hand, if %1$s%2$s, the evidence would exceed the criterion &mdash; and hence we would correctly claim that %3$s &mdash; at least %4$s%% of the time."
+msgstr "Om däremot %1$s%2$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %3$s &mdash; i minst %4$s %% av fallen."
+
+msgid "Power by Poisson Rate Ratio"
+msgstr "Teststyrka efter kvot mellan Poisson-intensiteter"
+
+msgid "True Poisson rate ratio"
+msgstr "Sann kvot mellan Poisson-intensiteter"
+
+msgid "a sample size of %s in each group"
+msgstr "en stickprovsstorlek på %s i varje grupp"
+
+msgid "We would need %1$s to reliably (with probability greater than %2$s) detect a Poisson rate ratio of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "Vi skulle behöva %1$s för att med en sannolikhet större än %2$s upptäcka en kvot mellan Poisson-intensiteter på %3$s%4$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "A design with %1$s will reliably (with probability greater than %2$s) detect Poisson rate ratios of %3$s%4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "En design med %1$s upptäcker kvoter mellan Poisson-intensiteter på %3$s%4$s med en sannolikhet större än %2$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "A design with %1$s can detect Poisson rate ratios of %2$s%3$s with a probability of at least %4$s, assuming a %5$s criterion for detection that allows for a maximum Type I error rate of %6$s."
+msgstr "En design med %1$s kan upptäcka kvoter mellan Poisson-intensiteter på %2$s%3$s med en sannolikhet på minst %4$s. Detta förutsätter ett %5$s kriterium för upptäckt med en risk för typ I-fel på högst %6$s."
+
+msgid "The power contour plot shows how the sensitivity of the test changes with the hypothetical Poisson rate ratio and the sample sizes in the design. As we increase the sample sizes, Poisson rate ratios closer to one become reliably detectable."
+msgstr "Konturdiagrammet för teststyrka visar hur testets känslighet förändras med den hypotetiska kvoten mellan Poisson-intensiteter och designens stickprovsstorlekar. När vi ökar stickprovsstorlekarna kan kvoter närmare 1 upptäckas med god tillförlitlighet."
+
+msgid "Conversely, if one is satisfied to reliably detect only larger effects, smaller sample sizes are needed. The solid black curve on the contour plot shows sample size/Poisson rate ratios combinations with a power of %s. The point shows the specified  design and Poisson rate ratio."
+msgstr "Omvänt behövs mindre stickprovsstorlekar om man nöjer sig med att kunna upptäcka större effekter med god tillförlitlighet. Den heldragna svarta kurvan i konturdiagrammet visar kombinationer av stickprovsstorlek och kvot mellan Poisson-intensiteter med en teststyrka på %s. Punkten visar den angivna designen och kvoten mellan Poisson-intensiteter."
+
+msgid "sample sizes of %s in each group"
+msgstr "stickprovsstorlekar på %s i varje grupp"
+
+msgid "sample sizes of at least %s in each group"
+msgstr "stickprovsstorlekar på minst %s i varje grupp"
+
+msgid "True variance ratio"
+msgstr "Sann varianskvot"
+
+msgid "To evaluate the design specified in the table, we can consider how sensitive it is to true effects of increasing sizes; that is, are we likely to correctly conclude that %1$s when the variance ratio is extreme enough to care about?"
+msgstr "För att utvärdera den design som anges i tabellen kan vi undersöka hur känslig den är för sanna effekter av ökande storlek. Hur sannolikt är det att vi korrekt drar slutsatsen att %1$s när varianskvoten avviker tillräckligt mycket från 1 för att vara relevant?"
+
+msgid "The power contour plot shows how the sensitivity of the test changes with the hypothetical variance ratio and the sample sizes in the design. As we increase the sample sizes, less extreme variance ratios become reliably detectable."
+msgstr "Konturdiagrammet för teststyrka visar hur testets känslighet förändras med den hypotetiska varianskvoten och designens stickprovsstorlekar. När vi ökar stickprovsstorlekarna kan mindre extrema varianskvoter upptäckas med god tillförlitlighet."
+
+msgid "Conversely, if one is satisfied to reliably detect only more extreme variance ratios, smaller sample sizes are needed. The point shows the power of the specified design and variance ratio."
+msgstr "Omvänt behövs mindre stickprovsstorlekar om man nöjer sig med att kunna upptäcka mer extrema varianskvoter med god tillförlitlighet. Punkten visar teststyrkan för den angivna designen och varianskvoten."
+
+msgid "The power curve above shows how the sensitivity of the test and design is larger for more extreme variance ratios. If we obtained %1$s our test and design would %2$s to variance ratios of %3$s%4$s."
+msgstr "Teststyrkekurvan ovan visar att testets och designens känslighet ökar för mer extrema varianskvoter. Med %1$s skulle vårt test och vår design %2$s för varianskvoter på %3$s%4$s."
+
+msgid "We would be more than likely to miss (power less than 50%%) variance ratios of %1$s."
+msgstr "Det är mer sannolikt att vi missar än upptäcker varianskvoter på %1$s (teststyrka under 50 %%)."
+
+msgid "The specified design leads to (an) unsolvable equation(s) while constructing the curves for the Power Demonstration. Try to enter less extreme values for the parameters"
+msgstr "Den angivna designen ger ekvationer som inte kan lösas när kurvorna för Illustration av teststyrka konstrueras. Försök ange mindre extrema parametervärden"
+
+msgid "Note."
+msgstr "Anm."
+
+msgid "When the variance ratio is less than 1, the inverse of the variance ratio is displayed. Therefore, the first and second degrees of freedom of both F-distributions switched places."
+msgstr "När varianskvoten är mindre än 1 visas dess invers. Därför har de första och andra frihetsgraderna för båda F-fördelningarna bytt plats."
+
+msgid "%1$sThe figure above shows two sampling distributions: the sampling distribution of the %1$s variance ratio when %2$s (left), and when %3$s%4$s (right)."
+msgstr "Figuren ovan visar två stickprovsfördelningar för den %1$s varianskvoten: fördelningen för denna %1$s varianskvot när %2$s (till vänster) och när %3$s%4$s (till höger)."
+
+msgid "On the other hand, if %1$s, the evidence would exceed the criterion  &mdash; and hence we would correctly claim that %2$s1 &mdash; at least %3$s%% of the time."
+msgstr "Om däremot %1$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %2$s1 &mdash; i minst %3$s %% av fallen."
+
+msgid "The design's power for detecting effects of %1$s%2$s%3$s is thus %4$s."
+msgstr "Designens teststyrka för att upptäcka effekter på %1$s%2$s%3$s är således %4$s."
+
+msgid "The power curve above shows how the sensitivity of the test and design is larger for larger sample sizes. In order for our test and design to have sufficient sensitivity (power > %1$s) to detect that %2$s when the effect size is %3$s or larger, we would need %4$s."
+msgstr "Teststyrkekurvan ovan visar att testets och designens känslighet ökar med större stickprovsstorlekar. För att vårt test och vår design ska ha tillräcklig känslighet (teststyrka > %1$s) för att upptäcka att %2$s när effektstorleken är %3$s eller större skulle vi behöva %4$s."
+
+msgid "The power contour plot shows how the sensitivity of the test changes with the hypothetical effect size and the number of pairs in the design. As we increase the number of pairs, smaller effect sizes become reliably detectable."
+msgstr "Konturdiagrammet för teststyrka visar hur testets känslighet förändras med den hypotetiska effektstorleken och antalet par i designen. När vi ökar antalet par kan mindre effektstorlekar upptäckas med god tillförlitlighet."
+
+msgid "Conversely, if one is satisfied to reliably detect only larger effect sizes, fewer pairs are needed. The point shows the power of the specified design and effect size."
+msgstr "Omvänt behövs färre par om man nöjer sig med att kunna upptäcka större effektstorlekar med god tillförlitlighet. Punkten visar teststyrkan för den angivna designen och effektstorleken."
+
+msgid "%1$s pairs"
+msgstr "%1$s par"
+
+msgid "at least %1$s pairs"
+msgstr "minst %1$s par"
+
+msgid "Due to the rounding of the number of pairs, the actual power can deviate from the target power."
+msgstr "På grund av avrundning av antalet par kan den faktiska teststyrkan avvika från den önskade teststyrkan."
+
+msgid "%1$s trial"
+msgid_plural "%1$s trials"
+msgstr[0] "%1$s försök"
+msgstr[1] "%1$s försök"
+
+msgid "%1$s information unit"
+msgid_plural "%1$s information units"
+msgstr[0] "%1$s informationsenhet"
+msgstr[1] "%1$s informationsenheter"
+
+msgid "%1$s observation in total"
+msgid_plural "%1$s observations in total"
+msgstr[0] "totalt %1$s observation"
+msgstr[1] "totalt %1$s observationer"
+
+msgid "%1$s participant (providing two paired observations)"
+msgid_plural "%1$s participants (each participant providing two paired observations)"
+msgstr[0] "%1$s deltagare (som bidrar med två parade observationer)"
+msgstr[1] "%1$s deltagare (varje deltagare bidrar med två parade observationer)"
