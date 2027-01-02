@@ -2,9 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspPower 0.18.0\n"
 "POT-Creation-Date: 2026-12-12 03:40\n"
-"PO-Revision-Date: 2026-12-24 09:51+0000\n"
-"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
-"\n"
+"PO-Revision-Date: 2026-12-28 18:45+0000\n"
+"Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/jasppower-r/"
 "es/>\n"
 "Language: es\n"
@@ -17,9 +16,8 @@ msgstr ""
 msgid "Bayes Factor Design"
 msgstr "Diseño de Factores de Bayes"
 
-#, fuzzy
 msgid "Bayes Factor Evidence Probabilities"
-msgstr "Probabilidades de decisión de Factores de Bayes"
+msgstr "Probabilidades de Evidencia de Factor de Bayes"
 
 msgid "Design Specification"
 msgstr "Especificación de diseño"
@@ -41,17 +39,17 @@ msgstr ""
 "Debido al redondeo del tamaño muestral, la Pr(Evidencia concluyente) puede "
 "desviarse de la probabilidad objetivo."
 
-#, fuzzy
 msgid ""
 "For independent samples, N₁ is the sample size in group 1 and N₂ is rounded "
 "up from the requested N₂/N₁ sample-size ratio. The z-test calculations use "
 "the exact ratio, so the rounded-up group sizes provide at least the "
 "evaluated information."
 msgstr ""
-"Para muestras independientes, N₁ es el tamaño muestral del Grupo 1 y N₂ se "
-"redondea por arriba a partir de la proporción N₂/N₁ solicitada de los "
-"tamaños muestrales, excepto que se indique una programación personalizada "
-"del Grupo 2."
+"Para muestras independientes, N₁ es el tamaño de la muestra del grupo 1, y N"
+"₂ se obtiene redondeando hacia arriba a partir de la relación entre los "
+"tamaños de muestra N₂/N₁ solicitada. Los cálculos de la prueba z emplean la "
+"relación exacta; por tanto, los tamaños de grupo redondeados hacia arriba "
+"garantizan, como mínimo, la información evaluada."
 
 msgid ""
 "For independent samples, N₁ is the sample size in group 1 and N₂ is rounded "
@@ -71,7 +69,7 @@ msgid "Design Prior"
 msgstr "Previa de diseño"
 
 msgid "Evidence Threshold"
-msgstr ""
+msgstr "Umbral de la Evidencia"
 
 msgid "Target Probability"
 msgstr "Probabilidad objetivo"
@@ -79,10 +77,9 @@ msgstr "Probabilidad objetivo"
 msgid "Achieved Probability"
 msgstr "Probabilidad alcanzada"
 
-#, fuzzy
 msgid "Unable to compute Bayes factor evidence probabilities: %1$s"
 msgstr ""
-"No es posible calcular las probabilidades de decisión de factores de Bayes: "
+"No es posible calcular las probabilidades de evidencia de factores de Bayes: "
 "%1$s"
 
 msgid ""
@@ -154,6 +151,7 @@ msgstr ""
 
 msgid "Not available because the planning target under %1$s was not reached."
 msgstr ""
+"No disponible porque no se alcanzó el objetivo de planificación en %1$s."
 
 msgid "Sample size is not available."
 msgstr "El tamaño de la muestra no está disponible."
@@ -164,38 +162,36 @@ msgstr "%1$s: %2$s"
 msgid "Error:"
 msgstr "Fallo:"
 
-#, fuzzy
 msgid ""
 "This table reports the selected sample size and the target and achieved "
 "probabilities of conclusive evidence under each design prior."
 msgstr ""
-"Esta tabla informa del menor tamaño muestral de diseño fijo que alcanza la "
-"probabilidad objetivo de evidencia concluyente, para cada previa de diseño."
+"Esta tabla presenta el tamaño muestral seleccionado, así como las "
+"probabilidades —tanto la prevista como la obtenida— de obtener evidencia "
+"concluyente bajo cada diseño a priori."
 
-#, fuzzy
 msgid ""
 "This table evaluates the selected fixed sample size. Achieved probabilities "
 "are the probabilities that the planned study produces conclusive evidence in "
 "the requested direction when data are generated from the corresponding "
 "design prior."
 msgstr ""
-"Esta tabla evalúa el tamaño muestral seleccionado de diseño fijo. Las "
-"probabilidades alcanzadas son las posibilidades de que el estudio planeado "
-"produzca una evidencia concluyente en la dirección requerida, cuando los "
-"datos se generan a partir de la correspondiente previa de diseño."
+"Esta tabla evalúa el tamaño de muestra fijo seleccionado. Las probabilidades "
+"alcanzadas son aquellas con las que el estudio planificado produce evidencia "
+"concluyente en la dirección solicitada, cuando los datos se generan a partir "
+"de la distribución a priori correspondiente al diseño."
 
-#, fuzzy
 msgid ""
 "Rows condition on the design prior used to generate hypothetical data. "
 "Diagonal cells are conclusive evidence for the true hypothesis, off-diagonal "
 "cells are misleading evidence, and the middle column is the probability of "
 "remaining inconclusive."
 msgstr ""
-"Condición de las filas sobre la previa de diseño utilizada para generar "
-"datos hipotéticos. Las celdas de la diagonal son evidencia concluyente a "
-"favor de la hipótesis verdadera, las celdas fuera de la diagonal son "
-"evidencia confusa y la columna del medio es la posibilidad de que permanezca "
-"no concluyente."
+"Las filas están condicionadas a la distribución a priori del diseño "
+"utilizada para generar datos hipotéticos. Las celdas de la diagonal "
+"constituyen evidencia concluyente a favor de la hipótesis verdadera; las "
+"celdas fuera de la diagonal representan evidencia engañosa, y la columna "
+"central indica la probabilidad de permanecer en una situación no concluyente."
 
 msgid ""
 "The analysis prior is used to compute the Bayes factor from the data. The "
@@ -217,12 +213,18 @@ msgid ""
 "The observed Bayes factor is compared with the planned evidence thresholds "
 "to determine whether to stop for either hypothesis or continue sampling."
 msgstr ""
+"El factor de Bayes observado se compara con los umbrales de evidencia "
+"planificados para determinar si se debe detener el proceso —a favor de una u "
+"otra hipótesis— o continuar con el muestreo."
 
 msgid ""
 "The observed Bayes factor is compared with the planned evidence thresholds "
 "to determine whether the data provide evidence for either hypothesis or "
 "remain inconclusive."
 msgstr ""
+"El factor de Bayes observado se compara con los umbrales de evidencia "
+"previstos para determinar si los datos aportan evidencia a favor de alguna "
+"de las hipótesis o si, por el contrario, resultan inconcluyentes."
 
 msgid "Observed Data Analysis"
 msgstr "Análisis de los datos observados"
@@ -250,17 +252,17 @@ msgid ""
 "The stopping action is based on the observed Bayes factor and the specified "
 "evidence thresholds."
 msgstr ""
+"La acción de detención se basa en el factor de Bayes observado y en los "
+"umbrales de evidencia especificados."
 
 msgid "Statistical Test"
 msgstr "Contraste estadístico"
 
-#, fuzzy
 msgid "Stopping Action"
-msgstr "Límites de detención"
+msgstr "Interrupción de la Acción"
 
-#, fuzzy
 msgid "Evidence"
-msgstr "Evidencia para H₀"
+msgstr "Evidencia"
 
 msgid "Independent Samples T-Test"
 msgstr "Contraste T para muestras independientes"
@@ -269,7 +271,7 @@ msgid "Paired Samples T-Test"
 msgstr "Contraste T para muestras emparejadas"
 
 msgid "One Sample T-Test"
-msgstr "Contraste T para una muestra"
+msgstr "Prueba T para Una Muestra"
 
 msgid "Independent Samples Z-Test"
 msgstr "Contraste Z para muestras independientes"
@@ -332,7 +334,7 @@ msgid "Summary statistics"
 msgstr "Estadísticos de resumen"
 
 msgid "Estimate"
-msgstr "Estimar"
+msgstr "Estimación"
 
 msgid "Mean 1"
 msgstr "Media 1"
@@ -347,7 +349,7 @@ msgid "SD 2"
 msgstr "DT 2"
 
 msgid "Mean difference"
-msgstr "Diferencia de Medias"
+msgstr "Diferencia de medias"
 
 msgid "SD difference"
 msgstr "Diferencia de DT"
@@ -401,9 +403,8 @@ msgstr "Debe seleccionarse el par de variables."
 msgid "Pooled SD"
 msgstr "DT combinada"
 
-#, fuzzy
 msgid "Observed Bayes factor could not be computed."
-msgstr "El factor observado de Bayes no es finito."
+msgstr "No se pudo calcular el factor de Bayes observado."
 
 msgid "Stop for H₁"
 msgstr "Detención para H₁"
@@ -454,28 +455,32 @@ msgid ""
 "The z-test treats the standard deviation as known; the observed pooled "
 "standard deviation (SD = %1$s) is used."
 msgstr ""
+"La prueba z considera conocida la desviación estándar; se utiliza la "
+"desviación estándar combinada observada (DE = %1$s)."
 
 msgid ""
 "The z-test treats the standard deviation as known; the observed standard "
 "deviation (SD = %1$s) is used."
 msgstr ""
+"La prueba z considera conocida la desviación estándar; se utiliza la "
+"desviación estándar observada (DE = %1$s)."
 
-#, fuzzy
 msgid ""
 "The z-test treats the standard deviation as known; the estimate is the "
 "standardized mean difference (Cohen's d)."
 msgstr ""
-"Para contrastes T, la estimación es la diferencia tipificada de medias sobre "
-"la escala de análisis."
+"La prueba z considera conocida la desviación estándar; la estimación es la "
+"diferencia de medias estandarizada (d de Cohen)."
 
 msgid ""
 "$n₁ = %1$s$ in group 1 and $n₂ = %2$s$ in group 2 (%3$s observations in "
 "total)"
 msgstr ""
+"$n₁ = %1$s$ en el grupo 1 y $n₂ = %2$s$ en el grupo 2 (%3$s observaciones en "
+"total)"
 
-#, fuzzy
 msgid "$n = %1$s$"
-msgstr "N = %1$s"
+msgstr "$n = %1$s$"
 
 msgid "Report"
 msgstr "Informe"
@@ -501,12 +506,15 @@ msgid ""
 "We performed a fixed Bayes factor design calculation to determine the "
 "required sample size for %1$s."
 msgstr ""
+"Realizamos un cálculo de diseño basado en un factor de Bayes fijo para "
+"determinar el tamaño muestral necesario para %1$s."
 
 msgid "We performed a fixed Bayes factor design calculation for %1$s."
 msgstr ""
+"Realizamos un cálculo de diseño basado en un factor de Bayes fijo para %1$s."
 
 msgid "a test contrasting $H₀: %1$s$ vs. $H₁: %2$s$ (%3$s)"
-msgstr ""
+msgstr "una prueba que contrasta $H₀: %1$s$ frente a $H₁: %2$s$ (%3$s)"
 
 msgid "one-sided"
 msgstr "Unilateral"
@@ -515,159 +523,142 @@ msgid "two-sided"
 msgstr "Bilateral"
 
 msgid "a %1$s %2$s contrasting $H₀: %3$s$ vs. $H₁: %4$s$"
-msgstr ""
+msgstr "un %1$s %2$s que contrasta $H₀: %3$s$ frente a $H₁: %4$s$"
 
 msgid "general $z$-test (with $UISD = %1$s$)"
-msgstr ""
+msgstr "prueba general $z$ (con $UISD = %1$s$)"
 
-#, fuzzy
 msgid "%1$s of the standardized mean difference $δ$"
-msgstr "Diferencia tipificada de medias"
+msgstr "%1$s de la diferencia de medias estandarizada $δ$"
 
 msgid ""
 "%1$s on the standardized mean difference scale (Cohen's $d$, with the "
 "standard deviation treated as known)"
 msgstr ""
+"%1$s en la escala de diferencia de medias estandarizada ($d$ de Cohen, "
+"considerando la desviación estándar como conocida)"
 
 msgid "%1$s on the raw scale (with known $σ = %2$s$)"
-msgstr ""
+msgstr "%1$s en la escala original (con $σ = %2$s$ conocido)"
 
-#, fuzzy
 msgid ""
 "The analysis prior for H₀ assumed %1$s, and the analysis prior for H₁ "
 "assumed %2$s. [analysis prior justification]"
 msgstr ""
-"La previa del análisis para H₀ %1$s, y la previa del análisis para H₁ %2$s."
+"La distribución a priori para el análisis de H₀ asumió %1$s, y la "
+"distribución a priori para el análisis de H₁ asumió %2$s. [justificación de "
+"la distribución a priori para el análisis]"
 
-#, fuzzy
 msgid ""
 "The design prior for H₀ assumed %1$s, and the design prior for H₁ assumed "
 "%2$s. [design prior justification]"
 msgstr ""
-"La previa del diseño para H₀ %1$s, y la previa del diseño para H₁ %2$s."
+"La distribución a priori de diseño para H₀ asumía %1$s, y la distribución a "
+"priori de diseño para H₁ asumía %2$s. [justificación de la distribución a "
+"priori de diseño]"
 
-#, fuzzy
 msgid "%1$s truncated to $%2$s$"
-msgstr "utilizado %1$s, truncado en %2$s"
+msgstr "%1$s truncado a $%2$s$"
 
-#, fuzzy
 msgid "$%1$s ~ Cauchy(location = %2$s, scale = %3$s)$"
-msgstr "%1$s ~ Cauchy(posición = %2$s, escala = %3$s)"
+msgstr "$%1$s ~ Cauchy(posición = %2$s, escala = %3$s)$"
 
-#, fuzzy
 msgid "$%1$s ~ Student-t(location = %2$s, scale = %3$s, df = %4$s)$"
-msgstr "%1$s ~ T de Student(posición = %2$s, escala = %3$s, gl = %4$s)"
+msgstr "$%1$s ~ t de Student(ubicación = %2$s, escala = %3$s, gl = %4$s)$"
 
-#, fuzzy
 msgid "$%1$s ~ Normal-moment(location = %2$s, spread = %3$s, %4$s)$"
-msgstr "%1$s ~ T de Student(posición = %2$s, escala = %3$s, gl = %4$s)"
+msgstr "$%1$s ~ Momento normal(ubicación = %2$s, dispersión = %3$s, %4$s)$"
 
-#, fuzzy
 msgid "$%1$s ~ Normal(mean = %2$s, SD = %3$s)$"
-msgstr "%1$s ~ Normal(media = %2$s, DT = %3$s)"
+msgstr "$%1$s ~ Normal(media = %2$s, DE = %3$s)$"
 
-#, fuzzy
 msgid "%1$s truncated to $%2$s ≤ p ≤ %3$s$"
-msgstr "utilizado %1$s, truncado en %2$s ≤ p ≤ %3$s"
+msgstr "%1$s truncado a $%2$s ≤ p ≤ %3$s$"
 
-#, fuzzy
 msgid "$%1$s = %2$s$"
-msgstr "%1$s - %2$s"
+msgstr "$%1$s = %2$s$"
 
-#, fuzzy
 msgid "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
-msgstr "%1$s ~ Beta(a = %2$s, b = %3$s)"
+msgstr "$%1$s ~ Beta(a = %2$s, b = %3$s)$"
 
-#, fuzzy
 msgid ""
 "The evidence threshold for H₁ was $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), and the "
 "threshold for H₀ was $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, equivalently $BF₁₀ ≤ %3$s$)."
 msgstr ""
-"El diseño utilizó umbrales de evidencia de FB₁₀ ≥ %1$s para H₁ y FB₀₁ ≥ %2$s "
-"para H₀ (equivalentemente, FB₁₀ ≤ %3$s)."
+"El umbral de evidencia para H₁ fue $k₁ = %1$s$ ($BF₁₀ ≥ %1$s$), y el umbral "
+"para H₀ fue $k₀ = %2$s$ ($BF₀₁ ≥ %2$s$, o lo que es lo mismo, $BF₁₀ ≤ %3$s$)."
 
-#, fuzzy
 msgid "The prespecified sample size was %1$s."
-msgstr "Tamaño de muestra de %1$s"
+msgstr "El tamaño de la muestra preespecificado fue %1$s."
 
 msgid ""
 "The required sample size was %1$s. We evaluated both design priors at this "
 "sample size."
 msgstr ""
+"El tamaño muestral requerido fue de %1$s. Evaluamos ambas distribuciones a "
+"priori de diseño con este tamaño muestral."
 
-#, fuzzy
 msgid "The selected sample size was %1$s."
-msgstr "Tamaño de muestra de %1$s"
+msgstr "El tamaño de muestra seleccionado fue %1$s."
 
 msgid "The selected sample size of %1$s did not meet both targets."
-msgstr ""
+msgstr "El tamaño de muestra seleccionado de %1$s no alcanzó ambos objetivos."
 
 msgid "Both targets were met at the selected sample size of %1$s."
 msgstr ""
+"Ambos objetivos se alcanzaron con el tamaño de muestra seleccionado de %1$s."
 
-#, fuzzy
 msgid "The smallest sample size that met both targets was %1$s."
-msgstr "El aumento del tamaño de la muestra debe ser 1, al menos."
+msgstr "El tamaño de muestra más pequeño que cumplió ambos objetivos fue %1$s."
 
 msgid "The required sample size was %1$s under each hypothesis."
-msgstr ""
+msgstr "El tamaño de muestra requerido fue de %1$s bajo cada hipótesis."
 
-#, fuzzy
 msgid "The required sample size was %1$s under H₁ and %2$s under H₀."
-msgstr ""
-"El diseño logró probabilidades de evidencia concluyente de %1$s bajo H₁ y "
-"%2$s bajo H₀."
+msgstr "El tamaño muestral requerido fue de %1$s bajo H₁ y de %2$s bajo H₀."
 
 msgid "The target probability of conclusive evidence was %1$s."
-msgstr ""
+msgstr "La probabilidad objetivo de obtener pruebas concluyentes era del %1$s."
 
-#, fuzzy
 msgid "The target probabilities of conclusive evidence were %1$s and %2$s."
 msgstr ""
-"El diseño logró probabilidades de evidencia concluyente de %1$s bajo H₁ y "
-"%2$s bajo H₀."
+"Las probabilidades objetivo de obtener evidencia concluyente fueron %1$s y "
+"%2$s."
 
-#, fuzzy
 msgid "BF₁₀ ≤ %1$s"
-msgstr "FB₁₀ ≥ %1$s"
+msgstr "BF₁₀ ≤ %1$s"
 
-#, fuzzy
 msgid "BF₀₁ ≤ %1$s"
-msgstr "FB₀₁ ≥ %1$s"
+msgstr "BF₀₁ ≤ %1$s"
 
-#, fuzzy
 msgid "$Pr(%1$s | %2$s) %3$s$"
-msgstr "(H₁: %1$s %2$s %3$s)"
+msgstr "$Pr(%1$s | %2$s) %3$s$"
 
-#, fuzzy
 msgid ""
 "The achieved probabilities of conclusive evidence were %1$s and %2$s. The "
 "probabilities of misleading evidence were %3$s and %4$s."
 msgstr ""
-"La probabilidad alcanzada de evidencia concluyente fue %1$s bajo H₁ y %2$s "
-"bajo H₀; la probabilidad de evidencia confusa fue %3$s bajo H₁ y %4$s bajo "
-"H₀."
+"Las probabilidades obtenidas de evidencia concluyente fueron %1$s y %2$s. "
+"Las probabilidades de evidencia engañosa fueron %3$s y %4$s."
 
 msgid "n.d."
-msgstr ""
+msgstr "n.d.? \"sin duda\" o \"sin fecha\""
 
 msgid "unknown"
 msgstr "desconocido"
 
 msgid "(JASP Team, %1$s)"
-msgstr ""
+msgstr "(Equipo JASP, %1$s)"
 
-#, fuzzy
 msgid "(%1$s, %2$s)"
-msgstr "%1$s: %2$s"
+msgstr "(%1$s, %2$s)"
 
-#, fuzzy
 msgid ""
 "The design calculation used JASP version %1$s %2$s with the jaspPower module "
 "version %3$s and the bfpwr R package version %4$s %5$s."
 msgstr ""
-"El análisis del diseño utilizó JASP con la versión %1$s del módulo jaspPower "
-"y la versión %2$s del paquete bfpwr de R."
+"El cálculo del diseño utilizó JASP versión %1$s %2$s con el módulo jaspPower "
+"versión %3$s y el paquete de R bfpwr versión %4$s %5$s."
 
 msgid "not available"
 msgstr "no disponible"
@@ -681,9 +672,8 @@ msgstr "Código de R"
 msgid "Unable to generate R code: %1$s"
 msgstr "No es posible generar código de R: %1$s"
 
-#, fuzzy
 msgid "Evidence Probabilities by Sample Size"
-msgstr "Probabilidades de decisión por Tamaño muestral"
+msgstr "Probabilidades de Evidencia por Tamaño Muestral"
 
 msgid ""
 "Unable to compute conclusive evidence and misleading evidence curves: %1$s"
@@ -700,13 +690,11 @@ msgstr "Tamaño de la muestra"
 msgid "Probability"
 msgstr "Probabilidad"
 
-#, fuzzy
 msgid "Evidence Probabilities by Proportion"
-msgstr "Probabilidades de decisión por Proporción"
+msgstr "Probabilidades de la Evidencia según la Proporción"
 
-#, fuzzy
 msgid "Evidence Probabilities by Effect Size"
-msgstr "Probabilidades de decisiones por magnitud del efecto"
+msgstr "Probabilidades de la Evidencia según la Magnitud del Efecto"
 
 msgid ""
 "This plot shows how the probabilities of conclusive and misleading evidence "
@@ -784,6 +772,8 @@ msgid ""
 "No sample size is available for this design prior because a required "
 "planning target was not reached."
 msgstr ""
+"No se dispone de un tamaño muestral para este diseño a priori, ya que no se "
+"alcanzó el objetivo de planificación requerido."
 
 msgid "Conclusive"
 msgstr "Concluyente"
@@ -806,33 +796,26 @@ msgstr ""
 "La proporción del tamaño muestral implica un tamaño muestral del segundo "
 "grupo menor que 2."
 
-#, fuzzy
 msgid "independent-samples $t$-test"
-msgstr "Contraste T para muestras independientes"
+msgstr "prueba $t$ para muestras independientes"
 
-#, fuzzy
 msgid "paired-samples $t$-test"
-msgstr "Contraste T para muestras emparejadas"
+msgstr "prueba $t$ para muestras emparejadas"
 
-#, fuzzy
 msgid "one-sample $t$-test"
-msgstr "Contraste T para una muestra"
+msgstr "prueba $t$ para una muestra"
 
-#, fuzzy
 msgid "independent-samples $z$-test"
-msgstr "Contraste Z para muestras independientes"
+msgstr "prueba $z$ para muestras independientes"
 
-#, fuzzy
 msgid "paired-samples $z$-test"
-msgstr "Contraste Z para muestras emparejadas"
+msgstr "prueba $z$ para muestras emparejadas"
 
-#, fuzzy
 msgid "one-sample $z$-test"
-msgstr "Contraste Z para una muestra"
+msgstr "prueba $z$ para una muestra"
 
-#, fuzzy
 msgid "one-sample proportion test"
-msgstr "Contraste de proporciones para una muestra"
+msgstr "prueba de proporción para una muestra"
 
 msgid "general z-approximation"
 msgstr "Aproximación general de Z"
@@ -888,32 +871,26 @@ msgstr "posición = %1$s"
 msgid "mean = %1$s, sd = %2$s"
 msgstr "media = %1$s, dt = %2$s"
 
-#, fuzzy
 msgid "spread = %1$s, %2$s"
-msgstr "dispersión = %1$s, modas = +/- %2$s"
+msgstr "dispersión = %1$s, %2$s"
 
-#, fuzzy
 msgid "mode = %1$s"
-msgstr "N = %1$s"
+msgstr "moda = %1$s"
 
-#, fuzzy
 msgid "modes = (%1$s, %2$s)"
-msgstr "media = %1$s, dt = %2$s"
+msgstr "modas = (%1$s, %2$s)"
 
 msgid "p = %1$s"
 msgstr "p = %1$s"
 
-#, fuzzy
 msgid "p ≤ %1$s"
-msgstr "p = %1$s"
+msgstr "p ≤ %1$s"
 
-#, fuzzy
 msgid "θ ≥ %1$s"
-msgstr "θ₀ = %1$s"
+msgstr "θ ≥ %1$s"
 
-#, fuzzy
 msgid "θ ≤ %1$s"
-msgstr "θ₀ = %1$s"
+msgstr "θ ≤ %1$s"
 
 msgid "Analysis Prior Under H₀"
 msgstr "Previa del análisis bajo H₀"
@@ -927,16 +904,14 @@ msgstr "Diseño secuencial de Factores de Bayes"
 msgid "Sample Size Operating Characteristics"
 msgstr "Características operativas del tamaño muestral"
 
-#, fuzzy
 msgid "Cumulative Evidence Probabilities by Look"
-msgstr "Probabilidades acumuladas de decisión por apariencia"
+msgstr "Probabilidades de Evidencia Acumulada por Análisis Sucesivos"
 
-#, fuzzy
 msgid "Incremental Stopping Probabilities by Look"
-msgstr "Probabilidades nuevas de detención por apariencia"
+msgstr "Probabilidades de Parada Incrementales por Análisis Sucesivos"
 
 msgid "Stopping Boundaries"
-msgstr "Límites de detención"
+msgstr "Límites de Detención"
 
 msgid ""
 "Fast adaptive maximum sample-size search is enabled. It is not guaranteed to "
@@ -1063,9 +1038,8 @@ msgstr "Buscando el tamaño muestral máximo"
 msgid "Invalid target '%1$s'."
 msgstr "Objetivo '%1$s' inválido."
 
-#, fuzzy
 msgid "The maximum sample-size search failed: %1$s"
-msgstr "Tamaños de muestra de al menos %1$s"
+msgstr "La búsqueda del tamaño de muestra máximo falló: %1$s"
 
 msgid "The bfpwr sample-size search did not return a sequential design."
 msgstr "La búsqueda de bfpwr del tamaño no devolvió un diseño secuencial."
@@ -1165,38 +1139,37 @@ msgstr ""
 "que utilice el diseño secuencial bajo cada previa de diseño. Son medias "
 "sobre las repeticiones hipotéticas del estudio planeado."
 
-#, fuzzy
 msgid ""
 "Rows condition on the design prior used to generate hypothetical sequential "
 "studies. Diagonal cells are conclusive evidence for the true hypothesis, off-"
 "diagonal cells are misleading evidence, and the middle column is the "
 "probability of reaching the final look without a conclusion."
 msgstr ""
-"Condición de las filas sobre la previa de diseño utilizada para generar "
-"estudios secuenciales hipotéticos. Las celdas de la diagonal son evidencia "
-"concluyente a favor de la hipótesis verdadera, las celdas fuera de la "
-"diagonal son evidencia confusa y la columna del medio es la posibilidad de "
-"que alcanzar la apariencia final sin una conclusión."
+"Las filas están condicionadas a la distribución a priori del diseño "
+"utilizada para generar estudios secuenciales hipotéticos. Las celdas de la "
+"diagonal representan evidencia concluyente a favor de la hipótesis "
+"verdadera; las celdas fuera de la diagonal, evidencia engañosa; y la columna "
+"central corresponde a la probabilidad de llegar al análisis final sin haber "
+"alcanzado una conclusión."
 
-#, fuzzy
 msgid ""
 "Cumulative probabilities show the probability that the study has stopped by "
 "each look. The inconclusive column is the probability that no stopping rule "
 "has been crossed yet."
 msgstr ""
-"Las probabilidades acumuladas muestran la posibilidad de que el estudio se "
-"haya detenido por cada apariencia. La columna no concluyente es la "
-"posibilidad de que aún no se haya cruzado la regla de detención."
+"Las probabilidades acumuladas indican la probabilidad de que el estudio haya "
+"finalizado en cada punto de evaluación. La columna «no concluyente» "
+"representa la probabilidad de que aún no se haya alcanzado ningún criterio "
+"de interrupción."
 
-#, fuzzy
 msgid ""
 "Each row gives the probability of first reaching an evidence threshold at "
 "that look. Summing these probabilities over looks gives the cumulative "
 "probability of stopping at that threshold."
 msgstr ""
-"Las probabilidades nuevas de detención distinguen las decisiones tomadas "
-"primero, en una apariencia dada. Sumarlas entre apariencias proporciona la "
-"probabilidad acumulada de detención para la decisión correspondiente."
+"Cada fila indica la probabilidad de alcanzar por primera vez un umbral de "
+"evidencia en dicho análisis. Al sumar estas probabilidades a lo largo de los "
+"análisis, se obtiene la probabilidad acumulada de detenerse en ese umbral."
 
 msgid ""
 "Stopping boundaries are the test-statistic values that correspond to the "
@@ -1234,15 +1207,14 @@ msgstr ""
 "muestral seleccionado para %1$s; las entradas que dependen de alcanzar el "
 "objetivo se dejan vacías."
 
-#, fuzzy
 msgid ""
 "The requested BF target could not be reached within the selected maximum "
 "sample size for %1$s; its look-by-look results are evaluated up to the upper "
 "search bound."
 msgstr ""
-"No se pudo alcanzar el objetivo solicitado del FB dentro del máximo tamaño "
-"muestral seleccionado para %1$s; las entradas que dependen de alcanzar el "
-"objetivo se dejan vacías."
+"No fue posible alcanzar el objetivo de BF solicitado dentro del tamaño "
+"muestral máximo seleccionado para %1$s; sus resultados, evaluados análisis "
+"tras análisis, se consideran hasta el límite superior de búsqueda."
 
 msgid ""
 "To satisfy both design priors in a single sequential design, use a final "
@@ -1298,9 +1270,9 @@ msgstr ""
 "seleccionada: N = %1$s. Las filas utilizan la previa correspondiente del "
 "diseño bajo H₁ o H₀."
 
-#, fuzzy
 msgid "Unable to compute cumulative evidence probabilities: %1$s"
-msgstr "No es posible calcular las probabilidades acumuladas de decisión: %1$s"
+msgstr ""
+"No es posible calcular las probabilidades acumuladas de la evidencia: %1$s"
 
 msgid "Unable to compute incremental stagewise stops: %1$s"
 msgstr "No es posible calcular las detenciones crecientes por etapas: %1$s"
@@ -1323,19 +1295,21 @@ msgstr "Cualquier detención"
 msgid "Unable to compute stopping boundaries: %1$s"
 msgstr "No es posible calcular los límites de detención: %1$s"
 
-#, fuzzy
 msgid ""
 "Boundaries are shown on the test-statistic scale. Empty cells mean no finite "
 "statistic reaches that evidence threshold at that look."
 msgstr ""
 "Los límites se muestran en la escala del estadístico de prueba. Las celdas "
-"vacías significan que ningún estadístico finito alcanza la regla de "
-"decisión, en esa apariencia."
+"vacías indican que ningún estadístico finito alcanza ese umbral de evidencia "
+"en dicho momento de análisis."
 
 msgid ""
 "The design priors use separate look schedules; the boundaries are shown for "
 "the schedule ending at N = %1$s."
 msgstr ""
+"Los criterios de diseño a priori utilizan cronogramas de revisión "
+"independientes; los límites se muestran para el cronograma que finaliza en N "
+"= %1$s."
 
 msgid "Lower Statistic"
 msgstr "Estadístico inferior"
@@ -1349,12 +1323,12 @@ msgstr "Detención para H₁: %1$s"
 msgid "Stop for H₀: %1$s"
 msgstr "Detención para H₀: %1$s"
 
-#, fuzzy
 msgid ""
 "Sequential bfpwr t-test calculations are performed on the effect-size scale "
 "centered at the null value."
 msgstr ""
-"Los cálculos secuenciales de bfpwr se realizan en la escala de parámetros "
+"Se realizan cálculos secuenciales de *bfpwr* (potencia basada en el factor "
+"de Bayes) para la prueba t, utilizando una escala de tamaño del efecto "
 "centrada en el valor nulo."
 
 msgid ""
@@ -1368,121 +1342,134 @@ msgid ""
 "We performed a sequential Bayes factor design calculation to determine the "
 "required maximum sample size for %1$s."
 msgstr ""
+"Realizamos un cálculo de diseño basado en el factor de Bayes secuencial para "
+"determinar el tamaño muestral máximo necesario para %1$s."
 
 msgid "We performed a sequential Bayes factor design calculation for %1$s."
 msgstr ""
+"Realizamos un cálculo de diseño basado en el factor de Bayes secuencial para "
+"%1$s."
 
 msgid ""
 "Sample sizes and batch sizes count participants (each participant providing "
 "two paired observations)."
 msgstr ""
+"Los tamaños de muestra y los tamaños de lote contabilizan a los "
+"participantes (cada participante aporta dos observaciones emparejadas)."
 
 msgid "Sample sizes and batch sizes are given separately for groups 1 and 2."
 msgstr ""
+"Los tamaños de muestra y los tamaños de lote se indican por separado para "
+"los grupos 1 y 2."
 
 msgid ""
 "Sample sizes and batch sizes are expressed in the units used to define the "
 "unit information SD."
 msgstr ""
+"Los tamaños de muestra y los tamaños de lote se expresan en las unidades "
+"utilizadas para definir la información sobre la unidad (SD)."
 
 msgid "Sample sizes and batch sizes count observations in the single sample."
 msgstr ""
+"Los tamaños de muestra y los tamaños de lote contabilizan las observaciones "
+"dentro de una muestra individual."
 
 msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$ (%3$s observations in total)"
-msgstr ""
+msgstr "$n_{max,1} = %1$s$ y $n_{max,2} = %2$s$ (%3$s observaciones en total)"
 
 msgid ""
 "The planned schedule ran from $n_min,1 = %1$s$ and $n_min,2 = %2$s$ to %3$s, "
 "using %4$s."
 msgstr ""
+"El cronograma previsto abarcaba desde $n_min,1 = %1$s$ y $n_min,2 = %2$s$ "
+"hasta %3$s, utilizando %4$s."
 
 msgid ""
 "The planned schedule ran from $n_min = %1$s$ to $n_max = %3$s$, using %2$s."
 msgstr ""
+"El cronograma previsto abarcó desde $n_min = %1$s$ hasta $n_max = %3$s$, "
+"utilizando %2$s."
 
-#, fuzzy
 msgid ""
 "The search did not reach the target probability of conclusive evidence for "
 "%1$s within the specified sample-size range."
 msgstr ""
-"Esta tabla presenta la programación del máximo tamaño muestral necesario "
-"para alcanzar la probabilidad objetivo de la evidencia concluyente con las "
-"apariencias planeadas."
+"La búsqueda no alcanzó la probabilidad objetivo de obtener evidencia "
+"concluyente para %1$s dentro del rango de tamaño muestral especificado."
 
-#, fuzzy
 msgid "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
-msgstr "media = %1$s, dt = %2$s"
+msgstr "$n_max,1 = %1$s$ and $n_max,2 = %2$s$"
 
-#, fuzzy
 msgid "$n_max = %1$s$"
-msgstr "N = %1$s"
+msgstr "$n_max = %1$s$"
 
 msgid "The selected maximum sample size of %1$s did not meet both targets."
 msgstr ""
+"El tamaño máximo de muestra seleccionado de %1$s no alcanzó ambos objetivos."
 
 msgid ""
 "The smallest planned maximum sample size that met both targets was %1$s."
 msgstr ""
+"El tamaño muestral máximo planificado más pequeño que cumplió ambos "
+"objetivos fue %1$s."
 
 msgid "Both targets were met at the selected maximum sample size of %1$s."
 msgstr ""
+"Ambos objetivos se alcanzaron con el tamaño muestral máximo seleccionado de "
+"%1$s."
 
-#, fuzzy
 msgid ""
 "Under the %1$s design prior, the planned schedule ran from $n_min,1 = %2$s$ "
 "and $n_min,2 = %3$s$ to %4$s, using %5$s."
 msgstr ""
-"El diseño comenzó en n_mín,1 = %1$s y n_mín,2 = %2$s, utilizó %3$s, y se "
-"detuvo en n_máx,1 = %4$s y n_máx,2 = %5$s."
+"Bajo el supuesto de diseño %1$s, el cronograma previsto abarcó desde $n_"
+"{min,1} = %2$s$ y $n_{min,2} = %3$s$ hasta %4$s, utilizando %5$s."
 
-#, fuzzy
 msgid ""
 "Under the %1$s design prior, the planned schedule ran from $n_min = %2$s$ to "
 "$n_max = %4$s$, using %3$s."
 msgstr ""
-"El diseño comenzó en n_mín = %1$s, utilizó %2$s, y se detuvo en n_máx = %3$s."
+"Bajo el supuesto de diseño %1$s, el cronograma previsto abarcaba desde "
+"$n_min = %2$s$ hasta $n_max = %4$s$, utilizando %3$s."
 
 msgid "a single planned look"
 msgstr "una única apariencia planeada"
 
-#, fuzzy
 msgid "batches of %1$s in group 1 and %2$s in group 2"
-msgstr "lotes de %1$s para n₁ y %2$s para n₂"
+msgstr "lotes de %1$s en el grupo 1 y %2$s en el grupo 2"
 
-#, fuzzy
 msgid ""
 "group 1 sample sizes of %1$s and group 2 sample sizes of %2$s at successive "
 "looks"
-msgstr "Tamaños de muestra de grupo de %1$s y %2$s respectivamente,"
+msgstr ""
+"tamaños de muestra del grupo 1 de %1$s y tamaños de muestra del grupo 2 de "
+"%2$s en análisis sucesivos"
 
 msgid "batches of %1$s"
 msgstr "lotes de %1$s"
 
-#, fuzzy
 msgid "sample sizes of %1$s at successive looks"
-msgstr "Tamaños de muestra de al menos %s"
+msgstr "tamaños muestrales de %1$s en los análisis sucesivos"
 
-#, fuzzy
 msgid ""
 "Under the H₁ design prior, the expected sample sizes were $E(n₁) = %1$s$ "
 "($SD(n₁) = %2$s$) and $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under the H₀ design "
 "prior, they were $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) and $E(n₂) = %7$s$ "
 "($SD(n₂) = %8$s$)."
 msgstr ""
-"Bajo la previa del diseño de H₁, los tamaños muestrales esperados fueron n₁ "
-"= %1$s (DT = %2$s) y n₂ = %3$s (DT = %4$s); bajo la previa del diseño de H₀, "
-"los tamaños muestrales esperados fueron n₁ = %5$s (DT = %6$s) y n₂ = %7$s "
-"(DT = %8$s)."
+"Bajo la distribución a priori de diseño H₁, los tamaños muestrales esperados "
+"fueron $E(n₁) = %1$s$ ($DE(n₁) = %2$s$) y $E(n₂) = %3$s$ ($DE(n₂) = %4$s$). "
+"Bajo la distribución a priori de diseño H₀, fueron $E(n₁) = %5$s$ ($DE(n₁) = "
+"%6$s$) y $E(n₂) = %7$s$ ($DE(n₂) = %8$s$)."
 
-#, fuzzy
 msgid ""
 "Under the H₁ design prior, the expected sample size was $E(n) = %1$s$ "
 "($SD(n) = %2$s$). Under the H₀ design prior, it was $E(n) = %3$s$ ($SD(n) = "
 "%4$s$)."
 msgstr ""
-"Bajo la previa del diseño de H₁, el tamaño muestral esperado fue %1$s (DT = "
-"%2$s); bajo la previa del diseño de H₀, el tamaño muestral esperado fue %3$s "
-"(DT = %4$s)."
+"Bajo la distribución a priori de diseño H₁, el tamaño muestral esperado fue "
+"$E(n) = %1$s$ ($DE(n) = %2$s$). Bajo la distribución a priori de diseño H₀ "
+"f, fue $E(n) = %3$s$ ($DE(n) = %4$s$)."
 
 msgid ""
 "R code could not be generated because the sequential design could not be "
@@ -1502,6 +1489,10 @@ msgid ""
 "reached the corresponding evidence threshold by each look. The inconclusive "
 "curve shows the probability of reaching neither threshold by that look."
 msgstr ""
+"Las curvas concluyentes y engañosas muestran las probabilidades de haber "
+"alcanzado el umbral de evidencia correspondiente en cada revisión. La curva "
+"no concluyente muestra la probabilidad de no haber alcanzado ninguno de los "
+"dos umbrales en dicha revisión."
 
 msgid "No finite stopping boundaries are available for the current settings."
 msgstr ""
@@ -1514,34 +1505,28 @@ msgstr "Objetivo"
 msgid "Boundary"
 msgstr "Frontera"
 
-#, fuzzy
 msgid ""
 "Each curve gives the %1$s that corresponds to a Bayes factor stopping "
 "threshold at a look. Crossing a boundary triggers stopping for H₁ or H₀."
 msgstr ""
-"Cada curva proporciona el valor crítico del estadístico de prueba que se "
-"corresponde con el umbral de parada del factor de Bayes en una apariencia. "
-"Cruzar una frontera provoca la parada para H₁ o H₀."
+"Cada curva representa el %1$s correspondiente a un umbral de detención "
+"basado en el factor de Bayes en un momento de evaluación dado. Cruzar un "
+"límite conlleva la detención a favor de H₁ o de H₀."
 
-#, fuzzy
 msgid "critical t-value"
-msgstr "Valor crítico"
+msgstr "valor t crítico"
 
-#, fuzzy
 msgid "Critical t-value"
-msgstr "Valor crítico"
+msgstr "Valor t crítico"
 
-#, fuzzy
 msgid "critical z-value"
-msgstr "Valor crítico"
+msgstr "valor z crítico"
 
-#, fuzzy
 msgid "Critical z-value"
-msgstr "Valor crítico"
+msgstr "Valor z crítico"
 
-#, fuzzy
 msgid "critical value"
-msgstr "Valor crítico"
+msgstr "valor crítico"
 
 msgid "Critical value"
 msgstr "Valor crítico"
@@ -1554,18 +1539,28 @@ msgstr "Superior"
 
 msgid "The alternative hazard ratio must differ from the null hazard ratio."
 msgstr ""
+"La razón de riesgos alternativa debe diferir de la razón de riesgos nula."
 
 msgid ""
 "The subjects + events survival calculation supports only a null hazard ratio "
 "of 1. Use events only or group sequential accrual for a non-null hazard-"
 "ratio margin."
 msgstr ""
+"El cálculo de supervivencia basado en sujetos y eventos solo admite una "
+"razón de riesgos (hazard ratio) nula, es decir, igual a 1. Para un margen de "
+"razón de riesgos distinto de 1, utilice únicamente el enfoque basado en "
+"eventos o un diseño de reclutamiento secuencial por grupos."
 
 msgid ""
 "The subjects + events survival calculation returned no finite sample size. "
 "With exponential entry, this happens when the entry rate parameter γ is 0 or "
 "equals a group's event hazard plus dropout hazard; change γ slightly."
 msgstr ""
+"El cálculo de supervivencia basado en sujetos y eventos no arrojó un tamaño "
+"muestral finito. En un escenario de ingreso exponencial, esto ocurre cuando "
+"el parámetro de tasa de ingreso γ es igual a 0 o equivale a la suma de la "
+"tasa de riesgo de eventos y la tasa de riesgo de abandono de un grupo; "
+"modifique ligeramente el valor de γ."
 
 msgid "group 1 event probability"
 msgstr "Probabilidad de evento en Grupo 1"
@@ -1735,7 +1730,7 @@ msgid "Expected analysis time"
 msgstr "Tiempo esperado del análisis"
 
 msgid "Study duration"
-msgstr ""
+msgstr "Duración del estudio"
 
 msgid ""
 "Group sample sizes are split from the total sample size using the allocation "
@@ -2169,13 +2164,12 @@ msgstr ""
 "No es posible calcular las probabilidades acumuladas de cruzar la frontera: "
 "%1$s"
 
-#, fuzzy
 msgid ""
 "Cumulative probabilities show the probability that a boundary has been "
 "crossed by each look."
 msgstr ""
-"Las probabilidades acumuladas muestran la posibilidad de que se haya cruzado "
-"una por cada apariencia."
+"Las probabilidades acumuladas muestran la probabilidad de que se haya "
+"cruzado un límite en cada revisión."
 
 msgid "New Boundary Crossings by Look"
 msgstr "Nuevos cruces de frontera por Apariencia"
@@ -2230,38 +2224,41 @@ msgstr ""
 "El diseño secuencial clásico de grupos solicitado no se pudo completar con "
 "la configuración vigente."
 
-#, fuzzy
 msgid "Maximum %1$s: %2$s (corresponding fixed design: %3$s)."
-msgstr ""
-"El máximo %1$s es %2$s, comparado con %3$s para el diseño fijo "
-"correspondiente."
+msgstr "Máximo %1$s: %2$s (diseño fijo correspondiente: %3$s)."
 
-#, fuzzy
 msgid ""
 "This is a one-sided classical group sequential design with %1$s planned "
 "looks, including the final analysis."
 msgstr ""
-"Este diseño secuencial clásico de grupos utiliza %1$s con %2$s apariencias "
-"planeadas."
+"Se trata de un diseño secuencial de grupos clásico, de una sola dirección, "
+"con %1$s análisis intermedios planificados, incluido el análisis final."
 
-#, fuzzy
 msgid ""
 "This is a two-sided symmetric classical group sequential design with %1$s "
 "planned looks, including the final analysis."
 msgstr ""
-"Este diseño secuencial clásico de grupos utiliza %1$s con %2$s apariencias "
-"planeadas."
+"Se trata de un diseño secuencial grupal clásico, simétrico y de dos lados, "
+"con %1$s análisis planificados, incluido el análisis final."
 
 msgid ""
 "This is a two-sided asymmetric β-spending (binding futility) classical group "
 "sequential design with %1$s planned looks, including the final analysis."
 msgstr ""
+"Se trata de un diseño secuencial de grupos clásico, asimétrico y de dos "
+"lados, basado en una función de gasto de $\\beta$ (con criterio de futilidad "
+"vinculante), que contempla %1$s análisis planificados, incluido el análisis "
+"final."
 
 msgid ""
 "This is a two-sided asymmetric β-spending (non-binding futility) classical "
 "group sequential design with %1$s planned looks, including the final "
 "analysis."
 msgstr ""
+"Se trata de un diseño secuencial de grupos clásico, asimétrico y bilateral, "
+"basado en una función de gasto de $\\beta$ (con criterio de futilidad no "
+"vinculante), que contempla %1$s análisis planificados, incluido el análisis "
+"final."
 
 msgid ""
 "R code could not be generated because the classical group sequential design "
@@ -2363,7 +2360,7 @@ msgid "BF₀₁ ≥ %1$s"
 msgstr "FB₀₁ ≥ %1$s"
 
 msgid "The analysis prior '%1$s' is not available for z-tests."
-msgstr ""
+msgstr "El análisis a priori «%1$s» no está disponible para pruebas z."
 
 msgid "Point proportion"
 msgstr "Proporción de puntos"
@@ -2575,9 +2572,8 @@ msgstr ""
 "Es más que probable que no consigamos (potencia inferior al 50%%) tamaños "
 "del efecto inferiores a %1$s%2$s."
 
-#, fuzzy
 msgid "a sample size of at least %1$s"
-msgstr "Tamaños de muestra de al menos %1$s"
+msgstr "un tamaño de muestra de al menos %1$s"
 
 msgid ""
 "The power curve above shows how the sensitivity of the test and design is "
@@ -3195,42 +3191,38 @@ msgstr ""
 "y diseño tengan suficiente sensibilidad (potencia > %1$s) para detectar que "
 "%2$s cuando el tamaño del efecto es %3$s o mayor, necesitaríamos %4$s."
 
-#, fuzzy
 msgid ""
 "The power contour plot shows how the sensitivity of the test changes with "
 "the hypothetical effect size and the number of pairs in the design. As we "
 "increase the number of pairs, smaller effect sizes become reliably "
 "detectable."
 msgstr ""
-"El gráfico de contorno de potencia muestra cómo cambia la sensibilidad de la "
-"prueba con el tamaño hipotético del efecto y los tamaños de muestra en el "
-"diseño. A medida que aumentamos el tamaño de las muestras, se pueden "
-"detectar con fiabilidad efectos más pequeños."
+"El gráfico de contorno de potencia muestra cómo varía la sensibilidad de la "
+"prueba en función del tamaño del efecto hipotético y del número de pares en "
+"el diseño. A medida que aumenta el número de pares, es posible detectar de "
+"manera fiable tamaños del efecto más pequeños."
 
-#, fuzzy
 msgid ""
 "Conversely, if one is satisfied to reliably detect only larger effect sizes, "
 "fewer pairs are needed. The point shows the power of the specified design "
 "and effect size."
 msgstr ""
-"A la inversa, si uno se conforma con detectar de forma fiable mayores "
-"tamaños del efecto, necesitará de tamaños de muestra más pequeños. El punto "
-"muestra la potencia del diseño y el tamaño del efecto especificados."
+"Por el contrario, si uno se conforma con detectar de manera fiable solo "
+"tamaños del efecto mayores, se requieren menos pares. Este punto pone de "
+"manifiesto la potencia del diseño y del tamaño del efecto especificados."
 
-#, fuzzy
 msgid "%1$s pairs"
-msgstr "%1$s: %2$s"
+msgstr "%1$s pares"
 
 msgid "at least %1$s pairs"
-msgstr ""
+msgstr "al menos %1$s pares"
 
-#, fuzzy
 msgid ""
 "Due to the rounding of the number of pairs, the actual power can deviate "
 "from the target power."
 msgstr ""
-"Debido al redondeo del tamaño de la muestra, la potencia real puede "
-"desviarse de la potencia objetivo."
+"Debido al redondeo del número de pares, la potencia real puede desviarse de "
+"la potencia objetivo."
 
 msgid "%1$s trial"
 msgid_plural "%1$s trials"
@@ -3244,14 +3236,15 @@ msgstr[1] "%1$s unidades de información"
 
 msgid "%1$s observation in total"
 msgid_plural "%1$s observations in total"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s observación en total"
+msgstr[1] "%1$s observaciones en total"
 
 msgid "%1$s participant (providing two paired observations)"
 msgid_plural ""
 "%1$s participants (each participant providing two paired observations)"
-msgstr[0] ""
+msgstr[0] "%1$s articipante (que aporta dos observaciones emparejadas)"
 msgstr[1] ""
+"%1$s participantes (cada participante aporta dos observaciones emparejadas)"
 
 #~ msgid "Decision Rule"
 #~ msgstr "Regla de decisión"
